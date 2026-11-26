@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { AdminAction } from "@/components/admin/admin-action";
 import { DataTable, type Column } from "@/components/admin/data-table";
 import { ReportReplyDialog } from "@/components/admin/report-reply-dialog";

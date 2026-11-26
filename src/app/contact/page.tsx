@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { Mail, Send } from "lucide-react";
 import { ProsePage } from "@/components/shared/prose-page";
 import { SupportChatTrigger } from "@/components/shared/support-chat";

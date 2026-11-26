@@ -3,7 +3,7 @@ import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { Select as UiSelect } from "@/components/ui/select";
 import { Search } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 
 export { InstantSyncButton } from "@/components/admin/instant-sync-button";
 

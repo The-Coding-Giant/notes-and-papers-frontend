@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { NoPermission } from "@/components/admin/no-permission";
 import { BarChart, PageHeader, StatCard } from "@/components/admin/ui";
 import { EmptyState } from "@/components/shared/empty-state";

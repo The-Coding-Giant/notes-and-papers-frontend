@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { track } from "@/lib/track";

@@ -3,7 +3,7 @@ import { BarChart, PageHeader, StatCard, StatusBadge, fmtDate } from "@/componen
 import { NoPermission } from "@/components/admin/no-permission";
 import { authedFetch, getMe } from "@/lib/api/server";
 import type { AdminOverview } from "@/lib/api/types";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { ActivityRankings } from "@/components/admin/activity-rankings";
 import { enumParam } from "@/lib/search-params";
 

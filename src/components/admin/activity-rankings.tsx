@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import type { AdminTopDownload, AdminTopSearch } from "@/lib/api/types";
 import { routes } from "@/lib/routes";
 

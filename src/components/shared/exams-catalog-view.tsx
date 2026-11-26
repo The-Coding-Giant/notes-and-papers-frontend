@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { ArrowRight, Search, SearchX } from "lucide-react";
 import { useDebounce } from "@/hooks/use-debounce";
 import type { ExamSummary } from "@/lib/api/types";

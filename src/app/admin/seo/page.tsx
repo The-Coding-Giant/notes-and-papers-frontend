@@ -4,7 +4,7 @@ import { PageHeader, SearchForm, Select, StatCard, fmtDate } from "@/components/
 import { authedFetch, getMe } from "@/lib/api/server";
 import { enumParam, first, intParam } from "@/lib/search-params";
 import { cn } from "@/lib/utils";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { AdminAction } from "@/components/admin/admin-action";
 import type { AdminSeoOverview, AdminSeoPage as SeoPageRow } from "@/lib/api/types";
 interface Pages {

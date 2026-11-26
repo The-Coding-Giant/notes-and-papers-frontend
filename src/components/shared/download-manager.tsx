@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { ArrowLeft, FileCheck, Loader2, RefreshCw, Share2, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { PdfPreview } from "@/components/shared/pdf-preview";

@@ -3,7 +3,7 @@ import { PageHeader } from "@/components/admin/ui";
 import { EmptyState } from "@/components/shared/empty-state";
 import { authedFetch, getMe } from "@/lib/api/server";
 import { enumParam } from "@/lib/search-params";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { ActivityRankings } from "@/components/admin/activity-rankings";
 import type { AdminTopDownload, AdminTopSearch } from "@/lib/api/types";
 

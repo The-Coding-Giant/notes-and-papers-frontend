@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, GraduationCap, School, ScrollText } from "lucide-react";
 import { DetailsMenu } from "@/components/ui/details-menu";

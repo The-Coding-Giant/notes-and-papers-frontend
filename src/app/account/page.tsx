@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { redirect } from "next/navigation";
 import { ArrowRight, Bookmark, Download, LayoutDashboard, Upload } from "lucide-react";
 import { Avatar } from "@/components/profile/avatar";

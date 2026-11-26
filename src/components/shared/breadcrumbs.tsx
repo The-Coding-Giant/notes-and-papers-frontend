@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { ChevronRight, Home } from "lucide-react";
 import { JsonLdScript } from "./json-ld";
 import { breadcrumbLd } from "@/lib/seo";

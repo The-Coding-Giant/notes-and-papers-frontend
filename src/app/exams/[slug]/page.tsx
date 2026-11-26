@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { notFound, redirect } from "next/navigation";
 import { ArrowRight, FileText, Layers, ScrollText } from "lucide-react";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";

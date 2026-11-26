@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { DataTable, type Column } from "@/components/admin/data-table";
 import { InstantSyncButton } from "@/components/admin/instant-sync-button";
 import { NoPermission } from "@/components/admin/no-permission";

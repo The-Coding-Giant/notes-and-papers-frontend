@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { getNavFlags } from "@/lib/api/nav-flags";
 import { ContactDetails } from "./contact-details";
 import { CONTACT_EMAIL, SITE_NAME } from "@/lib/env";

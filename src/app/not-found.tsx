@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { Award, GraduationCap, Home } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { NotFoundTv } from "@/components/shared/not-found-tv";

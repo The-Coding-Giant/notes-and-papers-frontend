@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { DataTable, type Column } from "@/components/admin/data-table";
 import { PageHeader, StatusBadge, fmtDate } from "@/components/admin/ui";
 import { authedFetch } from "@/lib/api/server";

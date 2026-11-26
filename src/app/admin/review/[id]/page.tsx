@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { ReviewEditor } from "@/components/admin/review-editor";
 import { PageHeader, StatusBadge } from "@/components/admin/ui";
 import { getCatalog } from "@/lib/api/public";

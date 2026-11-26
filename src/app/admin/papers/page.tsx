@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { AdminAction } from "@/components/admin/admin-action";
 import { DataTable, type Column } from "@/components/admin/data-table";
 import { PageHeader, SearchForm, Select, StatusBadge, fmtDate } from "@/components/admin/ui";

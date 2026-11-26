@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { Flame, GraduationCap, History, Search, Trophy } from "lucide-react";
 
 const TRENDING_SEARCHES = [

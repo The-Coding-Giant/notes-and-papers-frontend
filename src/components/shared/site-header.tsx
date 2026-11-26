@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { Menu } from "lucide-react";
 import { SITE_NAME } from "@/lib/env";
 import { routes } from "@/lib/routes";

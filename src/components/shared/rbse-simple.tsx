@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { ArrowRight, BookOpen, FileText, GraduationCap } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import type { PaperSummary } from "@/lib/api/types";

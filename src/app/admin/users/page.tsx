@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { Eye, MessageSquare } from "lucide-react";
 import { AdminAction } from "@/components/admin/admin-action";
 import { DataTable, type Column } from "@/components/admin/data-table";
