@@ -4,7 +4,7 @@ const isProd = process.env.NODE_ENV === "production";
 const rawSite = process.env.NEXT_PUBLIC_SITE_URL;
 export const SITE_URL = trim(
   isProd && (!rawSite || rawSite.includes("localhost"))
-    ? "https://notesandpapers.dpdns.org"
+    ? "https://notesandpapers.in"
     : (rawSite ?? "http://localhost:3010"),
 );
 

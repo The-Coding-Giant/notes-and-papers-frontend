@@ -39,9 +39,9 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   keywords: [
     "notes and papers",
-    "notes and papers dpdns",
+    "notesandpapers.in",
     "notesandpapers",
-    "notesandpapers dpdns org",
+    "notes and papers india",
     "notes and papers question papers",
     "previous year question papers",
     "free question papers pdf",

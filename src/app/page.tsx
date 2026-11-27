@@ -46,7 +46,7 @@ export const metadata = buildMetadata({
     "rbse model papers",
     "rajasthan university notes",
     "notes and papers",
-    "notes and papers dpdns",
+    "notesandpapers.in",
     "notesandpapers",
     "free pyq pdf download rajasthan",
   ],

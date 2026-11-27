@@ -13,7 +13,7 @@
 	"keep_vars": true,
 	"vars": {
 		"INDEXNOW_KEY": "d8e8d88bcb06e2901c2031fe56889b39",
-		"NEXT_PUBLIC_SITE_URL": "https://notesandpapers.dpdns.org",
+		"NEXT_PUBLIC_SITE_URL": "https://notesandpapers.in",
 		"NEXT_PUBLIC_API_URL": "https://backend.notesandpapers.dpdns.org/api/v1"
 	},
 	"observability": { "enabled": true }

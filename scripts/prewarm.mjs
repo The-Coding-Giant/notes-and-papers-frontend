@@ -9,7 +9,7 @@ const flag = (name, fallback) => {
   const i = args.indexOf(`--${name}`);
   return i >= 0 ? args[i + 1] : fallback;
 };
-const base = (args.find((a) => a.startsWith("http")) ?? "https://notesandpapers.dpdns.org").replace(/\/$/, "");
+const base = (args.find((a) => a.startsWith("http")) ?? "https://notesandpapers.in").replace(/\/$/, "");
 const concurrency = Number(flag("concurrency", 2));
 const limit = Number(flag("limit", Infinity));
 const offset = Number(flag("offset", 0));
