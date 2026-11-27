@@ -42,7 +42,7 @@ export function DownloadManager({
     track("download_attempt", { paper_slug: paper.slug });
 
     try {
-      const res = await fetch(`/api/download/${paper.slug}`, {
+      const res = await fetch(`/api/download/${paper.slug}?mode=url`, {
         cache: "no-store",
         credentials: "same-origin",
       });
@@ -57,6 +57,26 @@ export function DownloadManager({
         throw new Error("This PDF is still being prepared. Please try again later.");
       }
 
+      // Normal case: the server answers with a short-lived link to the stored file and the browser opens it. The link tells
+      // the browser to save the file, so the download starts without leaving this page.
+      if (res.ok && (res.headers.get("content-type") ?? "").includes("json")) {
+        const { url, freeLeft } = (await res.json()) as { url: string; freeLeft: number | null };
+        window.location.assign(url);
+        rememberDownload({ slug: paper.slug, title: paper.title, href: paperHref(paper) });
+        setDownloaded(true);
+        setProgress(100);
+        setStatusMessage("Your download has started!");
+        toast.success(
+          freeLeft === null
+            ? "Download started"
+            : freeLeft === 0
+              ? "Download started. That was your last free download. Log in to keep downloading."
+              : `Download started. ${freeLeft} free download left. Log in for unlimited downloads.`,
+        );
+        return;
+      }
+
+      // The API had to build the PDF itself: it is sent in this response.
       const isPdf = (res.headers.get("content-type") ?? "").includes("pdf");
       if (!res.ok || !isPdf) {
         throw new Error("Could not download the PDF at this moment. Please try again.");

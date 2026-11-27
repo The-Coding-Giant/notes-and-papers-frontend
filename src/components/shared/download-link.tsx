@@ -33,10 +33,22 @@ export function DownloadLink({
     setSlow(false);
     const wait = setTimeout(() => setSlow(true), 5000);
     try {
-      const res = await fetch(href, { cache: "no-store", credentials: "same-origin" });
+      const res = await fetch(`${href}${href.includes("?") ? "&" : "?"}mode=url`, { cache: "no-store", credentials: "same-origin" });
       if (res.redirected && new URL(res.url).pathname.startsWith("/login")) {
         track("login_required", { paper_slug: slug });
         window.location.assign(res.url); // free downloads used up or the session ended: sign in, then back to this paper
+        return;
+      }
+      if (res.ok && (res.headers.get("content-type") ?? "").includes("json")) {
+        const { url, freeLeft } = (await res.json()) as { url: string; freeLeft: number | null };
+        window.location.assign(url); // a short-lived link to the stored file: the browser saves it
+        toast.success(
+          freeLeft === null
+            ? "Your PDF is downloading"
+            : freeLeft === 0
+              ? "Downloading. That was your last free download. Log in to keep downloading."
+              : `Downloading. ${freeLeft} free download left. Log in for unlimited downloads.`,
+        );
         return;
       }
       if (res.status === 404)
