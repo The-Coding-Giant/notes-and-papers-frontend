@@ -2,6 +2,10 @@
 
 Last updated: 2026-11-14.
 
+## Current state (2026-11-27, supersedes everything below)
+
+Domain `https://notesandpapers.in` (Cloudflare proxy in front, SSL Full strict) -> Vercel Hobby, account `networkteleprov-3689`, deployed ONLY by CLI from an export folder outside any git repo (see `handover.md`). Old domain redirects (301) at Cloudflare. Backend: Render free, `https://backend.notesandpapers.dpdns.org`. The Cloudflare Workers setup is a fallback. Required Vercel env: `NEXT_PUBLIC_SITE_URL=https://notesandpapers.in`, `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_TELEGRAM_URL`, `NEXT_PUBLIC_INSTAGRAM_URL`, `REVALIDATE_SECRET` (secret, also the free-download secret), `INDEXNOW_KEY`.
+
 ## Current production target (supersedes Cloudflare instructions below)
 
 Production `notesandpapers.dpdns.org` is on **Vercel**, linked by `.vercel/project.json` to project `notes-and-papers-frontend`. Deploy committed code with `npm.cmd run vercel:deploy`. That script exports HEAD without Git history into a verified temporary directory, preserving the Vercel account's existing production environment and avoiding Hobby-plan commit-author restrictions. Push alone does not guarantee a production deploy. Do not replace production DNS or attach the domain to the old Cloudflare Workers.

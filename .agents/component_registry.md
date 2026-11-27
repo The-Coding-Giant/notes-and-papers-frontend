@@ -53,3 +53,9 @@
 YearTabs, AdSlot.
 
 - **ActivityRankings (admin top downloaded papers and search terms, counts, links, no-result hints, period/empty states):** src/components/admin/activity-rankings.tsx; shared by overview, Insights and Analytics.
+
+## Added 2026-11-27
+- `src/components/shared/link.tsx` — `Link` wrapper around `next/link` with `prefetch={false}` by default; import it instead of `next/link`.
+- `src/components/shared/clarity.tsx` — Microsoft Clarity loader (lazy, skipped on private routes).
+- `src/lib/track.ts` — batched analytics queue + visit source detection (`meta.src`).
+- `src/app/api/download/[slug]/route.ts` — free-download counter (`np_free`) and `?mode=url` link-only mode.

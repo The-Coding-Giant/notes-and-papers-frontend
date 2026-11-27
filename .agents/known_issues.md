@@ -30,5 +30,9 @@
 - **Client CORS block on support inquiries (Resolved):** `apiFetch("/contact/my")` directly targeted Render backend from `localhost:3010`, triggering browser CORS blocks. Switched client calls to same-origin Next.js BFF proxy (`/api/backend/contact`).
 - **Admin reports 422 Unprocessable Entity (Resolved):** FastAPI strictly validated `status: Literal["open", "resolved", "dismissed"]`. Querying `status=all` failed validation. Removed `status=all` from queries and handled filtering client-side.
 - **Persistent black dot and duplicate messages in student chat (Resolved):** Removed hardcoded status dots from mascot button; conditioned indicator strictly on unread admin replies. Added `sanitizeMessages` to deduplicate stored tour completion alerts and added a "Clear Chat" button.
-
-
+- **Vercel Hobby request cap (Open, 2026-11-27):** 1,000,000 CDN requests per 30 days; at ~10k visits/day the account is paused within days. Mitigations done: icon cache headers, no-prefetch links, batched analytics, direct-link downloads. Needed: Cloudflare page caching or a paid host.
+- **Cloudflare cached page data (Resolved, 2026-11-27):** `text/x-component` was cached under a page URL because Cloudflare ignores `Vary`; fixed by excluding `rsc` requests from the CDN cache headers in `next.config.ts` (purge the cache after any recurrence).
+- **Vercel GitHub builds Blocked (Accepted):** pushes create deployments blocked for "commit author" on Hobby; deploy by CLI from a folder outside any git repo.
+- **Huge exam pages (Open):** `/exams/upsc` ~6 MB, `/exams/ugc-net` ~5.4 MB, `/exams/ssc` ~2.3 MB, `/exams/gate` ~2.1 MB of HTML.
+- **Clarity dashboard empty (Open):** the tag loads (`clarity.ms/tag/zjzvhsq1w9`, 200) but recordings were not visible; check blockers/extensions and wait for first processing.
+- **Free downloads reset by clearing cookies (Accepted).**
