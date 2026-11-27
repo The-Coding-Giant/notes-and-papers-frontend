@@ -17,6 +17,14 @@ export default function PrivacyPage() {
         <li>Bookmarks, download history and uploads linked to your account.</li>
         <li>Search queries, stored to improve results and find missing content.</li>
         <li>A hashed form of your IP address for rate limiting and download counts.</li>
+        <li>
+          Usage statistics: which pages are viewed and which site or link a visit came from (only the site name is kept).
+        </li>
+        <li>
+          Microsoft Clarity records how pages are used (clicks, scrolling and anonymous session replays) to help us improve the
+          site. It uses cookies and sends this data to Microsoft; see Microsoft&apos;s privacy statement. It is not loaded on
+          login, account or admin pages.
+        </li>
       </ul>
       <h2>How we use it</h2>
       <p>

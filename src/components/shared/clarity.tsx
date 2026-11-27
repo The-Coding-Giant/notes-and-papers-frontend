@@ -1,0 +1,21 @@
+"use client";
+
+import Script from "next/script";
+import { usePathname } from "next/navigation";
+
+/** Microsoft Clarity (free heatmaps and session replays). The project id is public by design. */
+const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID || "zjzvhsq1w9";
+
+// Not loaded on account, login or admin pages, so nothing typed there is ever recorded.
+const SKIP = ["/admin", "/account", "/login", "/signup", "/forgot-password", "/upload"];
+
+/** Loads the tag after the page has become idle ("lazyOnload"), so it never competes with the content. */
+export function Clarity() {
+  const path = usePathname();
+  if (SKIP.some((p) => path === p || path.startsWith(`${p}/`))) return null;
+  return (
+    <Script id="clarity" strategy="lazyOnload">
+      {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${CLARITY_ID}");`}
+    </Script>
+  );
+}
