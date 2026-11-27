@@ -75,7 +75,11 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   verification: {
-    google: "6kg8ml3F16HFts5p3ygtf5Kpr93ve4XNjX5fcRVbPl8",
+    // One tag per Search Console property: the old address and notesandpapers.in.
+    google: [
+      "6kg8ml3F16HFts5p3ygtf5Kpr93ve4XNjX5fcRVbPl8",
+      "oBpC8JQ9tBf1KQ2KnteGFOaUcD1RHnGcOEcdxStu0C4",
+    ],
     // Bing Webmaster Tools: set NEXT_PUBLIC_BING_VERIFICATION to the "content" value of the msvalidate.01 meta tag.
     ...(process.env.NEXT_PUBLIC_BING_VERIFICATION
       ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION } }
