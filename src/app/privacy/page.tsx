@@ -22,8 +22,8 @@ export default function PrivacyPage() {
         </li>
         <li>
           Microsoft Clarity records how pages are used (clicks, scrolling and anonymous session replays) to help us improve the
-          site. It uses cookies and sends this data to Microsoft; see Microsoft&apos;s privacy statement. It is not loaded on
-          login, account or admin pages.
+          site. It uses cookies and sends this data to Microsoft; see Microsoft&apos;s privacy statement. What you type on the
+          login page is masked, and it is not loaded on sign-up, password-reset, account, upload or admin pages.
         </li>
       </ul>
       <h2>How we use it</h2>

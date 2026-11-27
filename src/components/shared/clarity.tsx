@@ -6,8 +6,9 @@ import { usePathname } from "next/navigation";
 /** Microsoft Clarity (free heatmaps and session replays). The project id is public by design. */
 const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID || "zjzvhsq1w9";
 
-// Not loaded on account, login or admin pages, so nothing typed there is ever recorded.
-const SKIP = ["/admin", "/account", "/login", "/signup", "/forgot-password", "/upload"];
+// Not loaded on account, sign-up, password-reset, upload or admin pages. The login page is recorded, with its form masked
+// (data-clarity-mask on the form), so the email and password typed there never reach Clarity.
+const SKIP = ["/admin", "/account", "/signup", "/forgot-password", "/upload"];
 
 /** Loads the tag after the page has become idle ("lazyOnload"), so it never competes with the content. */
 export function Clarity() {

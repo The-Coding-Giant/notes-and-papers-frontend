@@ -51,7 +51,7 @@ export function LoginForm({ next = "/account" }: { next?: string }) {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4" data-clarity-mask="True">
       <p className="text-xs text-muted-foreground">Fields marked * are required.</p>
       <Field
         id="email"
