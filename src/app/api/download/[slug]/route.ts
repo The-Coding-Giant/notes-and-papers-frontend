@@ -3,13 +3,28 @@ import { NextResponse } from "next/server";
 import { getAccessToken } from "@/lib/auth/session";
 import { API_URL } from "@/lib/env";
 
-/** How many papers a visitor may download before the site asks them to log in. */
-const FREE_DOWNLOADS = 2;
+/** How many papers a visitor may download before the site asks them to log in: the admin's setting (Settings -> Downloads before
+ * login), read from the API and remembered for 30 s. If the API cannot be reached the last value (or 2) is used. */
+const DEFAULT_FREE_DOWNLOADS = 2;
 const FREE_COOKIE = "np_free";
+let policy = { at: 0, count: DEFAULT_FREE_DOWNLOADS };
+
+async function freeDownloads(): Promise<number> {
+  if (Date.now() - policy.at < 30_000) return policy.count;
+  try {
+    const r = await fetch(`${API_URL}/download-policy`, { cache: "no-store", signal: AbortSignal.timeout(4000) });
+    const j = r.ok ? ((await r.json()) as { free_count?: unknown }) : null;
+    if (j && typeof j.free_count === "number") policy = { at: Date.now(), count: j.free_count };
+    else policy = { ...policy, at: Date.now() };
+  } catch {
+    policy = { ...policy, at: Date.now() };
+  }
+  return policy.count;
+}
 
 /**
  * GET /api/download/<slug>
- * Signed-in visitors download without limit. A signed-out visitor gets FREE_DOWNLOADS papers first (counted in a cookie;
+ * Signed-in visitors download without limit. A signed-out visitor gets the admin's number of papers first (counted in a cookie;
  * clearing it resets the count, which is accepted), then is sent to the login page.
  *
  * With `?mode=url` the answer is JSON `{ url, freeLeft }`: a short-lived link straight to the stored file, which the browser
@@ -22,10 +37,12 @@ export async function GET(req: Request, ctx: { params: Promise<{ slug: string }>
   const token = await getAccessToken();
 
   let used = 0;
+  let freeTotal = 0;
   if (!token) {
+    freeTotal = await freeDownloads();
     const store = await cookies();
     used = Number.parseInt(store.get(FREE_COOKIE)?.value ?? "0", 10) || 0;
-    if (used >= FREE_DOWNLOADS) return toLogin(req, slug);
+    if (used >= freeTotal) return toLogin(req, slug);
   }
 
   const headers: Record<string, string> = {};
@@ -40,7 +57,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ slug: string }>
   }).catch(() => null);
 
   // A signed-out visitor's count only goes up when a file is really sent.
-  const free = token ? null : { used: used + 1 };
+  const free = token ? null : { used: used + 1, total: freeTotal };
 
   if (upstream?.status === 200 && upstream.body) return pdf(upstream.body, slug, free);
 
@@ -76,21 +93,21 @@ function countCookie(used: number) {
   return `${FREE_COOKIE}=${used}; Path=/; Max-Age=${60 * 60 * 24 * 365}; HttpOnly; SameSite=Lax; Secure`;
 }
 
-function linkOnly(url: string, free: { used: number } | null) {
+function linkOnly(url: string, free: { used: number; total: number } | null) {
   const headers = new Headers({ "Content-Type": "application/json", "Cache-Control": "no-store" });
   if (free) headers.append("Set-Cookie", countCookie(free.used));
-  const freeLeft = free ? Math.max(0, FREE_DOWNLOADS - free.used) : null;
+  const freeLeft = free ? Math.max(0, free.total - free.used) : null;
   return new Response(JSON.stringify({ url, freeLeft }), { headers });
 }
 
-function pdf(body: ReadableStream<Uint8Array>, slug: string, free: { used: number } | null) {
+function pdf(body: ReadableStream<Uint8Array>, slug: string, free: { used: number; total: number } | null) {
   const headers = new Headers({
     "Content-Type": "application/pdf",
     "Content-Disposition": `attachment; filename="${slug}.pdf"`,
     "Cache-Control": "no-store",
   });
   if (free) {
-    headers.set("X-Free-Downloads-Left", String(Math.max(0, FREE_DOWNLOADS - free.used)));
+    headers.set("X-Free-Downloads-Left", String(Math.max(0, free.total - free.used)));
     headers.append("Set-Cookie", countCookie(free.used));
   }
   return new Response(body, { headers });

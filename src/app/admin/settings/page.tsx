@@ -12,6 +12,11 @@ export default async function SettingsPage() {
     alert_recipients: raw.alert_recipients ?? [],
     feature_flags: raw.feature_flags ?? {},
     rate_limits: raw.rate_limits ?? {},
+    download_access: {
+      free_enabled: raw.download_access?.free_enabled ?? true,
+      free_count: raw.download_access?.free_count ?? 2,
+      login_on_storage_error: raw.download_access?.login_on_storage_error ?? true,
+    },
   };
   return (
     <>

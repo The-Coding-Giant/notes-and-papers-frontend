@@ -15,6 +15,7 @@ export interface SettingsValues {
   alert_recipients: string[];
   feature_flags: Record<string, boolean>;
   rate_limits: Record<string, number>;
+  download_access: { free_enabled: boolean; free_count: number; login_on_storage_error: boolean };
 }
 
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -28,6 +29,9 @@ export function SettingsForm({ initial }: { initial: SettingsValues }) {
   const [limits, setLimits] = useState(
     Object.fromEntries(Object.entries(initial.rate_limits).map(([k, v]) => [k, String(v)])),
   );
+  const [freeOn, setFreeOn] = useState(initial.download_access.free_enabled);
+  const [freeCount, setFreeCount] = useState(String(initial.download_access.free_count));
+  const [loginOnError, setLoginOnError] = useState(initial.download_access.login_on_storage_error);
   const [busy, setBusy] = useState(false);
 
   const confN = Number(conf);
@@ -48,7 +52,8 @@ export function SettingsForm({ initial }: { initial: SettingsValues }) {
   const limitErr = Object.values(limits).some((v) => !/^\d+$/.test(v) || Number(v) < 1)
     ? "Rate limits must be whole numbers of 1 or more"
     : undefined;
-  const valid = !confErr && !dropErr && !mailErr && !limitErr;
+  const freeErr = !/^\d+$/.test(freeCount) || Number(freeCount) > 20 ? "A whole number from 0 to 20" : undefined;
+  const valid = !confErr && !dropErr && !mailErr && !limitErr && !freeErr;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -63,6 +68,7 @@ export function SettingsForm({ initial }: { initial: SettingsValues }) {
           alert_recipients: list,
           feature_flags: flags,
           rate_limits: Object.fromEntries(Object.entries(limits).map(([k, v]) => [k, Number(v)])),
+          download_access: { free_enabled: freeOn, free_count: Number(freeCount), login_on_storage_error: loginOnError },
         },
       });
       toast.success("Settings saved");
@@ -111,6 +117,38 @@ export function SettingsForm({ initial }: { initial: SettingsValues }) {
             onChange={(e) => setDrop(e.target.value)}
           />
         </Field>
+      </fieldset>
+
+      <fieldset className="space-y-4 border-2 border-border bg-card p-4">
+        <legend className="px-1 text-sm font-semibold">Downloads before login</legend>
+        <label className="flex items-center gap-2 text-sm">
+          <input type="checkbox" checked={freeOn} onChange={(e) => setFreeOn(e.target.checked)} /> Let visitors without an
+          account download some papers
+        </label>
+        <Field
+          id="free"
+          label="Free papers before login"
+          error={freeErr}
+          hint="Counted per browser. Off (or 0) means everyone must log in before the first download. Takes effect within 30 seconds."
+        >
+          <Input
+            id="free"
+            inputMode="numeric"
+            value={freeCount}
+            invalid={!!freeErr}
+            disabled={!freeOn}
+            onChange={(e) => setFreeCount(e.target.value)}
+          />
+        </Field>
+        <label className="flex items-center gap-2 text-sm">
+          <input type="checkbox" checked={loginOnError} onChange={(e) => setLoginOnError(e.target.checked)} /> When Backblaze
+          refuses a request, require login for every download until 00:00 UTC (05:30 IST)
+        </label>
+        <p className="text-xs text-muted-foreground">
+          Backblaze refuses requests once its free daily allowance is used. With the box ticked, visitors without an account are
+          then sent to the login page and signed-in visitors keep downloading (from the next bucket or the Telegram backup).
+          The block ends by itself at the daily reset, and also when the site restarts.
+        </p>
       </fieldset>
 
       <fieldset className="space-y-4 border-2 border-border bg-card p-4">
