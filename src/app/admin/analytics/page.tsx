@@ -15,6 +15,7 @@ interface Analytics {
   hourly?: { hour: string; type: string; n: number }[];
   top_pages: { path: string; n: number }[];
   top_sources?: { src: string; n: number }[];
+  archive?: { days: number; missing: string[]; updated: string | null; error: string | null } | null;
   top_searches: AdminTopSearch[];
   top_papers: AdminTopDownload[];
   funnel: { step: string; n: number }[];
@@ -100,6 +101,15 @@ export default async function AnalyticsPage(props: PageProps<"/admin/analytics">
           </nav>
         }
       />
+      {a.archive && (
+        <p className="mb-3 text-xs text-muted-foreground">
+          {a.archive.error
+            ? `Older days could not be loaded from the Backblaze summaries right now (${a.archive.error}); the newest days are shown.`
+            : `The newest days are live. ${a.archive.days} older day${a.archive.days === 1 ? "" : "s"} come from the daily summaries stored in Backblaze` +
+              (a.archive.updated ? ` (updated ${a.archive.updated.slice(0, 10)})` : "") +
+              (a.archive.missing.length ? `; ${a.archive.missing.length} day${a.archive.missing.length === 1 ? "" : "s"} have no summary yet.` : ".")}
+        </p>
+      )}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Page views" value={a.totals.page_view ?? 0} />
         <StatCard label="Visits (sessions)" value={a.sessions} />
