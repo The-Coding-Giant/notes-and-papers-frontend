@@ -15,6 +15,7 @@ export default function PrivacyPage() {
       <ul>
         <li>Account details (email, display name) when you sign up.</li>
         <li>Bookmarks, download history and uploads linked to your account.</li>
+        <li>Support chat messages, which are deleted automatically after 7 days without a new message.</li>
         <li>Search queries, stored to improve results and find missing content.</li>
         <li>A hashed form of your IP address for rate limiting and download counts.</li>
         <li>
