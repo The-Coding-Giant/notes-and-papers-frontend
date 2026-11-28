@@ -10,12 +10,12 @@ const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID || "zjzvhsq1w9";
 // (data-clarity-mask on the form), so the email and password typed there never reach Clarity.
 const SKIP = ["/admin", "/account", "/signup", "/forgot-password", "/upload"];
 
-/** Loads the tag after the page has become idle ("lazyOnload"), so it never competes with the content. */
+/** Loads the tag right after the page becomes interactive ("afterInteractive"); "lazyOnload" never fired on long pages. */
 export function Clarity() {
   const path = usePathname();
   if (SKIP.some((p) => path === p || path.startsWith(`${p}/`))) return null;
   return (
-    <Script id="clarity" strategy="lazyOnload">
+    <Script id="clarity" strategy="afterInteractive">
       {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${CLARITY_ID}");`}
     </Script>
   );
