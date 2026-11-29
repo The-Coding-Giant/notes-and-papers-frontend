@@ -74,6 +74,13 @@ export async function GET(req: Request, ctx: { params: Promise<{ slug: string }>
     });
   }
   if (upstream?.status === 401) return toLogin(req, slug);
+  if (upstream?.status === 429) {
+    const body = (await upstream.json().catch(() => null)) as { error?: { message?: string } } | null;
+    return new NextResponse(body?.error?.message ?? "Too many downloads. Please try again later.", {
+      status: 429,
+      headers: { "Retry-After": upstream.headers.get("retry-after") ?? "600" },
+    });
+  }
   return unavailable();
 }
 

@@ -16,6 +16,7 @@ export default async function SettingsPage() {
       free_enabled: raw.download_access?.free_enabled ?? true,
       free_count: raw.download_access?.free_count ?? 2,
       login_on_storage_error: raw.download_access?.login_on_storage_error ?? true,
+      per_hour: raw.download_access?.per_hour ?? 20,
     },
   };
   return (

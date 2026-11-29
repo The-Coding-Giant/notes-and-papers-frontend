@@ -15,7 +15,7 @@ export interface SettingsValues {
   alert_recipients: string[];
   feature_flags: Record<string, boolean>;
   rate_limits: Record<string, number>;
-  download_access: { free_enabled: boolean; free_count: number; login_on_storage_error: boolean };
+  download_access: { free_enabled: boolean; free_count: number; login_on_storage_error: boolean; per_hour: number };
 }
 
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -32,6 +32,7 @@ export function SettingsForm({ initial }: { initial: SettingsValues }) {
   const [freeOn, setFreeOn] = useState(initial.download_access.free_enabled);
   const [freeCount, setFreeCount] = useState(String(initial.download_access.free_count));
   const [loginOnError, setLoginOnError] = useState(initial.download_access.login_on_storage_error);
+  const [perHour, setPerHour] = useState(String(initial.download_access.per_hour));
   const [busy, setBusy] = useState(false);
 
   const confN = Number(conf);
@@ -53,7 +54,8 @@ export function SettingsForm({ initial }: { initial: SettingsValues }) {
     ? "Rate limits must be whole numbers of 1 or more"
     : undefined;
   const freeErr = !/^\d+$/.test(freeCount) || Number(freeCount) > 20 ? "A whole number from 0 to 20" : undefined;
-  const valid = !confErr && !dropErr && !mailErr && !limitErr && !freeErr;
+  const hourErr = !/^\d+$/.test(perHour) || Number(perHour) < 1 || Number(perHour) > 500 ? "A whole number from 1 to 500" : undefined;
+  const valid = !confErr && !dropErr && !mailErr && !limitErr && !freeErr && !hourErr;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -68,7 +70,7 @@ export function SettingsForm({ initial }: { initial: SettingsValues }) {
           alert_recipients: list,
           feature_flags: flags,
           rate_limits: Object.fromEntries(Object.entries(limits).map(([k, v]) => [k, Number(v)])),
-          download_access: { free_enabled: freeOn, free_count: Number(freeCount), login_on_storage_error: loginOnError },
+          download_access: { free_enabled: freeOn, free_count: Number(freeCount), login_on_storage_error: loginOnError, per_hour: Number(perHour) },
         },
       });
       toast.success("Settings saved");
@@ -139,6 +141,14 @@ export function SettingsForm({ initial }: { initial: SettingsValues }) {
             disabled={!freeOn}
             onChange={(e) => setFreeCount(e.target.value)}
           />
+        </Field>
+        <Field
+          id="perhour"
+          label="Downloads per hour for each account"
+          error={hourErr}
+          hint="A signed-in account that reaches this number must wait until an hour has passed since its earliest download. Takes effect within 30 seconds."
+        >
+          <Input id="perhour" inputMode="numeric" value={perHour} invalid={!!hourErr} onChange={(e) => setPerHour(e.target.value)} />
         </Field>
         <label className="flex items-center gap-2 text-sm">
           <input type="checkbox" checked={loginOnError} onChange={(e) => setLoginOnError(e.target.checked)} /> When Backblaze

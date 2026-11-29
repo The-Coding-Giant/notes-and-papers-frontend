@@ -53,6 +53,10 @@ export function DownloadManager({
         return;
       }
 
+      if (res.status === 429) {
+        throw new Error((await res.text()) || "You have reached the hourly download limit. Please try again later.");
+      }
+
       if (res.status === 404) {
         throw new Error("This PDF is still being prepared. Please try again later.");
       }
