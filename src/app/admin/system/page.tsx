@@ -48,9 +48,20 @@ const TESTS = [
   },
 ];
 
+interface Traffic {
+  day_utc: string;
+  requests: number;
+  bytes: number;
+  routes: { route: string; requests: number; bytes: number }[];
+  callers: { caller: string; requests: number; bytes: number; agent: string }[];
+}
+
+const mb = (n: number) => `${(n / 1048576).toFixed(n < 10485760 ? 2 : 1)} MB`;
+
 export default async function SystemPage() {
   if ((await getMe())?.role !== "admin") return <NoPermission />;
   const sys = await authedFetch<System>("/admin/system", {}, "/admin/system");
+  const traffic = await authedFetch<Traffic>("/admin/traffic", {}, "/admin/system").catch(() => null);
 
   // Filter out unused legacy checks (e.g. Google Drive backup, which was replaced by B2 & Telegram)
   const checks = sys.checks.filter(
@@ -99,6 +110,41 @@ export default async function SystemPage() {
           hint="Stored in B2 storage vault"
         />
       </div>
+
+      {traffic && (
+        <section className="mt-8 border-2 border-border bg-card shadow-hard-sm min-w-0 max-w-full overflow-hidden">
+          <h2 className="border-b-2 border-border px-4 py-3 text-lg font-bold uppercase tracking-wide">API traffic today</h2>
+          <p className="px-4 pt-3 text-xs text-muted-foreground">
+            What the API has sent out since 00:00 UTC ({traffic.day_utc}), counted in memory and restarted when the server
+            restarts: {traffic.requests.toLocaleString("en-IN")} requests, {mb(traffic.bytes)}. Render counts these bytes
+            against its monthly allowance. A caller that is not the website or Cloudflare and sends a lot is probably a bot.
+          </p>
+          <div className="grid gap-6 p-4 lg:grid-cols-2">
+            <div className="min-w-0">
+              <h3 className="mb-2 text-sm font-semibold">Biggest endpoints</h3>
+              <ul className="space-y-1 text-xs">
+                {traffic.routes.map((r) => (
+                  <li key={r.route} className="flex justify-between gap-3">
+                    <span className="truncate font-mono">{r.route}</span>
+                    <span className="shrink-0 tabular-nums">{r.requests.toLocaleString("en-IN")} calls · {mb(r.bytes)}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="min-w-0">
+              <h3 className="mb-2 text-sm font-semibold">Biggest callers</h3>
+              <ul className="space-y-1 text-xs">
+                {traffic.callers.map((c) => (
+                  <li key={c.caller} className="flex justify-between gap-3" title={c.agent}>
+                    <span className="truncate font-mono">{c.caller} <span className="text-muted-foreground">{c.agent}</span></span>
+                    <span className="shrink-0 tabular-nums">{c.requests.toLocaleString("en-IN")} calls · {mb(c.bytes)}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      )}
 
       {sys.production && sys.production_errors.length > 0 && (
         <p
