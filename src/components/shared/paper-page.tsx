@@ -12,7 +12,7 @@ import { getLatestPapers, getPaper, getPaperRedirect } from "@/lib/api/public";
 import type { PaperSummary } from "@/lib/api/types";
 import { kindLabel, paperContext, paperHref, routes, subjectHref } from "@/lib/routes";
 import { cleanPreviewExcerpt } from "@/lib/sanitize-preview";
-import { buildMetadata, faqLd, learningResourceLd, paperMeta } from "@/lib/seo";
+import { boardPaperInfo, buildMetadata, faqLd, learningResourceLd, paperMeta } from "@/lib/seo";
 import { getRbseSubjectBySlug, matchRbseSubject } from "@/lib/rbse-channels";
 
 export async function paperMetadata(slug: string) {
@@ -53,6 +53,7 @@ export async function PaperPage({
   if (paperHref(p) !== here) permanentRedirect(paperHref(p));
   const selfPath = paperHref(p);
   const m = paperMeta(p);
+  const board = boardPaperInfo(p);
   const ready = p.file_available;
 
   const isCourse = Boolean(p.course_slug && p.term_slug);
@@ -321,12 +322,36 @@ export async function PaperPage({
         </p>
       </section>
 
-      <details className="max-w-5xl border-b border-border pb-4">
+      <details open className="max-w-5xl border-b border-border pb-4">
         <summary className="cursor-pointer py-2">
           <h2 id="about-heading" className="inline text-lg sm:text-2xl">
             About this paper
           </h2>
         </summary>
+        {board ? (
+          <div className="mt-3 space-y-3 text-sm sm:text-lg leading-relaxed text-muted-foreground">
+            <p>
+              This is the RBSE Rajasthan Board Class {board.cls} {board.subject} {board.type.toLowerCase()} question paper
+              {board.session ? ` for the ${board.session} session` : ""}
+              {board.code ? `, paper code ${board.code}` : ""}
+              {board.examDate ? `. The paper is dated ${board.examDate}` : ""}.
+              {p.pages ? ` The PDF has ${p.pages} pages` : ""}
+              {p.pages && p.pdf_size_bytes ? ` (about ${Math.max(1, Math.round(p.pdf_size_bytes / 1024))} KB)` : ""}
+              {p.pages ? "." : ""}
+            </p>
+            <p>
+              {/pre[- ]?board/i.test(board.type)
+                ? "Pre-board papers are set as a rehearsal for the board examination, so they follow the full syllabus and the board's question pattern."
+                : "Half-yearly papers test the syllabus taught in the first half of the session and follow the same question pattern as the annual examination."}{" "}
+              Solve it in the time given, then check your answers against your textbook and notes. Papers of the other
+              subjects of Class {board.cls} are listed below under related papers.{" "}
+              <Link href={subjectHref(p)} className="text-link underline">
+                More {p.exam_name ?? "exam"} papers
+              </Link>
+              .
+            </p>
+          </div>
+        ) : (
         <p className="mt-3 text-sm sm:text-lg leading-relaxed text-muted-foreground">
           This is the {p.year ? `${p.year} ` : ""}
           {topic} {kindLabel(p.kind).toLowerCase()}
@@ -342,6 +367,7 @@ export async function PaperPage({
           </Link>
           .
         </p>
+        )}
       </details>
 
       {cleanedExcerpt && (

@@ -127,7 +127,59 @@ export function subjectMeta(s: SubjectDetail) {
   };
 }
 
+/** What the title of an RBSE (Rajasthan Board) paper says, in plain parts: "Half Yearly Science 905 211125 - RBSE Class 9 Half Yearly, 2026".
+ * Returns null for any other title, which then keeps the generic wording. The session is the school year that ends in `year`;
+ * the paper code and the date (ddmmyy) are the numbers in the title. Nothing is invented: a part that is missing stays out. */
+export interface BoardPaperInfo {
+  cls: string;
+  subject: string;
+  type: string;
+  session: string | null;
+  code: string | null;
+  examDate: string | null;
+}
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+export function boardPaperInfo(p: Pick<PaperDetail, "title" | "year" | "exam_slug">): BoardPaperInfo | null {
+  if (p.exam_slug !== "uni-rajasthanboard") return null;
+  const m = /^(.+?)\s+-\s+RBSE\s+Class\s+(\d{1,2})\s+(.+?),?\s*(\d{4})?\s*$/i.exec(p.title.trim());
+  if (!m) return null;
+  let left = m[1].replace(/\s+/g, " ").trim();
+  const type = m[3].replace(/\s+/g, " ").trim();
+  let date: string | null = null;
+  let code: string | null = null;
+  const d = /\s\(?(\d{2})(\d{2})(\d{2})\)?$/.exec(left);
+  if (d && +d[1] >= 1 && +d[1] <= 31 && +d[2] >= 1 && +d[2] <= 12) {
+    date = `${+d[1]} ${MONTHS[+d[2] - 1]} 20${d[3]}`;
+    left = left.slice(0, d.index).trim();
+  }
+  const c = /\s\(?(\d{3,4})\)?$/.exec(left);
+  if (c) {
+    code = c[1];
+    left = left.slice(0, c.index).trim();
+  }
+  const subject = left.replace(/^(half[- ]?yearly|pre[- ]?board|model paper|annual|quarterly)\s+/i, "").trim();
+  if (!subject) return null;
+  const year = p.year ?? (m[4] ? Number(m[4]) : null);
+  const session = year ? `${year - 1}-${String(year).slice(2)}` : null;
+  return { cls: m[2], subject, type, session, code, examDate: date };
+}
+
 export function paperMeta(p: PaperDetail) {
+  const board = boardPaperInfo(p);
+  if (board) {
+    const kind = /pre[- ]?board/i.test(board.type) ? "Pre-Board" : /half/i.test(board.type) ? "Half Yearly" : board.type;
+    const core = `RBSE Class ${board.cls} ${board.subject} ${kind}`;
+    return {
+      title: `${core} Paper${board.session ? ` ${board.session}` : ""} PDF`,
+      description:
+        `Download RBSE Rajasthan Board Class ${board.cls} ${board.subject} ${kind} question paper${board.session ? ` ${board.session}` : ""} as a PDF` +
+        `${board.code ? ` (paper code ${board.code})` : ""}${p.pages ? `, ${p.pages} pages` : ""}. Free previous year paper for exam practice.`,
+      h1: `${core} Question Paper${board.session ? ` ${board.session}` : ""}`,
+      label: `RBSE Class ${board.cls}`,
+    };
+  }
   const label = termLabel(p.term_kind, p.term_number);
   const year = p.year ? `${p.year} ` : "";
   if (!p.course_name) {
