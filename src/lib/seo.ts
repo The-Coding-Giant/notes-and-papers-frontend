@@ -3,7 +3,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/env";
 import type { CourseDetail, PaperDetail, SubjectDetail, TermDetail } from "@/lib/api/types";
 import { kindLabel, paperHref, termLabel, yearRange } from "@/lib/routes";
 
-export const absoluteUrl = (path: string) => `${SITE_URL}${path === "/" ? "" : path}`;
+export const absoluteUrl = (path: string) => `${SITE_URL}${path === "/" ? "/" : path}`;
 
 /** Clip to a hard character budget without cutting mid-word where possible. */
 export function clip(text: string, max: number) {

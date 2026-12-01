@@ -13,10 +13,11 @@ import { prebuiltPaths } from "@/lib/static-params";
 export const revalidate = 2592000;
 export const dynamicParams = true;
 
-// Subject pages with a single paper are noindex and not in the sitemap, so they are built on first visit only.
+// Prebuild up to 1,000 subject pages at deploy time on Vercel; remaining subject pages build on first visit via ISR.
 export async function generateStaticParams() {
   return (await prebuiltPaths("subjects"))
     .filter((p) => p.length === 5)
+    .slice(0, 1000)
     .map((p) => ({ university: p[1], course: p[2], term: p[3], subject: p[4] }));
 }
 
@@ -31,9 +32,8 @@ export async function generateMetadata(props: Props) {
     title: m.title,
     description: m.description,
     path: routes.subject(university, course, term, subject),
-    // A subject page with a single paper only repeats that paper's own page: kept out of search results (and out of the
-    // sitemap) so Google sees one strong page instead of two thin ones. Visitors can still reach it.
-    noindex: s.papers.length < 2,
+    // Keep empty subject pages out of search; subjects with 1 or more published papers are indexable.
+    noindex: s.papers.length === 0,
     keywords: [
       `${s.subject.name} question papers`,
       `${s.subject.name} pyq pdf`,

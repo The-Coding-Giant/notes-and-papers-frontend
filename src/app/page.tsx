@@ -24,9 +24,9 @@ import { cn } from "@/lib/utils";
 export const revalidate = 604800;
 
 export const metadata = buildMetadata({
-  title: "UNIRAJ, RTU & RBSE Question Papers PDF | Notes & Papers",
+  title: "Notes & Papers — UNIRAJ, RTU & RBSE Question Papers PDF",
   description:
-    "Download previous year question papers for UNIRAJ, RTU Kota and RBSE Classes 9-12. Browse by course, subject and year. Free PDFs.",
+    "Notes & Papers offers free previous year question papers for UNIRAJ, RTU Kota & RBSE Classes 9-12. Browse by course, subject and year. Free PDFs.",
   path: "/",
   keywords: [
     "rajasthan university question papers",
@@ -113,6 +113,11 @@ export default async function HomePage() {
           >
             Previous Year Papers
           </h1>
+
+          <p className="mx-auto max-w-2xl text-sm text-muted-foreground sm:text-base">
+            Notes &amp; Papers — Free previous year question papers for UNIRAJ, RTU Kota, RBSE &amp;
+            competitive exams.
+          </p>
 
           <div className="mx-auto max-w-2xl space-y-3 pt-1">
             <SearchBar size="lg" />
