@@ -18,7 +18,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
             const last = i === items.length - 1;
             return (
               <li
-                key={`${it.path}-${i}`}
+                key={`crumb-${i}`}
                 className={`min-w-0 shrink-0 items-center gap-1.5 ${i > 0 && i < items.length - 2 ? "hidden sm:inline-flex" : "inline-flex"}`}
               >
                 {last ? (
