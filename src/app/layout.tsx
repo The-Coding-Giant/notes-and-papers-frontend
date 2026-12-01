@@ -81,9 +81,10 @@ export const metadata: Metadata = {
       "oBpC8JQ9tBf1KQ2KnteGFOaUcD1RHnGcOEcdxStu0C4",
     ],
     // Bing Webmaster Tools: set NEXT_PUBLIC_BING_VERIFICATION to the "content" value of the msvalidate.01 meta tag.
-    ...(process.env.NEXT_PUBLIC_BING_VERIFICATION
-      ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION } }
-      : {}),
+    other: {
+      "google-adsense-account": "ca-pub-8393029873906688",
+      ...(process.env.NEXT_PUBLIC_BING_VERIFICATION ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION } : {}),
+    },
   },
 };
 
@@ -111,6 +112,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
         <link rel="icon" type="image/x-icon" sizes="48x48" href="/favicon.ico" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+        {/* Google AdSense: the site-verification snippet (it also loads the ad code once ads are switched on in AdSense). */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8393029873906688"
+          crossOrigin="anonymous"
+        />
         <script
           dangerouslySetInnerHTML={{
             __html:

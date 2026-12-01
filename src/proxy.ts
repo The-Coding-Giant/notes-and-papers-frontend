@@ -63,7 +63,7 @@ export const config = {
   matcher: [
     // Signed-in visitors carry the refresh cookie (np_refresh): their session is kept alive on every page.
     {
-      source: "/((?!api/|_next/|favicon.ico|robots.txt|sitemap|sitemaps/|indexnow).*)",
+      source: "/((?!api/|_next/|favicon.ico|robots.txt|ads.txt|sitemap|sitemaps/|indexnow).*)",
       has: [{ type: "cookie", key: "np_refresh" }],
     },
     // Pages that need an account: a signed-out visitor is sent to the login page.

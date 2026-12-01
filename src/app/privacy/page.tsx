@@ -26,6 +26,11 @@ export default function PrivacyPage() {
           site. It uses cookies and sends this data to Microsoft; see Microsoft&apos;s privacy statement. What you type on the
           login page is masked, and it is not loaded on sign-up, password-reset, account, upload or admin pages.
         </li>
+        <li>
+          Advertising: we use Google AdSense to show ads. Google and its partners may use cookies to show ads based on your visits
+          to this and other sites. You can manage this in Google&apos;s ad settings (adssettings.google.com) or opt out at
+          aboutads.info.
+        </li>
       </ul>
       <h2>How we use it</h2>
       <p>
