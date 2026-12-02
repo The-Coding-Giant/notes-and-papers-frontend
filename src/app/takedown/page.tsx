@@ -21,7 +21,7 @@ export default function TakedownPage() {
       <ul>
         <li>The page is unpublished while we review your request.</li>
         <li>We may contact you at the email you provide to confirm ownership.</li>
-        <li>Every action is recorded in our audit log.</li>
+        <li>Confirmed removal requests are processed promptly, typically within 48 to 72 hours.</li>
       </ul>
     </ProsePage>
   );

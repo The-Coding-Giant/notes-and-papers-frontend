@@ -93,6 +93,8 @@ export default async function HomePage() {
   const unirajCount =
     unirajUni?.paper_count && unirajUni.paper_count > 0 ? unirajUni.paper_count : 2379;
   const rtuCount = rtuUni?.paper_count && rtuUni.paper_count > 0 ? rtuUni.paper_count : 2824;
+  const examTotalCount =
+    exams?.filter((e) => e.slug !== "uni-rajasthanboard").reduce((n, e) => n + e.paper_count, 0) ?? 0;
 
   return (
     <div className="space-y-8 sm:space-y-12 lg:space-y-16">
@@ -219,30 +221,57 @@ export default async function HomePage() {
           </span>
         </Link>
 
-        <Link
-          href="/notes"
-          className="brutal brutal-hover flex flex-col justify-between gap-3 p-4 sm:p-5 bg-card border-2 border-border group shadow-none sm:shadow-hard"
-        >
-          <div className="flex items-center justify-between">
-            <span className="grid size-11 place-items-center border-2 border-border bg-primary text-primary-foreground shadow-hard-sm">
-              <BookOpen className="size-5" aria-hidden="true" />
+        {flags.notes ? (
+          <Link
+            href="/notes"
+            className="brutal brutal-hover flex flex-col justify-between gap-3 p-4 sm:p-5 bg-card border-2 border-border group shadow-none sm:shadow-hard"
+          >
+            <div className="flex items-center justify-between">
+              <span className="grid size-11 place-items-center border-2 border-border bg-primary text-primary-foreground shadow-hard-sm">
+                <BookOpen className="size-5" aria-hidden="true" />
+              </span>
+              <span className="hidden sm:inline eyebrow border-2 border-border bg-primary/20 px-2 py-0.5 text-[10px] font-black">
+                Free
+              </span>
+            </div>
+            <div className="space-y-1 sm:mt-4">
+              <h2 className="text-base font-bold leading-tight sm:font-display sm:text-2xl sm:font-normal sm:uppercase group-hover:text-link transition-colors">
+                Notes
+              </h2>
+              <p className="hidden text-xs text-muted-foreground sm:block">
+                Chapter notes &amp; study material
+              </p>
+            </div>
+            <span className="hidden sm:inline-flex eyebrow mt-4 items-center gap-1 text-xs font-bold text-foreground">
+              Browse Notes <ArrowRight className="size-3.5" aria-hidden="true" />
             </span>
-            <span className="hidden sm:inline eyebrow border-2 border-border bg-primary/20 px-2 py-0.5 text-[10px] font-black">
-              Free
+          </Link>
+        ) : (
+          <Link
+            href={routes.exams}
+            className="brutal brutal-hover flex flex-col justify-between gap-3 p-4 sm:p-5 bg-card border-2 border-border group shadow-none sm:shadow-hard"
+          >
+            <div className="flex items-center justify-between">
+              <span className="grid size-11 place-items-center border-2 border-border bg-primary text-primary-foreground shadow-hard-sm">
+                <BookOpen className="size-5" aria-hidden="true" />
+              </span>
+              <span className="hidden sm:inline eyebrow border-2 border-border bg-primary/20 px-2 py-0.5 text-[10px] font-black">
+                {examTotalCount > 0 ? `${examTotalCount.toLocaleString("en-IN")} Papers` : "Free"}
+              </span>
+            </div>
+            <div className="space-y-1 sm:mt-4">
+              <h2 className="text-base font-bold leading-tight sm:font-display sm:text-2xl sm:font-normal sm:uppercase group-hover:text-link transition-colors">
+                Competitive Exams
+              </h2>
+              <p className="hidden text-xs text-muted-foreground sm:block">
+                UPSC, SSC, GATE, NEET &amp; State Exams
+              </p>
+            </div>
+            <span className="hidden sm:inline-flex eyebrow mt-4 items-center gap-1 text-xs font-bold text-foreground">
+              Browse Exams <ArrowRight className="size-3.5" aria-hidden="true" />
             </span>
-          </div>
-          <div className="space-y-1 sm:mt-4">
-            <h2 className="text-base font-bold leading-tight sm:font-display sm:text-2xl sm:font-normal sm:uppercase group-hover:text-link transition-colors">
-              Notes
-            </h2>
-            <p className="hidden text-xs text-muted-foreground sm:block">
-              Chapter notes &amp; study material
-            </p>
-          </div>
-          <span className="hidden sm:inline-flex eyebrow mt-4 items-center gap-1 text-xs font-bold text-foreground">
-            Browse Notes <ArrowRight className="size-3.5" aria-hidden="true" />
-          </span>
-        </Link>
+          </Link>
+        )}
       </section>
 
       <LatestPapersSection initial={latest} />

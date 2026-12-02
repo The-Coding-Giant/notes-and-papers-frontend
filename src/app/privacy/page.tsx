@@ -1,43 +1,87 @@
+import Link from "@/components/shared/link";
 import { ProsePage } from "@/components/shared/prose-page";
+import { CONTACT_EMAIL } from "@/lib/env";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Privacy policy | Notes & Papers",
-  description: "What data Notes & Papers collects, why, and how you can control it.",
+  title: "Privacy Policy | Notes & Papers",
+  description:
+    "How Notes & Papers collects, uses, and protects your information, including cookies, analytics, and Google AdSense disclosures.",
   path: "/privacy",
 });
 
-/** DRAFT: have this reviewed before launch (see .agents/known_issues.md). */
 export default function PrivacyPage() {
+  const email = CONTACT_EMAIL || "thecodinggiant@gmail.com";
   return (
-    <ProsePage title="Privacy policy" path="/privacy" intro="Draft - last updated October 2026.">
-      <h2>What we collect</h2>
+    <ProsePage title="Privacy Policy" path="/privacy" intro="Last updated: December 2026.">
+      <p>
+        Notes &amp; Papers respects your privacy. This policy explains what information we collect when you browse or
+        download question papers, why we collect it, and how you can manage your choices.
+      </p>
+
+      <h2>Information We Collect</h2>
       <ul>
-        <li>Account details (email, display name) when you sign up.</li>
-        <li>Bookmarks, download history and uploads linked to your account.</li>
-        <li>Support chat messages, which are deleted automatically after 7 days without a new message.</li>
-        <li>Search queries, stored to improve results and find missing content.</li>
-        <li>A hashed form of your IP address for rate limiting and download counts.</li>
         <li>
-          Usage statistics: which pages are viewed and which site or link a visit came from (only the site name is kept).
+          <strong>Account information:</strong> When you create an account, we store your email address and display name
+          to manage your login, bookmarks, uploads, and download limits.
         </li>
         <li>
-          Microsoft Clarity records how pages are used (clicks, scrolling and anonymous session replays) to help us improve the
-          site. It uses cookies and sends this data to Microsoft; see Microsoft&apos;s privacy statement. What you type on the
-          login page is masked, and it is not loaded on sign-up, password-reset, account, upload or admin pages.
+          <strong>Activity &amp; downloads:</strong> Bookmarks, submitted papers, and download history linked to your
+          account, plus a browser cookie to track free guest downloads before sign-in.
         </li>
         <li>
-          Advertising: we use Google AdSense to show ads. Google and its partners may use cookies to show ads based on your visits
-          to this and other sites. You can manage this in Google&apos;s ad settings (adssettings.google.com) or opt out at
-          aboutads.info.
+          <strong>Support chat:</strong> Support conversations and messages are stored to answer your requests and are
+          deleted automatically after 7 days of inactivity.
+        </li>
+        <li>
+          <strong>Search &amp; usage metrics:</strong> Search queries, page views, and referral site names (without
+          personal profiles) to improve catalogue coverage and reliability.
+        </li>
+        <li>
+          <strong>Security &amp; rate limiting:</strong> A hashed form of your IP address is used temporarily to enforce
+          fair download limits and prevent automated abuse.
         </li>
       </ul>
-      <h2>How we use it</h2>
+
+      <h2>Cookies, Analytics &amp; Advertising</h2>
+      <ul>
+        <li>
+          <strong>Google AdSense:</strong> We use Google AdSense to display advertisements. Third-party vendors,
+          including Google, use cookies to serve ads based on your prior visits to this website or other websites.
+          Google&apos;s use of advertising cookies enables it and its partners to serve ads based on your visit to
+          Notes &amp; Papers and/or other sites on the Internet.
+        </li>
+        <li>
+          <strong>Managing Ad Preferences:</strong> You may opt out of personalized advertising by visiting{" "}
+          <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">
+            Google Ads Settings
+          </a>{" "}
+          or{" "}
+          <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">
+            aboutads.info
+          </a>
+          .
+        </li>
+        <li>
+          <strong>Microsoft Clarity:</strong> We use Microsoft Clarity to understand how visitors use the site (clicks,
+          scrolling, and anonymized session insights). Clarity uses cookies and sends usage metrics to Microsoft under
+          Microsoft&apos;s Privacy Statement. Form inputs on the login page are masked, and Clarity is not loaded on
+          sign-up, password-reset, account, upload, or admin pages.
+        </li>
+      </ul>
+
+      <h2>How We Use &amp; Protect Data</h2>
       <p>
-        To run the service, prevent abuse and improve the catalogue. We do not sell personal data.
+        We use collected data strictly to operate the library, prevent abuse, respond to support messages, and expand
+        available question papers. We do not sell or rent your personal information to third parties.
       </p>
-      <h2>Your choices</h2>
-      <p>You can ask us to delete your account and its data at any time via the contact page.</p>
+
+      <h2>Your Rights &amp; Contact</h2>
+      <p>
+        You may request deletion of your account or ask questions about your data at any time via our{" "}
+        <Link href="/contact">contact page</Link> or by emailing{" "}
+        <a href={`mailto:${email}`}>{email}</a>.
+      </p>
     </ProsePage>
   );
 }
