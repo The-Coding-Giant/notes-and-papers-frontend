@@ -1,22 +1,29 @@
 import type { NextConfig } from "next";
 import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 
-// Gives `next dev` access to the Cloudflare bindings declared in wrangler.jsonc. Not needed (and skipped) on Vercel.
-if (!process.env.VERCEL) initOpenNextCloudflareForDev();
+// Gives `next dev` access to the Cloudflare bindings declared in wrangler.jsonc.
+// Must run ONLY during local `next dev` — never during `next build` or `next start` (otherwise `workerd` spawns on Render and times out).
+if (process.argv.includes("dev") && !process.env.VERCEL && !process.env.RENDER) {
+  initOpenNextCloudflareForDev();
+}
+
+const isRender = Boolean(process.env.RENDER);
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
   // The site only shows a few small icons, so the image optimiser (and its per-plan quota) is not used on any host.
   images: { unoptimized: true },
   poweredByHeader: false,
+  // Keep Render's 512 MB free build under memory limit (typechecking still runs in `npm run check`).
+  ...(isRender ? { typescript: { ignoreBuildErrors: true } } : {}),
   // Pages are built at deploy time on Vercel (see src/lib/static-params.ts). The API on Render's free plan can take up to a
   // minute to wake up, so a page may wait for it: give each page build room, and one retry, before the deploy is failed.
   staticPageGenerationTimeout: 180,
   experimental: {
     // Be gentle with the API at deploy time (about 1,300 pages are built): a few at a time, and a failed page is retried
     // before the deploy is failed.
-    cpus: 3,
-    staticGenerationMaxConcurrency: 3,
+    cpus: isRender ? 1 : 3,
+    staticGenerationMaxConcurrency: isRender ? 1 : 3,
     staticGenerationRetryCount: 3,
   },
   turbopack: {
