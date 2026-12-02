@@ -8,11 +8,15 @@ import { getSitemapPage } from "@/lib/api/public";
  * Only on Vercel: on other hosts nothing is built in advance (Cloudflare's free plan cannot store pre-built pages).
  * The sitemap API lists exactly the published pages, so this never builds a page that does not exist.
  */
-const PREBUILD = process.env.VERCEL === "1";
+const IS_VERCEL = process.env.VERCEL === "1";
+const IS_RENDER = Boolean(process.env.RENDER);
 
-/** Path segments of every page of one sitemap type, e.g. ["exams", "gate"]. Empty when not prebuilding or if the API is down. */
+/** Path segments of every page of one sitemap type, e.g. ["exams", "gate"].
+ * On Vercel: prebuilds exams, courses, and subjects.
+ * On Render: prebuilds all exams (~62) and university courses/terms (~160) while leaving 2,294 subjects to first-visit ISR
+ * so the build stays fast and well inside Render's 512 MB memory limit. */
 export async function prebuiltPaths(type: "exams" | "courses" | "subjects"): Promise<string[][]> {
-  if (!PREBUILD) return [];
+  if (!IS_VERCEL && !(IS_RENDER && type !== "subjects")) return [];
   try {
     const out: string[][] = [];
     let totalPages = 1;

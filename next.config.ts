@@ -11,11 +11,12 @@ const isRender = Boolean(process.env.RENDER);
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  compress: true,
   // The site only shows a few small icons, so the image optimiser (and its per-plan quota) is not used on any host.
   images: { unoptimized: true },
   poweredByHeader: false,
-  // Keep Render's 512 MB free build under memory limit (typechecking still runs in `npm run check`).
-  ...(isRender ? { typescript: { ignoreBuildErrors: true } } : {}),
+  // Keep Render's 512 MB RAM container safe from OOM both at build time and during runtime ISR caching.
+  ...(isRender ? { cacheMaxMemorySize: 32 * 1024 * 1024, typescript: { ignoreBuildErrors: true } } : {}),
   // Pages are built at deploy time on Vercel (see src/lib/static-params.ts). The API on Render's free plan can take up to a
   // minute to wake up, so a page may wait for it: give each page build room, and one retry, before the deploy is failed.
   staticPageGenerationTimeout: 180,
@@ -23,7 +24,7 @@ const nextConfig: NextConfig = {
     // Be gentle with the API at deploy time (about 1,300 pages are built): a few at a time, and a failed page is retried
     // before the deploy is failed.
     cpus: isRender ? 1 : 3,
-    staticGenerationMaxConcurrency: isRender ? 1 : 3,
+    staticGenerationMaxConcurrency: 3,
     staticGenerationRetryCount: 3,
   },
   turbopack: {
@@ -110,6 +111,22 @@ const nextConfig: NextConfig = {
       {
         source: "/favicon/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      {
+        source: "/",
+        missing: [{ type: "header", key: "rsc" }],
+        headers: [
+          { key: "CDN-Cache-Control", value: "public, s-maxage=86400, stale-while-revalidate=86400" },
+          { key: "Cloudflare-CDN-Cache-Control", value: "public, s-maxage=86400, stale-while-revalidate=86400" },
+        ],
+      },
+      {
+        source: "/:path(about|contact|privacy|terms|takedown|universities|exams)",
+        missing: [{ type: "header", key: "rsc" }],
+        headers: [
+          { key: "CDN-Cache-Control", value: "public, s-maxage=604800, stale-while-revalidate=86400" },
+          { key: "Cloudflare-CDN-Cache-Control", value: "public, s-maxage=604800, stale-while-revalidate=86400" },
+        ],
       },
       {
         source: "/papers/:path*",
