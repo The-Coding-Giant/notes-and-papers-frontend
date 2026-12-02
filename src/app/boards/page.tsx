@@ -1,11 +1,9 @@
 import Link from "@/components/shared/link";
-import { ArrowRight, BookOpen, GraduationCap, School } from "lucide-react";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { EmptyState } from "@/components/shared/empty-state";
 import { ExamsCatalogView } from "@/components/shared/exams-catalog-view";
 import { getExams } from "@/lib/api/public";
-import { cleanExamTitle, getExamDomain } from "@/lib/exam-categories";
-import { routes } from "@/lib/routes";
+import { getExamDomain } from "@/lib/exam-categories";
 import { buildMetadata } from "@/lib/seo";
 import { plural } from "@/lib/utils";
 

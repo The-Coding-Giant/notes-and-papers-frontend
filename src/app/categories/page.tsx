@@ -1,5 +1,5 @@
 import Link from "@/components/shared/link";
-import { ArrowRight, Layers } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { EmptyState } from "@/components/shared/empty-state";
 import { getExams } from "@/lib/api/public";

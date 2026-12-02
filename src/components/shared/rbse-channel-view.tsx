@@ -6,16 +6,13 @@ import {
   ArrowRight,
   BookOpen,
   Calendar,
-  CheckCircle2,
   FileText,
   Filter,
   GraduationCap,
-  Layers,
   LayoutGrid,
   ListFilter,
   School,
   Search,
-  Sparkles,
   X,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
