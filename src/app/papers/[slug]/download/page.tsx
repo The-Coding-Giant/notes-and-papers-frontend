@@ -1,10 +1,12 @@
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { DownloadManager } from "@/components/shared/download-manager";
-import { getLatestPapers, getPaper } from "@/lib/api/public";
+import { getFallbackLatestPapers, getPaper } from "@/lib/api/public";
 import type { PaperSummary } from "@/lib/api/types";
 import { paperHref, routes } from "@/lib/routes";
 import { buildMetadata, paperMeta } from "@/lib/seo";
+
+export const revalidate = 2592000;
 
 export async function generateMetadata(props: PageProps<"/papers/[slug]/download">) {
   const { slug } = await props.params;
@@ -56,7 +58,7 @@ export default async function DownloadPage(props: PageProps<"/papers/[slug]/down
     suggestedPapers = p.other_years.slice(0, 6);
   } else {
     try {
-      const latest = await getLatestPapers(8);
+      const latest = await getFallbackLatestPapers(8);
       suggestedPapers = (latest.items ?? []).filter((item) => item.slug !== slug).slice(0, 6);
     } catch {
       suggestedPapers = [];

@@ -18,6 +18,8 @@ import type {
 
 export const tags = {
   home: "home",
+  university: (slug: string) => `university:${slug}`,
+  exam: (slug: string) => `exam:${slug}`,
   paper: (slug: string) => `paper:${slug}`,
   subject: (slug: string) => `subject:${slug}`,
   term: (slug: string) => `term:${slug}`,
@@ -28,27 +30,41 @@ export const getUniversities = () =>
   apiFetch<UniversityListItem[]>("/universities", { tags: [tags.home], revalidate: 604800 });
 
 export const getUniversity = (u: string) =>
-  apiFetchOrNull<UniversityDetail>(`/universities/${u}`, { tags: [tags.home] });
+  apiFetchOrNull<UniversityDetail>(`/universities/${u}`, {
+    tags: [tags.university(u)],
+    revalidate: 604800,
+  });
 
 export const getCourse = (u: string, course: string) =>
-  apiFetchOrNull<CourseDetail>(`/courses/${u}/${course}`, { tags: [tags.course(course)] });
+  apiFetchOrNull<CourseDetail>(`/courses/${u}/${course}`, {
+    tags: [tags.course(course)],
+    revalidate: 2592000,
+  });
 
 export const getTerm = (u: string, course: string, term: string) =>
   apiFetchOrNull<TermDetail>(`/terms/${u}/${course}/${term}`, {
     tags: [tags.term(`${course}/${term}`), tags.course(course)],
+    revalidate: 2592000,
   });
 
 export const getSubject = (u: string, course: string, term: string, subject: string) =>
   apiFetchOrNull<SubjectDetail>(`/subjects/${u}/${course}/${term}/${subject}`, {
     tags: [tags.subject(`${course}/${term}/${subject}`), tags.term(`${course}/${term}`)],
+    revalidate: 2592000,
   });
 
 export const getPaper = (slug: string) =>
-  apiFetchOrNull<PaperDetail>(`/papers/${slug}`, { tags: [tags.paper(slug)] });
+  apiFetchOrNull<PaperDetail>(`/papers/${slug}`, {
+    tags: [tags.paper(slug)],
+    revalidate: 2592000,
+  });
 
 /** Renamed slugs: `{ new_slug }` or null. The page then 301s to the new URL. */
 export const getPaperRedirect = (slug: string) =>
-  apiFetchOrNull<{ new_slug: string }>(`/redirects/paper/${slug}`, { tags: [tags.paper(slug)] });
+  apiFetchOrNull<{ new_slug: string }>(`/redirects/paper/${slug}`, {
+    tags: [tags.paper(slug)],
+    revalidate: 2592000,
+  });
 
 export interface ListParams {
   course?: string;
@@ -65,7 +81,7 @@ export interface ListParams {
 export const listPapers = (params: ListParams) =>
   apiFetch<Paginated<PaperSummary>>("/papers", {
     query: { ...params },
-    tags: [tags.home],
+    tags: ["papers-list"],
     revalidate: 86400,
   });
 
@@ -73,7 +89,18 @@ export const getLatestPapers = (size = 8) =>
   apiFetch<Paginated<PaperSummary>>("/papers", {
     query: { page: 1, size, sort: "latest" },
     tags: [tags.home],
-    revalidate: 86400,
+    revalidate: 604800,
+  });
+
+/**
+ * Fallback suggestions on paper pages that have no related/other-year papers yet.
+ * Cached for 30 days on a separate tag so publishing on home does not invalidate 12,000+ paper pages.
+ */
+export const getFallbackLatestPapers = (size = 8) =>
+  apiFetch<Paginated<PaperSummary>>("/papers", {
+    query: { page: 1, size, sort: "latest" },
+    tags: ["paper-fallback"],
+    revalidate: 2592000,
   });
 
 export interface SearchParams {
@@ -129,7 +156,7 @@ export const getExams = (kind?: "exam" | "board" | "university_site") =>
 
 export const getExam = (slug: string) =>
   apiFetchOrNull<ExamDetail>(`/exams/${slug}`, {
-    tags: [tags.home, `exam:${slug}`],
+    tags: [tags.exam(slug)],
     revalidate: 604800,
   });
 
@@ -142,4 +169,4 @@ export interface SiteStats {
   exams: number;
 }
 
-export const getStats = () => apiFetch<SiteStats>("/stats", { tags: [tags.home], revalidate: 86400 });
+export const getStats = () => apiFetch<SiteStats>("/stats", { tags: [tags.home], revalidate: 604800 });

@@ -21,6 +21,12 @@ export const routes = {
   category: (id: string) => `/categories/${id}`,
   exams: "/exams",
   exam: (slug: string) => (slug === "uni-rajasthanboard" ? "/rajasthanboard" : `/exams/${slug}`),
+  examPage: (slug: string, page: number) =>
+    slug === "uni-rajasthanboard"
+      ? "/rajasthanboard"
+      : page <= 1
+        ? `/exams/${slug}`
+        : `/exams/${slug}/page/${page}`,
   examPaper: (exam: string, slug: string) => `/exams/${exam}/${slug}`,
   search: (q?: string) => (q ? `/search?q=${encodeURIComponent(q)}` : "/search"),
 };

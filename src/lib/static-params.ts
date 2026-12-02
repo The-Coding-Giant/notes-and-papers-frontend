@@ -12,11 +12,11 @@ const IS_VERCEL = process.env.VERCEL === "1";
 const IS_RENDER = Boolean(process.env.RENDER);
 
 /** Path segments of every page of one sitemap type, e.g. ["exams", "gate"].
- * On Vercel: prebuilds exams, courses, and subjects.
- * On Render: prebuilds all exams (~62) and university courses/terms (~160) while leaving 2,294 subjects to first-visit ISR
- * so the build stays fast and well inside Render's 512 MB memory limit. */
+ * Prebuilds core hub routes (exams, universities, courses, terms) on Vercel and Render; subject pages (~1,000+) and
+ * individual papers generate on first visit via ISR so deploys stay fast and ISR write volume stays low. */
 export async function prebuiltPaths(type: "exams" | "courses" | "subjects"): Promise<string[][]> {
-  if (!IS_VERCEL && !(IS_RENDER && type !== "subjects")) return [];
+  if (type === "subjects") return [];
+  if (!IS_VERCEL && !IS_RENDER) return [];
   try {
     const out: string[][] = [];
     let totalPages = 1;

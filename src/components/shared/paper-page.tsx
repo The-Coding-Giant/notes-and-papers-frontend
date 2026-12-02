@@ -8,7 +8,7 @@ import { BookmarkButton } from "@/components/shared/bookmark-button";
 import { PaperList } from "@/components/shared/paper-list";
 import { ReportDialog } from "@/components/shared/report-dialog";
 import { TrackOnMount } from "@/components/shared/tracker";
-import { getLatestPapers, getPaper, getPaperRedirect } from "@/lib/api/public";
+import { getFallbackLatestPapers, getPaper, getPaperRedirect } from "@/lib/api/public";
 import type { PaperSummary } from "@/lib/api/types";
 import { kindLabel, paperContext, paperHref, routes, subjectHref } from "@/lib/routes";
 import { cleanPreviewExcerpt } from "@/lib/sanitize-preview";
@@ -66,7 +66,7 @@ export async function PaperPage({
   let fallbackPapers: PaperSummary[] = [];
   if (!hasRelated) {
     try {
-      const latest = await getLatestPapers(8);
+      const latest = await getFallbackLatestPapers(8);
       fallbackPapers = (latest.items ?? []).filter((item) => item.slug !== slug).slice(0, 6);
     } catch {
       fallbackPapers = [];
