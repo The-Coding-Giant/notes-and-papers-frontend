@@ -111,11 +111,17 @@ export interface SearchParams {
   kind?: string;
   page?: number;
   size?: number;
+  suggestOnly?: boolean;
 }
 
-/** Dynamic: never cached, search results must be fresh and are logged by the API. */
-export const searchPapers = (params: SearchParams) =>
-  apiFetch<SearchResponse>("/search", { query: { ...params }, revalidate: false });
+/** Dynamic for full search (logged by the API); suggestion-only autocomplete is cached for 5 minutes. */
+export const searchPapers = (params: SearchParams) => {
+  const { suggestOnly, ...rest } = params;
+  return apiFetch<SearchResponse>("/search", {
+    query: { ...rest, ...(suggestOnly ? { suggest_only: 1 } : {}) },
+    revalidate: suggestOnly ? 300 : false,
+  });
+};
 
 export const getSitemapPage = (type: string, page: number) =>
   apiFetch<SitemapPage>(`/seo/sitemap/${type}`, { query: { page }, revalidate: 86400 });

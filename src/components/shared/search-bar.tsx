@@ -47,7 +47,7 @@ interface SearchBarProps {
  * - Dropdown positioned directly beneath the input on both mobile and desktop
  * - Opens instantly on focus/click
  * - Saves recent searches to localStorage
- * - 800ms debounce with animated shimmer skeleton while typing/fetching
+ * - 200ms debounce with animated shimmer skeleton while typing/fetching
  */
 export function SearchBar({
   defaultValue = "",
@@ -64,14 +64,15 @@ export function SearchBar({
   const [recents, setRecents] = useState<string[]>(() => getStoredRecents());
 
   const trimmed = value.trim();
-  const debounced = useDebounce(trimmed, 450);
+  const debounced = useDebounce(trimmed, 200);
   const isDebouncing = trimmed.length >= 2 && debounced !== trimmed;
 
   const { data, isFetching } = useQuery({
     queryKey: ["suggest", debounced],
     enabled: open && debounced.length >= 2,
+    staleTime: 300_000,
     queryFn: async ({ signal }) =>
-      (await fetchSearch({ q: debounced, size: 1 }, signal)).suggestions,
+      (await fetchSearch({ q: debounced, size: 1, suggest_only: 1 }, signal)).suggestions,
   });
 
   const suggestions = open && debounced.length >= 2 ? (data ?? []).slice(0, 6) : [];

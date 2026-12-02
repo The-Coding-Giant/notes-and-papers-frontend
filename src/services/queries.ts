@@ -100,6 +100,7 @@ export interface SearchQuery {
   kind?: string;
   page?: number;
   size?: number;
+  suggest_only?: number;
 }
 
 /** GET /api/search */
