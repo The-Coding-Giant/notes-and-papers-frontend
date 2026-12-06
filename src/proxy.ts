@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { API_URL } from "@/lib/env";
+import { publicOrigin } from "@/lib/origin";
 import {
   ACCESS_COOKIE,
   REFRESH_COOKIE,
@@ -37,9 +38,7 @@ export async function proxy(request: NextRequest) {
   const signedIn = tokens !== null || secondsLeft(access) > 0;
   const path = request.nextUrl.pathname;
   if (!signedIn && PRIVATE.some((p) => path === p || path.startsWith(`${p}/`))) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/login";
-    url.search = `?next=${encodeURIComponent(path)}`;
+    const url = new URL(`/login?next=${encodeURIComponent(path)}`, publicOrigin(request.headers));
     const redirect = NextResponse.redirect(url);
     if (refresh && !tokens) {
       redirect.cookies.delete(REFRESH_COOKIE);
