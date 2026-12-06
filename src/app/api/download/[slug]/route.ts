@@ -84,10 +84,10 @@ export async function GET(req: Request, ctx: { params: Promise<{ slug: string }>
   return unavailable();
 }
 
-function toLogin(req: Request, slug: string) {
-  const login = new URL("/login", req.url);
-  login.searchParams.set("next", `/papers/${slug}/download`);
-  return NextResponse.redirect(login);
+/** A relative redirect: it always stays on the address the visitor used (never the host's internal localhost address). */
+function toLogin(_req: Request, slug: string) {
+  const next = encodeURIComponent(`/papers/${slug}/download`);
+  return new Response(null, { status: 307, headers: { Location: `/login?next=${next}`, "Cache-Control": "no-store" } });
 }
 
 function unavailable() {
