@@ -50,6 +50,9 @@ export async function GET() {
       ({ title, slug, summary }) => `- [${title}](${SITE_URL}${routes.guide(slug)}): ${summary}`,
     ),
     "",
+    "## School notes",
+    `- [CBSE Class 10 notes](${SITE_URL}${routes.cbseClass10Notes}): NCERT-aligned chapter notes by subject.`,
+    "",
     "## Universities",
     ...unis
       .filter((u) => u.paper_count > 0)

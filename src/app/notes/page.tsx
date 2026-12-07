@@ -4,9 +4,10 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Pagination } from "@/components/shared/pagination";
+import { CBSE_NOTES, class10Chapters } from "@/content/school-notes";
 import { listNotes } from "@/lib/api/public";
 import type { Paginated, NoteSummary } from "@/lib/api/types";
-import { parsePositiveInt } from "@/lib/routes";
+import { parsePositiveInt, routes } from "@/lib/routes";
 import { buildMetadata } from "@/lib/seo";
 
 export const revalidate = 604800;
@@ -17,11 +18,11 @@ export async function generateMetadata(props: PageProps<"/notes">) {
   const filtered = Object.keys(sp).length > 0;
   const notes = filtered ? null : await listNotes({ page: 1, size: SIZE }).catch(() => null);
   return buildMetadata({
-    title: "Notes for Rajasthan University | Notes & Papers",
-    description: "Student notes for Rajasthan University subjects, free to read and download.",
+    title: "Study Notes",
+    description:
+      "Read NCERT-aligned CBSE Class 10 chapter notes and browse student notes by title or subject.",
     path: "/notes",
-    // thin until notes exist; filtered/paged views are never indexed
-    noindex: filtered || notes?.total === 0,
+    noindex: filtered || (class10Chapters.length === 0 && notes?.total === 0),
     keywords: [
       "student notes",
       "rajasthan university notes",
@@ -71,6 +72,19 @@ export default async function NotesPage(props: PageProps<"/notes">) {
           </button>
         </form>
       </header>
+
+      {!q && page === 1 && class10Chapters.length > 0 && (
+        <Card className="p-4 sm:p-5">
+          <h2 className="text-xl font-bold">
+            <Link href={routes.cbseNotes} className="text-link underline-offset-4 hover:underline">
+              {CBSE_NOTES}
+            </Link>
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            NCERT-aligned Class 10 notes by subject and chapter.
+          </p>
+        </Card>
+      )}
 
       {data.items.length === 0 ? (
         <EmptyState

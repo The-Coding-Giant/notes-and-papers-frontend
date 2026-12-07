@@ -1,4 +1,5 @@
 import { SITE_URL } from "@/lib/env";
+import { class10Subjects } from "@/content/school-notes";
 import { routes } from "@/lib/routes";
 import type { SitemapEntry } from "@/lib/api/types";
 
@@ -22,7 +23,10 @@ export const STATIC_PATHS = [
   "/rajasthanboard/model-papers",
   routes.categories,
   routes.exams,
-  "/notes",
+  routes.notes,
+  routes.cbseNotes,
+  routes.cbseClass10Notes,
+  ...class10Subjects.map(({ slug }) => routes.cbseClass10Subject(slug)),
   "/about",
   "/contact",
   "/privacy",
