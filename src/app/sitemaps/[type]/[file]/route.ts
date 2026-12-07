@@ -1,5 +1,7 @@
+import { guides } from "@/content/guides";
 import { getSitemapPage } from "@/lib/api/public";
 import { SITE_URL } from "@/lib/env";
+import { routes } from "@/lib/routes";
 import { STATIC_PATHS, isSitemapType, urlsetXml, xmlResponse } from "@/lib/sitemap";
 
 export const revalidate = 86400;
@@ -22,7 +24,21 @@ export async function GET(_req: Request, ctx: RouteContext<"/sitemaps/[type]/[fi
     );
     return xmlResponse(
       urlsetXml(
-        paths.map((path) => ({ path, lastmod })),
+        [
+          ...paths.map((path) => ({ path, lastmod })),
+          {
+            path: routes.guides,
+            lastmod:
+              guides
+                .map((guide) => guide.dateModified)
+                .sort()
+                .at(-1) ?? lastmod,
+          },
+          ...guides.map((guide) => ({
+            path: routes.guide(guide.slug),
+            lastmod: guide.dateModified,
+          })),
+        ],
         baseUrl,
       ),
     );

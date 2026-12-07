@@ -1,3 +1,9 @@
+# Handover (2026-12-07, Study Guides)
+
+- `/guides` and `/guides/[slug]` serve the editorial guides from typed files in `src/content/guides/`. Register new guides and their related papers in `src/content/guides/index.ts`. The registry supplies article routes, sitemap entries and the `llms.txt` listing.
+- The guide pages use `ProsePage` with a parent breadcrumb, plus the shared metadata and JSON-LD helpers. Guide links are in the desktop and mobile header and footer.
+- Check the public catalog and each linked page when reviewing a guide. Update the guide's review date in the registry when its content changes.
+
 # Handover (2026-11-27, domain move / traffic / downloads)
 
 ## Where things are now

@@ -1,14 +1,16 @@
-import { Breadcrumbs } from "./breadcrumbs";
+import { Breadcrumbs, type Crumb } from "./breadcrumbs";
 
 export function ProsePage({
   title,
   path,
   intro,
+  parents = [],
   children,
 }: {
   title: string;
   path: string;
   intro?: string;
+  parents?: readonly Crumb[];
   children: React.ReactNode;
 }) {
   return (
@@ -16,6 +18,7 @@ export function ProsePage({
       <Breadcrumbs
         items={[
           { name: "Home", path: "/" },
+          ...parents,
           { name: title, path },
         ]}
       />

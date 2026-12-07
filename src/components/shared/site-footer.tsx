@@ -18,6 +18,7 @@ export async function SiteFooter() {
         { href: routes.universities, label: "All Universities" },
         { href: routes.boards, label: "All School Boards" },
         { href: routes.exams, label: "Competitive Exams" },
+        { href: routes.guides, label: "Guides" },
         { href: "/search", label: "Search papers" },
       ],
     },
@@ -50,6 +51,7 @@ export async function SiteFooter() {
       <nav aria-label="Footer" className="grid grid-cols-3 gap-x-2 px-4 py-4 text-sm sm:hidden">
         {[
           { href: "/search", label: "Search" },
+          { href: routes.guides, label: "Guides" },
           { href: "/downloads", label: "Downloads" },
           { href: "/contact", label: "Help" },
           { href: "/about", label: "About" },

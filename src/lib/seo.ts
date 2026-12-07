@@ -227,6 +227,43 @@ export function paperMeta(p: PaperDetail) {
 
 export type JsonLd = Record<string, unknown>;
 
+export function articleLd({
+  title,
+  summary,
+  path,
+  author,
+  datePublished,
+  dateModified,
+}: {
+  title: string;
+  summary: string;
+  path: string;
+  author: string;
+  datePublished: string;
+  dateModified: string;
+}): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: title,
+    description: summary,
+    mainEntityOfPage: absoluteUrl(path),
+    author: { "@type": "Organization", name: author },
+    publisher: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: absoluteUrl("/favicon/android-chrome-512x512.png"),
+      },
+    },
+    datePublished,
+    dateModified,
+    inLanguage: "en-IN",
+  };
+}
+
 export function breadcrumbLd(items: { name: string; path: string }[]): JsonLd {
   return {
     "@context": "https://schema.org",
