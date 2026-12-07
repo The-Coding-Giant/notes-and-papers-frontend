@@ -18,9 +18,14 @@ export interface RbseCard {
 export function RbseCardGrid({
   items,
   icon = "class",
+  noun = "paper",
+  cta = "Explore papers",
 }: {
   items: RbseCard[];
   icon?: "class" | "subject";
+  /** What the count counts ("paper" for question papers, "chapter note" for notes). */
+  noun?: string;
+  cta?: string;
 }) {
   const Icon = icon === "class" ? GraduationCap : BookOpen;
   return (
@@ -60,9 +65,9 @@ export function RbseCardGrid({
               <div className="mt-4 flex items-center justify-between border-t border-border/30 pt-3 text-xs font-semibold text-muted-foreground">
                 <span className="inline-flex items-center gap-1">
                   <FileText className="size-3.5" aria-hidden="true" />
-                  {plural(it.count, "paper")} available
+                  {plural(it.count, noun)} available
                 </span>
-                <span className="text-foreground group-hover:underline">Explore papers &rarr;</span>
+                <span className="text-foreground group-hover:underline">{cta} &rarr;</span>
               </div>
             </Link>
           </Card>
