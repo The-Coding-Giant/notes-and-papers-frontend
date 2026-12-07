@@ -47,7 +47,17 @@ export interface PaperSummary {
   updated_at: string;
 }
 
+/** The written overview of a paper (about, exam pattern, topics, study tips, FAQs). Absent when none has been written. */
+export interface PaperArticle {
+  about: string;
+  pattern?: string;
+  topics: string[];
+  tips: string[];
+  faqs?: { q: string; a: string }[];
+}
+
 export interface PaperDetail extends PaperSummary {
+  article?: PaperArticle | null;
   meta_title: string | null;
   meta_description: string | null;
   meta_keywords: string[];

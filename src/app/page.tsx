@@ -25,35 +25,68 @@ import { cn } from "@/lib/utils";
 export const revalidate = 604800;
 
 export const metadata = buildMetadata({
-  title: "Notes & Papers — UNIRAJ, RTU & RBSE Question Papers PDF",
+  title: "Class 9-12 Notes & Previous Year Papers (PYQ) PDF",
   description:
-    "Notes & Papers offers free previous year question papers for UNIRAJ, RTU Kota & RBSE Classes 9-12. Browse by course, subject and year. Free PDFs.",
+    "Free chapter notes and previous year question papers (PYQs) for Class 9, 10, 11 & 12: RBSE, CBSE and other boards. Also UNIRAJ, RTU Kota & exams.",
   path: "/",
   keywords: [
+    "notes and pyqs",
+    "notes and previous year papers",
+    "previous year question papers",
+    "pyq pdf download",
+    "class 9 notes",
+    "class 10 notes pdf",
+    "class 11 notes pdf",
+    "class 12 notes pdf",
+    "class 9 notes all subjects",
+    "class 10 notes all subjects",
+    "class 11 notes all subjects",
+    "class 12 notes all subjects",
+    "chapter wise notes class 10",
+    "chapter wise notes class 12",
+    "science notes class 10",
+    "maths notes class 10",
+    "social science notes class 10",
+    "physics notes class 12",
+    "chemistry notes class 12",
+    "biology notes class 12",
+    "accountancy notes class 11",
+    "cbse class 10 notes",
+    "cbse class 12 notes",
+    "rbse class 10 notes",
+    "rbse class 12 notes",
+    "rajasthan board notes",
+    "ncert notes pdf",
+    "board exam pyq class 10",
+    "board exam pyq class 12",
+    "cbse previous year question papers",
+    "rbse previous year papers",
+    "rbse 10th previous year papers",
+    "rbse 12th question papers",
+    "rbse half yearly paper",
+    "rbse model papers",
+    "school board question papers",
     "rajasthan university question papers",
     "uniraj question papers",
-    "uor jaipur previous year papers",
     "uniraj bcom question paper",
     "uniraj bca papers",
     "uniraj bsc question paper",
-    "uniraj b.ed papers",
     "uniraj ba question paper",
     "rtu previous year papers",
-    "rtu kota question papers",
     "rtu btech question papers",
-    "rajasthan board question papers",
-    "rbse 10th previous year papers",
-    "rbse 12th question papers",
-    "rbse model papers",
-    "rajasthan university notes",
+    "upsc pyq",
+    "ssc pyq",
     "notes and papers",
     "notesandpapers.in",
-    "notesandpapers",
-    "free pyq pdf download rajasthan",
+    "free pyq pdf download",
   ],
 });
 
 const QUICK = [
+  { label: "Class 9 Notes", href: "/notes/class-9" },
+  { label: "Class 10 Notes", href: "/notes/class-10" },
+  { label: "Class 11 Notes", href: "/notes/class-11" },
+  { label: "Class 12 Notes", href: "/notes/class-12" },
   { label: "RBSE 10th", href: "/rajasthanboard/class-10" },
   { label: "RBSE 12th", href: "/rajasthanboard/class-12" },
   { label: "UNIRAJ B.Com", href: "/universities/rajasthan-university/bcom" },
@@ -109,20 +142,35 @@ export default async function HomePage() {
         <div className="space-y-4">
           <div className="hidden items-center gap-2 border-2 border-border bg-card px-3 py-1 text-xs font-bold uppercase tracking-wider shadow-hard-sm sm:inline-flex">
             <span className="size-2 bg-accent" aria-hidden="true" />
-            RBSE · UNIRAJ · RTU Kota
+            Notes · PYQs · Previous Year Papers
           </div>
 
           <h1
             id="hero-heading"
             className="font-display text-3xl uppercase leading-tight tracking-tight sm:text-6xl sm:leading-none lg:text-7xl"
           >
-            Previous Year Papers
+            Notes &amp; PYQs
           </h1>
 
           <p className="mx-auto max-w-2xl text-sm text-muted-foreground sm:text-base">
-            Notes &amp; Papers — Free previous year question papers for UNIRAJ, RTU Kota, RBSE &amp;
-            competitive exams.
+            Free chapter notes for Class 9, 10, 11 &amp; 12 and previous year question papers (PYQs)
+            for RBSE, CBSE and other school boards, UNIRAJ, RTU Kota &amp; competitive exams.
           </p>
+
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <Link
+              href={routes.notes}
+              className="inline-flex h-12 items-center gap-2 border-2 border-border bg-primary px-6 text-sm font-bold uppercase tracking-wider text-primary-foreground shadow-hard transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-hard-lg"
+            >
+              Notes · Class 9–12
+            </Link>
+            <Link
+              href="/exams"
+              className="inline-flex h-12 items-center gap-2 border-2 border-border bg-card px-6 text-sm font-bold uppercase tracking-wider text-foreground shadow-hard transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-hard-lg"
+            >
+              Previous Year Papers
+            </Link>
+          </div>
 
           <div className="mx-auto max-w-2xl space-y-3 pt-1">
             <SearchBar size="lg" />

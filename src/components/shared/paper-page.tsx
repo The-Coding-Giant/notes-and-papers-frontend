@@ -121,6 +121,7 @@ export async function PaperPage({
       a: `Yes. Reading this page is free, and downloading the PDF needs only a free account.`,
     },
   ];
+  if (p.article?.faqs?.length) faqs.unshift(...p.article.faqs);
   // For RBSE Board papers, detect nested Class & Subject for rich breadcrumbs
   let rbseClassSlug: string | null = null;
   let rbseClassTitle: string | null = null;
@@ -216,6 +217,11 @@ export async function PaperPage({
             {paperContext(p)}
             {isCourse && uniName ? ` · ${uniName}` : ""}
           </p>
+          {ready && (
+            <a href="#download" className="inline-block text-sm font-bold underline underline-offset-4 hover:no-underline">
+              Jump to the PDF download ↓
+            </a>
+          )}
         </div>
 
         <div className="order-3 hidden sm:order-2 sm:block">{metadataDetails}</div>
@@ -224,92 +230,6 @@ export async function PaperPage({
           {metadataDetails}
         </details>
 
-        {/* PREMIUM HIGH-IMPACT DOWNLOAD ACTION HERO */}
-        <section
-          aria-label="Download paper"
-          className="order-2 overflow-hidden border border-border bg-card shadow-hard-sm sm:order-3 sm:border-2 sm:shadow-hard-lg"
-        >
-          {/* TOP CONTRAST HEADER RIBBON */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-border bg-muted/60 px-4 py-3 sm:px-6">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="hidden sm:inline-flex items-center gap-1.5 border-2 border-border bg-primary px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-primary-foreground shadow-hard-sm">
-                <ShieldCheck className="size-3.5" aria-hidden="true" />
-                Verified Vault Copy
-              </span>
-              <span className="hidden sm:inline-flex items-center gap-1.5 border border-border/80 bg-background px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-foreground">
-                <Sparkles className="size-3.5 text-accent" aria-hidden="true" />
-                Clean &amp; Watermark-Free
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <BookmarkButton slug={slug} size="sm" />
-              <ReportDialog slug={slug} variant="outline" size="sm" />
-            </div>
-          </div>
-
-          {/* MAIN ACTION BODY */}
-          <div className="grid gap-4 p-4 sm:gap-6 sm:p-7 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-8">
-            <div className="hidden space-y-4 sm:block">
-              <div className="space-y-1.5">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <h2 className="font-display text-2xl uppercase leading-none tracking-wider sm:text-3xl text-foreground">
-                    {ready ? "Instant PDF Download" : "PDF In Preparation"}
-                  </h2>
-                  {p.pages && (
-                    <span className="border-2 border-border bg-accent px-2 py-0.5 text-xs font-bold uppercase text-accent-foreground shadow-hard-sm">
-                      {p.pages} Pages
-                    </span>
-                  )}
-                </div>
-                <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
-                  {ready
-                    ? "Complete official question paper. Cleaned, formatted and optimized for fast mobile reading or high-quality printing."
-                    : "We are currently formatting this official question paper with our clean cover pages. It will be ready shortly."}
-                </p>
-              </div>
-
-              {/* TRUST HIGHLIGHTS ROW */}
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs font-bold uppercase tracking-wide text-foreground">
-                <span className="inline-flex items-center gap-1.5 text-muted-foreground">
-                  <CheckCircle2 className="size-4 text-primary" aria-hidden="true" />
-                  Fast Direct CDN
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-muted-foreground">
-                  <CheckCircle2 className="size-4 text-primary" aria-hidden="true" />
-                  Print-Ready Vector
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-muted-foreground">
-                  <CheckCircle2 className="size-4 text-primary" aria-hidden="true" />
-                  100% Free
-                </span>
-              </div>
-            </div>
-
-            {/* ACTION BUTTON GROUP */}
-            <div className="flex flex-col gap-2.5 sm:min-w-[240px]">
-              {ready ? (
-                <Link
-                  href={routes.download(slug)}
-                  prefetch={false}
-                  className="inline-flex h-13 sm:h-14 w-full items-center justify-center gap-3 border-2 border-border bg-primary px-7 text-sm sm:text-base font-bold uppercase tracking-wider text-primary-foreground shadow-hard transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-hard-lg hover:bg-primary/95 active:translate-x-0.5 active:translate-y-0.5"
-                >
-                  <Download className="size-5 shrink-0" aria-hidden="true" />
-                  <span>Download PDF</span>
-                </Link>
-              ) : (
-                <div className="inline-flex h-13 sm:h-14 w-full items-center justify-center gap-2.5 border-2 border-border bg-muted px-7 text-xs sm:text-sm font-bold uppercase tracking-wide text-muted-foreground">
-                  <Clock className="size-4.5 shrink-0" aria-hidden="true" />
-                  <span>PDF Coming Soon</span>
-                </div>
-              )}
-
-              <p className="hidden text-center font-mono text-[11px] font-medium text-muted-foreground sm:block">
-                ⚡ Direct link · Free account
-              </p>
-            </div>
-          </div>
-        </section>
       </header>
 
       <section aria-label="Quick answer" className="max-w-5xl space-y-1.5">
@@ -370,6 +290,49 @@ export async function PaperPage({
         )}
       </details>
 
+      {p.article && (
+        <section aria-labelledby="overview-heading" className="max-w-5xl space-y-6">
+          <h2 id="overview-heading" className="text-2xl sm:text-3xl">
+            What this paper covers
+          </h2>
+          <div className="space-y-3 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            {p.article.about.split(/\n\s*\n/).map((para, i) => (
+              <p key={i}>{para}</p>
+            ))}
+          </div>
+          {p.article.pattern && (
+            <div className="space-y-2">
+              <h3 className="text-xl font-semibold">Exam pattern</h3>
+              <p className="leading-relaxed text-muted-foreground">{p.article.pattern}</p>
+            </div>
+          )}
+          {p.article.topics.length > 0 && (
+            <div className="space-y-2">
+              <h3 className="text-xl font-semibold">Topics covered</h3>
+              <ul className="grid gap-x-8 gap-y-1 sm:grid-cols-2">
+                {p.article.topics.map((t) => (
+                  <li key={t} className="ml-5 list-disc text-muted-foreground">
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {p.article.tips.length > 0 && (
+            <div className="space-y-2">
+              <h3 className="text-xl font-semibold">How to practise with it</h3>
+              <ol className="space-y-1.5">
+                {p.article.tips.map((t) => (
+                  <li key={t} className="ml-5 list-decimal text-muted-foreground">
+                    {t}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+        </section>
+      )}
+
       {cleanedExcerpt && (
         <details className="max-w-5xl border-b border-border pb-4">
           <summary className="cursor-pointer py-2">
@@ -385,6 +348,94 @@ export async function PaperPage({
           </blockquote>
         </details>
       )}
+
+      {/* The download sits after the article and just above the other years: the page reads like an article first. */}
+      <section
+        id="download"
+        aria-label="Download paper"
+        className="scroll-mt-24 overflow-hidden border border-border bg-card shadow-hard-sm sm:border-2 sm:shadow-hard-lg"
+      >
+        {/* TOP CONTRAST HEADER RIBBON */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-border bg-muted/60 px-4 py-3 sm:px-6">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="hidden sm:inline-flex items-center gap-1.5 border-2 border-border bg-primary px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-primary-foreground shadow-hard-sm">
+              <ShieldCheck className="size-3.5" aria-hidden="true" />
+              Verified Vault Copy
+            </span>
+            <span className="hidden sm:inline-flex items-center gap-1.5 border border-border/80 bg-background px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-foreground">
+              <Sparkles className="size-3.5 text-accent" aria-hidden="true" />
+              Clean &amp; Watermark-Free
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <BookmarkButton slug={slug} size="sm" />
+            <ReportDialog slug={slug} variant="outline" size="sm" />
+          </div>
+        </div>
+
+        {/* MAIN ACTION BODY */}
+        <div className="grid gap-4 p-4 sm:gap-6 sm:p-7 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-8">
+          <div className="hidden space-y-4 sm:block">
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h2 className="font-display text-2xl uppercase leading-none tracking-wider sm:text-3xl text-foreground">
+                  {ready ? "Instant PDF Download" : "PDF In Preparation"}
+                </h2>
+                {p.pages && (
+                  <span className="border-2 border-border bg-accent px-2 py-0.5 text-xs font-bold uppercase text-accent-foreground shadow-hard-sm">
+                    {p.pages} Pages
+                  </span>
+                )}
+              </div>
+              <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
+                {ready
+                  ? "Complete official question paper. Cleaned, formatted and optimized for fast mobile reading or high-quality printing."
+                  : "We are currently formatting this official question paper with our clean cover pages. It will be ready shortly."}
+              </p>
+            </div>
+
+            {/* TRUST HIGHLIGHTS ROW */}
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs font-bold uppercase tracking-wide text-foreground">
+              <span className="inline-flex items-center gap-1.5 text-muted-foreground">
+                <CheckCircle2 className="size-4 text-primary" aria-hidden="true" />
+                Fast Direct CDN
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-muted-foreground">
+                <CheckCircle2 className="size-4 text-primary" aria-hidden="true" />
+                Print-Ready Vector
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-muted-foreground">
+                <CheckCircle2 className="size-4 text-primary" aria-hidden="true" />
+                100% Free
+              </span>
+            </div>
+          </div>
+
+          {/* ACTION BUTTON GROUP */}
+          <div className="flex flex-col gap-2.5 sm:min-w-[240px]">
+            {ready ? (
+              <Link
+                href={routes.download(slug)}
+                prefetch={false}
+                className="inline-flex h-13 sm:h-14 w-full items-center justify-center gap-3 border-2 border-border bg-primary px-7 text-sm sm:text-base font-bold uppercase tracking-wider text-primary-foreground shadow-hard transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-hard-lg hover:bg-primary/95 active:translate-x-0.5 active:translate-y-0.5"
+              >
+                <Download className="size-5 shrink-0" aria-hidden="true" />
+                <span>Download PDF</span>
+              </Link>
+            ) : (
+              <div className="inline-flex h-13 sm:h-14 w-full items-center justify-center gap-2.5 border-2 border-border bg-muted px-7 text-xs sm:text-sm font-bold uppercase tracking-wide text-muted-foreground">
+                <Clock className="size-4.5 shrink-0" aria-hidden="true" />
+                <span>PDF Coming Soon</span>
+              </div>
+            )}
+
+            <p className="hidden text-center font-mono text-[11px] font-medium text-muted-foreground sm:block">
+              ⚡ Direct link · Free account
+            </p>
+          </div>
+        </div>
+      </section>
 
       {p.other_years.length > 0 && (
         <section aria-labelledby="years-heading" className="space-y-6">
@@ -432,7 +483,7 @@ export async function PaperPage({
         </section>
       )}
 
-      <details className="max-w-5xl border-b border-border pb-4">
+      <details open className="max-w-5xl border-b border-border pb-4">
         <summary className="cursor-pointer py-2">
           <h2 id="faq-heading" className="inline text-lg sm:text-2xl">
             Questions
@@ -442,7 +493,7 @@ export async function PaperPage({
       </details>
 
       {/* SUGGESTIONS & NEXT STEPS */}
-      <section className="space-y-4 border-t border-border pt-5 sm:space-y-5 sm:border-t-2 sm:pt-10">
+      <section className="space-y-4 sm:space-y-5">
         <div className="space-y-1">
           <span className="hidden eyebrow bg-primary px-2.5 py-1 text-primary-foreground font-bold tracking-wider shadow-hard-sm sm:inline-block">
             Keep Practicing
