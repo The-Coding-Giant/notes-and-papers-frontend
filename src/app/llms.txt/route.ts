@@ -1,3 +1,5 @@
+import { guides, GUIDES_TITLE } from "@/content/guides";
+import { schoolClasses } from "@/content/school-notes";
 import { getExams, getStats, getUniversities } from "@/lib/api/public";
 import { CONTACT_EMAIL, INSTAGRAM_URL, SITE_NAME, SITE_URL, TELEGRAM_URL } from "@/lib/env";
 import { routes } from "@/lib/routes";
@@ -42,6 +44,17 @@ export async function GET() {
     `- Search: ${SITE_URL}/search?q={query}`,
     `- Every page: ${SITE_URL}/sitemap.xml`,
     `- A fuller map for AI tools: ${SITE_URL}/llms-full.txt`,
+    "",
+    `## ${GUIDES_TITLE}`,
+    `- [All study guides](${SITE_URL}${routes.guides})`,
+    ...guides.map(
+      ({ title, slug, summary }) => `- [${title}](${SITE_URL}${routes.guide(slug)}): ${summary}`,
+    ),
+    "",
+    "## School notes",
+    ...schoolClasses.map(({ grade, title, subjects }) =>
+      `- [${title}](${SITE_URL}${routes.schoolNotes(grade)}): ${subjects.map(({ name }) => name).join(", ")}.`,
+    ),
     "",
     "## Universities",
     ...unis

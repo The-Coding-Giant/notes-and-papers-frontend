@@ -17,6 +17,7 @@ export async function SiteHeader() {
     { href: routes.rbse, label: "RBSE Board" },
     { href: routes.uniraj, label: "UNIRAJ Jaipur" },
     { href: routes.rtu, label: "RTU Kota" },
+    { href: routes.guides, label: "Guides" },
     ...(flags.notes ? [{ href: "/notes", label: "Notes" }] : []),
     { href: "/search", label: "Search" },
   ];
@@ -30,6 +31,7 @@ export async function SiteHeader() {
     { href: routes.universities, label: "All Universities" },
     { href: routes.exams, label: "Competitive Exams" },
     { href: routes.categories, label: "Categories" },
+    { href: routes.guides, label: "Guides" },
     ...(flags.notes ? [{ href: "/notes", label: "Notes" }] : []),
     { href: "/search", label: "Search Papers" },
     ...(flags.uploads ? [{ href: "/upload", label: "Upload" }] : []),
@@ -63,7 +65,7 @@ export async function SiteHeader() {
           <UserMenu />
           {/* <details> keeps the mobile menu working with JavaScript disabled */}
           <DetailsMenu
-            className="relative md:hidden"
+            className="relative xl:hidden"
             summary={
               <summary
                 aria-label="Open menu"

@@ -4,6 +4,12 @@ const base = "/universities";
 
 export const routes = {
   home: "/",
+  guides: "/guides",
+  guide: (slug: string) => `/guides/${slug}` as const,
+  notes: "/notes",
+  note: (slug: string) => `/notes/${slug}` as const,
+  schoolNotes: (grade: number) => `/notes/class-${grade}` as const,
+  schoolSubject: (grade: number, subject: string) => `/notes/class-${grade}/${subject}` as const,
   universities: base,
   university: (u: string) => `${base}/${u}`,
   course: (u: string, course: string) => `${base}/${u}/${course}`,

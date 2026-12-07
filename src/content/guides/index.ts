@@ -1,0 +1,273 @@
+import { routes } from "@/lib/routes";
+import type { Guide, GuideContent, GuideLink } from "./types";
+import { guide as pastPapers } from "./use-previous-year-papers";
+import { guide as rbseHalfYearly } from "./rbse-half-yearly-preparation";
+import { guide as rbseClassTen } from "./rbse-class-10-board-exam";
+import { guide as uniraj } from "./uniraj-ba-bsc-bcom-preparation";
+import { guide as rtu } from "./rtu-btech-semester-preparation";
+import { guide as bca } from "./bca-semester-preparation";
+import { guide as examAnswers } from "./write-better-exam-answers";
+import { guide as examTiming } from "./three-hour-exam-time-management";
+import { guide as upsc } from "./upsc-prelims-previous-year-papers";
+import { guide as ssc } from "./ssc-previous-year-papers";
+import { guide as gate } from "./gate-previous-year-papers";
+import { guide as revision } from "./last-30-days-revision-plan";
+
+export const GUIDE_AUTHOR = "Notes & Papers Editorial Team";
+export const GUIDES_TITLE = "Study Guides";
+export const GUIDES_DESCRIPTION =
+  "Study plans and previous year paper practice for RBSE, UNIRAJ, RTU, UPSC, SSC, GATE and other exams.";
+
+const firstEdition = "2026-12-07";
+
+const entries = [
+  {
+    ...pastPapers,
+    relatedSlugs: [examAnswers.slug, examTiming.slug],
+    papers: [
+      { label: "RBSE Class 10 papers", href: "/rajasthanboard/class-10" },
+      { label: "UNIRAJ BA question papers", href: "/universities/rajasthan-university/ba" },
+      {
+        label: "RTU B.Tech CS-related papers",
+        href: "/universities/rajasthan-technical-university/btech-cs",
+      },
+      { label: "SSC question papers", href: "/exams/ssc" },
+    ],
+  },
+  {
+    ...rbseHalfYearly,
+    relatedSlugs: [rbseClassTen.slug, revision.slug],
+    papers: [
+      {
+        label: "RBSE Class 9 Science half-yearly paper",
+        href: "/exams/uni-rajasthanboard/rajasthan-board-class-9-half-yearly-science-905-301126-2027",
+      },
+      {
+        label: "RBSE Class 10 English half-yearly paper",
+        href: "/exams/uni-rajasthanboard/rajasthan-board-class-10-half-yearly-english-1002-251126-2027",
+      },
+      {
+        label: "RBSE Class 11 Biology half-yearly paper",
+        href: "/exams/uni-rajasthanboard/rajasthan-board-class-11-half-yearly-biology-1127-301126-2027",
+      },
+      {
+        label: "RBSE Class 12 Biology half-yearly paper",
+        href: "/exams/uni-rajasthanboard/rajasthan-board-class-12-half-yearly-biology-1228-301126-2027",
+      },
+    ],
+  },
+  {
+    ...rbseClassTen,
+    relatedSlugs: [rbseHalfYearly.slug, revision.slug],
+    papers: [
+      {
+        label: "RBSE Class 10 Mathematics final paper (2026)",
+        href: "/exams/uni-rajasthanboard/rajasthan-board-class-10-mathematics-s-09-2026",
+      },
+      {
+        label: "RBSE Class 10 Science final paper (2026)",
+        href: "/exams/uni-rajasthanboard/rajasthan-board-class-10-science-s-07-2026",
+      },
+      {
+        label: "RBSE Class 10 English final paper (2026)",
+        href: "/exams/uni-rajasthanboard/rajasthan-board-class-10-english-s-02-2026",
+      },
+      {
+        label: "RBSE Class 10 Mathematics model paper (2027)",
+        href: "/exams/uni-rajasthanboard/rajasthan-board-class-10-model-paper-mathematics-09-2027",
+      },
+    ],
+  },
+  {
+    ...uniraj,
+    relatedSlugs: [bca.slug, examAnswers.slug],
+    papers: [
+      { label: "UNIRAJ question paper collection", href: "/universities/rajasthan-university" },
+      { label: "UNIRAJ BA question papers", href: "/universities/rajasthan-university/ba" },
+      { label: "UNIRAJ BSc question papers", href: "/universities/rajasthan-university/bsc" },
+      { label: "UNIRAJ BCom question papers", href: "/universities/rajasthan-university/bcom" },
+    ],
+  },
+  {
+    ...rtu,
+    relatedSlugs: [bca.slug, gate.slug],
+    papers: [
+      {
+        label: "RTU Kota question paper collection",
+        href: "/universities/rajasthan-technical-university",
+      },
+      {
+        label: "RTU B.Tech CS-related papers",
+        href: "/universities/rajasthan-technical-university/btech-cs",
+      },
+      {
+        label: "RTU B.Tech Mechanical Engineering papers",
+        href: "/universities/rajasthan-technical-university/btech-me",
+      },
+      {
+        label: "RTU B.Tech Civil Engineering papers",
+        href: "/universities/rajasthan-technical-university/btech-ce",
+      },
+    ],
+  },
+  {
+    ...bca,
+    relatedSlugs: [uniraj.slug, rtu.slug],
+    papers: [
+      { label: "UNIRAJ BCA question papers", href: "/universities/rajasthan-university/bca" },
+      {
+        label: "UNIRAJ BCA Semester 1 papers",
+        href: "/universities/rajasthan-university/bca/semester-1",
+      },
+      {
+        label: "UNIRAJ BCA Semester 2 papers",
+        href: "/universities/rajasthan-university/bca/semester-2",
+      },
+      {
+        label: "UNIRAJ BCA Semester 3 papers",
+        href: "/universities/rajasthan-university/bca/semester-3",
+      },
+    ],
+  },
+  {
+    ...examAnswers,
+    relatedSlugs: [pastPapers.slug, examTiming.slug],
+    papers: [
+      {
+        label: "RBSE Class 10 English final paper (2026)",
+        href: "/exams/uni-rajasthanboard/rajasthan-board-class-10-english-s-02-2026",
+      },
+      {
+        label: "RBSE Class 10 Science final paper (2026)",
+        href: "/exams/uni-rajasthanboard/rajasthan-board-class-10-science-s-07-2026",
+      },
+      { label: "UNIRAJ BA question papers", href: "/universities/rajasthan-university/ba" },
+      { label: "UNIRAJ BCom question papers", href: "/universities/rajasthan-university/bcom" },
+    ],
+  },
+  {
+    ...examTiming,
+    relatedSlugs: [examAnswers.slug, revision.slug],
+    papers: [
+      {
+        label: "RBSE Class 10 Mathematics final paper (2026)",
+        href: "/exams/uni-rajasthanboard/rajasthan-board-class-10-mathematics-s-09-2026",
+      },
+      {
+        label: "RBSE Class 10 English final paper (2026)",
+        href: "/exams/uni-rajasthanboard/rajasthan-board-class-10-english-s-02-2026",
+      },
+      { label: "UNIRAJ BCom question papers", href: "/universities/rajasthan-university/bcom" },
+      {
+        label: "RTU B.Tech CS-related papers",
+        href: "/universities/rajasthan-technical-university/btech-cs",
+      },
+    ],
+  },
+  {
+    ...upsc,
+    relatedSlugs: [pastPapers.slug, revision.slug],
+    papers: [
+      { label: "UPSC question paper collection", href: "/exams/upsc" },
+      {
+        label: "UPSC Prelims GS Paper I (2024)",
+        href: "/exams/upsc/csp-general-studies-paper-1-2024",
+      },
+      {
+        label: "UPSC Prelims GS Paper II (2024)",
+        href: "/exams/upsc/csp-general-studies-paper-2-2024",
+      },
+      {
+        label: "UPSC Prelims GS Paper I (2023)",
+        href: "/exams/upsc/csp-general-studies-paper-1-2023",
+      },
+    ],
+  },
+  {
+    ...ssc,
+    relatedSlugs: [pastPapers.slug, examTiming.slug],
+    papers: [
+      { label: "SSC question paper collection", href: "/exams/ssc" },
+      {
+        label: "SSC CGL Tier 1 paper (9 September 2024)",
+        href: "/exams/ssc/cgl-tier-1-0400-09-sep-2024",
+      },
+      {
+        label: "SSC CGL Tier 1 paper (10 September 2024)",
+        href: "/exams/ssc/cgl-tier-1-0400-10-sep-2024",
+      },
+      {
+        label: "SSC CHSL Tier 1 Hindi-medium paper (1 July 2024)",
+        href: "/exams/ssc/hm-chsl-tier-1-0230-01-jul-2024",
+      },
+    ],
+  },
+  {
+    ...gate,
+    relatedSlugs: [rtu.slug, revision.slug],
+    papers: [
+      { label: "GATE question paper collection", href: "/exams/gate" },
+      { label: "GATE CS question paper (2024)", href: "/exams/gate/gate-2024-cs-question-paper" },
+      { label: "GATE CS question paper (2023)", href: "/exams/gate/gate-2023-cs-question-paper" },
+      {
+        label: "GATE Civil Engineering question paper (2024)",
+        href: "/exams/gate/gate-2024-ce-question-paper",
+      },
+      {
+        label: "GATE Mechanical Engineering question paper (2024)",
+        href: "/exams/gate/gate-2024-me-question-paper",
+      },
+    ],
+  },
+  {
+    ...revision,
+    relatedSlugs: [pastPapers.slug, examTiming.slug],
+    papers: [
+      {
+        label: "RBSE Class 10 Mathematics model paper (2027)",
+        href: "/exams/uni-rajasthanboard/rajasthan-board-class-10-model-paper-mathematics-09-2027",
+      },
+      { label: "UNIRAJ BCA question papers", href: "/universities/rajasthan-university/bca" },
+      {
+        label: "RTU Kota question paper collection",
+        href: "/universities/rajasthan-technical-university",
+      },
+      { label: "SSC question papers", href: "/exams/ssc" },
+    ],
+  },
+] satisfies readonly (GuideContent & Pick<Guide, "papers" | "relatedSlugs">)[];
+
+export const guides: readonly Guide[] = entries.map((guide) => ({
+  ...guide,
+  datePublished: firstEdition,
+  dateModified: firstEdition,
+}));
+
+export function getGuide(slug: string) {
+  return guides.find((guide) => guide.slug === slug);
+}
+
+export function relatedGuides(guide: Guide): GuideLink[] {
+  return guide.relatedSlugs.flatMap((slug) => {
+    const related = getGuide(slug);
+    return related ? [{ label: related.title, href: routes.guide(related.slug) }] : [];
+  });
+}
+
+export function readingMinutes(guide: Guide) {
+  const words =
+    [
+      guide.introduction,
+      ...guide.sections.flatMap((section) => [
+        section.heading,
+        ...section.paragraphs,
+        ...(section.subsections ?? []).flatMap(({ heading, paragraphs }) => [
+          heading,
+          ...paragraphs,
+        ]),
+      ]),
+    ]
+      .join(" ")
+      .match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu)?.length ?? 0;
+  return Math.max(1, Math.ceil(words / 200));
+}

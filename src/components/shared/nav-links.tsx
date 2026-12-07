@@ -30,7 +30,7 @@ export function NavLinks({ items }: { items: NavItem[] }) {
   const searchLink = items.find((n) => n.href === "/search");
 
   return (
-    <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+    <nav aria-label="Main" className="hidden items-center gap-1 whitespace-nowrap xl:flex">
       {mainLinks.map((n) => {
         const active = path === n.href || (n.href !== "/" && path.startsWith(`${n.href}/`));
         return (

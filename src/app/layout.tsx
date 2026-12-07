@@ -31,16 +31,18 @@ export const maxDuration = 60;
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} - Previous Year Question Papers PDF`,
+    default: `${SITE_NAME} - Class 9-12 Notes & Previous Year Question Papers (PYQ) PDF`,
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Free question papers for UNIRAJ, RTU Kota, RBSE, other school boards and competitive exams. Browse by subject and download previous year PDFs.",
+    "Free chapter notes for Class 9-12 and previous year question papers (PYQs) for RBSE, CBSE, other school boards, UNIRAJ, RTU Kota and competitive exams. Browse by subject and download PDFs.",
   applicationName: SITE_NAME,
   keywords: [
     "notes and papers",
     "notesandpapers.in",
     "notesandpapers",
+    "notes and pyqs",
+    "class 9 10 11 12 notes pdf",
     "notes and papers india",
     "notes and papers question papers",
     "previous year question papers",
@@ -56,10 +58,10 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     locale: "en_IN",
     type: "website",
-    title: `${SITE_NAME} - Previous Year Question Papers PDF`,
+    title: `${SITE_NAME} - Class 9-12 Notes & Previous Year Question Papers (PYQ)`,
     url: `${SITE_URL}/`,
     description:
-      "Free question papers for UNIRAJ, RTU Kota, RBSE, other school boards and competitive exams. Browse by subject and download previous year PDFs.",
+      "Free chapter notes for Class 9-12 and previous year question papers (PYQs) for RBSE, CBSE, other school boards, UNIRAJ, RTU Kota and competitive exams. Browse by subject and download PDFs.",
   },
   appleWebApp: {
     title: SITE_NAME,

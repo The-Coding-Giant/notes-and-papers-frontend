@@ -1,3 +1,4 @@
+import { schoolChapters } from "@/content/school-notes";
 import { getSitemapPage } from "@/lib/api/public";
 import { SITE_URL } from "@/lib/env";
 import { API_SITEMAP_TYPES, sitemapIndexXml, xmlResponse } from "@/lib/sitemap";
@@ -20,6 +21,10 @@ export async function GET() {
       items.push({ loc: `${baseUrl}/sitemaps/${API_SITEMAP_TYPES[i]}/${n}.xml`, lastmod: now });
     }
   });
+  const notesSitemap = `${baseUrl}/sitemaps/notes/1.xml`;
+  if (schoolChapters.length > 0 && !items.some(({ loc }) => loc === notesSitemap)) {
+    items.push({ loc: notesSitemap, lastmod: now });
+  }
 
   return xmlResponse(sitemapIndexXml(items));
 }

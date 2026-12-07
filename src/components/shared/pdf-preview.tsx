@@ -55,8 +55,8 @@ export function PdfPreview({
       {/* TOOLBAR & HEADER */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-2 border-border bg-card p-3.5 shadow-hard-sm">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="eyebrow flex items-center gap-1.5 border border-border bg-primary px-2.5 py-1 font-bold text-primary-foreground shadow-hard-sm">
-            <Sparkles className="size-3.5" />
+          <span id={`preview-heading-${slug}`} className="eyebrow flex items-center gap-1.5 border border-border bg-primary px-2.5 py-1 font-bold text-primary-foreground shadow-hard-sm">
+            <Sparkles className="size-3.5" aria-hidden="true" />
             Official Reader
           </span>
           {pages ? (
@@ -75,7 +75,7 @@ export function PdfPreview({
                 size="sm"
                 onClick={handlePrint}
                 className="h-8 gap-1.5 px-2.5 text-xs font-bold uppercase tracking-wider shadow-none hover:bg-primary/20"
-                title="Print question paper"
+                title="Print PDF"
               >
                 <Printer className="size-3.5" />
                 <span className="hidden sm:inline">Print</span>
