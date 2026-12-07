@@ -1,4 +1,5 @@
 import { guides } from "@/content/guides";
+import { schoolChapters } from "@/content/school-notes";
 import { getSitemapPage } from "@/lib/api/public";
 import { SITE_URL } from "@/lib/env";
 import { routes } from "@/lib/routes";
@@ -18,14 +19,10 @@ export async function GET(_req: Request, ctx: RouteContext<"/sitemaps/[type]/[fi
 
   if (type === "static") {
     const lastmod = new Date().toISOString().split("T")[0];
-    const notes = await getSitemapPage("notes", 1).catch(() => null);
-    const paths = STATIC_PATHS.filter(
-      (path) => path !== "/notes" || !notes || notes.items.length > 0,
-    );
     return xmlResponse(
       urlsetXml(
         [
-          ...paths.map((path) => ({ path, lastmod })),
+          ...STATIC_PATHS.map((path) => ({ path, lastmod })),
           {
             path: routes.guides,
             lastmod:
@@ -42,6 +39,16 @@ export async function GET(_req: Request, ctx: RouteContext<"/sitemaps/[type]/[fi
         baseUrl,
       ),
     );
+  }
+
+  if (type === "notes" && page === 1 && schoolChapters.length > 0) {
+    const data = await getSitemapPage(type, page).catch(() => null);
+    const entries = new Map((data?.items ?? []).map((item) => [item.path, item]));
+    for (const { slug, dateModified } of schoolChapters) {
+      const path = routes.note(slug);
+      entries.set(path, { path, lastmod: dateModified });
+    }
+    return xmlResponse(urlsetXml([...entries.values()], baseUrl));
   }
 
   try {

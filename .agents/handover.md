@@ -1,3 +1,10 @@
+# Handover (2026-12-07, School Notes)
+
+- `/notes` links to Classes 9, 10, 11 and 12. Each class has subject indexes and existing `/notes/[slug]` chapter URLs. Chapters render the full notes and use the shared paper PDF reader at the end.
+- The school notes manifests contain 73 Class 9, 108 Class 10, 103 Class 11 and 102 Class 12 chapters. Empty Nextoper directories, including Class 9 Hindi and Class 11 Accountancy, were excluded. Chapter slugs from the earlier Class 10 import remain stable.
+- The homepage Recent notes feed uses the published Notes API. The class and subject URLs appear in the static sitemap, and published chapters appear in the existing notes sitemap. Chapter metadata uses the grade, subject, topic, language and source dates.
+- The frontend migration command accepts `--grade 9|10|11|12`. Run it with the backend virtual environment. New chapter JSON and PDFs are written to Backblaze bucket 2, and the existing notes rows serve the PDF downloads.
+
 # Handover (2026-12-07, Class 10 Notes)
 
 - The Notes hub links to `/notes/class-10` and its five subject indexes. Existing `/notes/[slug]` routes render full chapter text and use the existing PDF download API.

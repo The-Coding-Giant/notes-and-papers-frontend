@@ -1,12 +1,11 @@
 import { cache } from "react";
-import { class10Chapters } from "@/content/school-notes";
-import { getFeatures, listNotes } from "./public";
+import { getFeatures } from "./public";
 
-/** What the site can currently do. Used to hide navigation for features that are switched off or empty. */
+/** School notes are rendered from the bundled catalog. Uploads depend on the current API configuration. */
 export const getNavFlags = cache(async () => {
-  const [features, notes] = await Promise.allSettled([getFeatures(), listNotes({ size: 1 })]);
+  const features = await getFeatures();
   return {
-    uploads: features.status === "fulfilled" ? features.value.uploads : false,
-    notes: class10Chapters.length > 0 || (notes.status === "fulfilled" && notes.value.total > 0),
+    uploads: features.uploads,
+    notes: true,
   };
 });

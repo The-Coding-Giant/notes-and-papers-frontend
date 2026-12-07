@@ -17,10 +17,15 @@ from urllib.parse import urlsplit
 
 FRONTEND = Path(__file__).resolve().parents[1]
 BACKEND = FRONTEND.with_name("notes-and-papers-backend-repo")
-MANIFEST = FRONTEND / "src" / "content" / "school-notes" / "class-10.json"
-KEY_ROOT = "notes/cbse/class-10/"
+CONTENT = FRONTEND / "src" / "content" / "school-notes"
 SUBJECTS = {
+    "accountancy": "Accountancy",
+    "business-studies": "Business Studies",
+    "economics": "Economics",
+    "geography": "Geography",
+    "history": "History",
     "mathematics": "Mathematics",
+    "political-science": "Political Science",
     "science": "Science",
     "social-science": "Social Science",
     "english": "English",
@@ -127,7 +132,7 @@ def content_nodes(body) -> Iterator:
 
 
 def source_sections(soup, source_slug: str, language: str) -> list[dict[str, str]]:
-    body = soup.select_one(".entry-content")
+    body = soup.select_one(".entry-content, article.single-page-article")
     if body is None:
         raise ValueError(f"Missing article body: {source_slug}")
 
@@ -185,7 +190,15 @@ def source_sections(soup, source_slug: str, language: str) -> list[dict[str, str
     ]
 
 
-def prepare(source_dir: Path) -> None:
+def manifest_path(grade: int) -> Path:
+    return CONTENT / f"class-{grade}.json"
+
+
+def storage_prefix(grade: int) -> str:
+    return "notes/cbse/class-10/" if grade == 10 else f"notes/school/class-{grade}/"
+
+
+def prepare(source_dir: Path, grade: int) -> None:
     from bs4 import BeautifulSoup
 
     entries = json.loads((source_dir / "index.json").read_text(encoding="utf-8"))
@@ -193,14 +206,16 @@ def prepare(source_dir: Path) -> None:
     counts = []
     subjects = Counter()
     for entry in entries:
+        if entry.get("grade", 10) != grade:
+            continue
         source_slug = urlsplit(entry["url"]).path.strip("/")
-        if source_slug.startswith("class-9-"):
+        if grade == 10 and source_slug.startswith("class-9-"):
             print(f"Skipped out-of-scope source: {entry['url']}")
             continue
         soup = BeautifulSoup((source_dir / f"{source_slug}.html").read_text(encoding="utf-8"), "html.parser")
         subject = entry["subject"]
         subject_name = SUBJECTS[subject]
-        title = re.sub(r"^\d+\s*:\s*", "", entry["label"]).strip()
+        title = re.sub(r"^\d+\s*[:.]\s*", "", entry["label"]).strip()
         title = re.sub(r"\s{2,}", " ", title)
         if subject == "hindi":
             title = re.sub(r"\s+\([A-Za-z].*\)$", "", title)
@@ -210,18 +225,26 @@ def prepare(source_dir: Path) -> None:
             book = "First Flight Prose"
         if not book.startswith(("First Flight", "Footprints")) and group == book:
             book = ""
-        slug = "cbse-class-10-" + re.sub(r"^(?:cbse-)?class-10-", "", source_slug)
+        prefix = "cbse-class-10-" if grade == 10 else f"class-{grade}-"
+        slug = prefix + re.sub(rf"^(?:cbse-)?(?:class-{grade}|{grade}th-class)-", "", source_slug)
         slug = re.sub(r"-(?:pdf-notes|notes|note)$", "", slug)
         if subject == "english":
-            slug = "cbse-class-10-english-" + re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
-        description = (
-            f"कक्षा 10 के लिए {title} के अध्ययन नोट्स, व्याख्या और अभ्यास प्रश्न।"
-            if subject == "hindi"
-            else f"Read the Class 10 {subject_name} notes for {title}, with chapter explanations and practice questions."
-        )
+            slug = prefix + "english-" + re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
         published = soup.select_one('meta[property="article:published_time"]')
         published_date = published.get("content", "")[:10] if published else ""
-        language = "hi-IN" if subject == "hindi" else "en-IN"
+        article = soup.select_one(".entry-content, article.single-page-article")
+        article_text = article.get_text(" ", strip=True) if article else ""
+        hindi = (
+            subject == "hindi"
+            or bool(re.search(r"[\u0900-\u097f]", title))
+            or len(re.findall(r"[\u0900-\u097f]", article_text)) > len(article_text) / 4
+        )
+        language = "hi-IN" if hindi else "en-IN"
+        description = (
+            f"कक्षा {grade} के लिए {title} के अध्ययन नोट्स और डाउनलोड करने योग्य पीडीएफ।"
+            if hindi
+            else f"Read the Class {grade} {subject_name} notes for {title}, with chapter explanations and a downloadable PDF."
+        )
         sections = source_sections(soup, source_slug, language)
         count = sum(words(section["html"]) for section in sections)
         if count < 120 or len(sections) < 2:
@@ -233,6 +256,7 @@ def prepare(source_dir: Path) -> None:
         notes.append(
             {
                 "slug": slug,
+                "grade": grade,
                 "subject": subject,
                 "book": book,
                 "title": title,
@@ -244,9 +268,9 @@ def prepare(source_dir: Path) -> None:
                 "sections": sections,
             }
         )
-    if len({note["slug"] for note in notes}) != len(notes):
+    if not notes or len({note["slug"] for note in notes}) != len(notes):
         raise ValueError("Chapter slugs collide")
-    MANIFEST.write_text(json.dumps(notes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    manifest_path(grade).write_text(json.dumps(notes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Prepared {len(notes)} notes: {dict(subjects)}")
     print(f"Word range: {min(counts)} to {max(counts)}")
 
@@ -258,7 +282,7 @@ def make_pdf(note: dict) -> tuple[bytes, int]:
     lang = note["language"]
     content = (
         f'<div lang="{lang}"><h1>{title}</h1>'
-        f"<p>Class 10 | {SUBJECTS[note['subject']]}</p>"
+        f"<p>Class {note.get('grade', 10)} | {SUBJECTS[note['subject']]}</p>"
         + "".join(
             f"<h2>{html.escape(section['heading'])}</h2>{section['html']}" for section in note["sections"]
         )
@@ -297,7 +321,7 @@ def make_pdf(note: dict) -> tuple[bytes, int]:
         return document.tobytes(garbage=3, deflate=True, no_new_id=True), len(document)
 
 
-async def publish(manifest: list[dict], apply: bool) -> None:
+async def publish(manifest: list[dict], grade: int, apply: bool) -> None:
     sys.path.insert(0, str(BACKEND))
     from sqlalchemy import select, text
     from sqlalchemy.engine import make_url
@@ -312,6 +336,7 @@ async def publish(manifest: list[dict], apply: bool) -> None:
     url = make_url(settings.supabase_db_pooler_url).set(port=5432)
     engine = make_engine(url)
     slugs = [note["slug"] for note in manifest]
+    key_root = storage_prefix(grade)
     imported = []
     uploaded_at = datetime.now(UTC)
     bucket_limit = asyncio.Semaphore(6)
@@ -334,7 +359,7 @@ async def publish(manifest: list[dict], apply: bool) -> None:
         ).all()
         matches = {}
         for note_row, file_row in existing:
-            if not file_row or not file_row.r2_key.startswith(f"{KEY_ROOT}{note_row.slug}/"):
+            if not file_row or not file_row.r2_key.startswith(f"{key_root}{note_row.slug}/"):
                 raise ValueError(f"Refusing to replace an unrelated note: {note_row.slug}")
             if note_row.status not in (PaperStatus.pending_review, PaperStatus.published):
                 raise ValueError(f"Preserving moderated status for {note_row.slug}: {note_row.status}")
@@ -342,13 +367,16 @@ async def publish(manifest: list[dict], apply: bool) -> None:
 
         for note in manifest:
             slug = note["slug"]
-            if not re.fullmatch(r"cbse-class-10-[a-z0-9-]+", slug):
+            if (
+                not re.fullmatch(rf"(?:cbse-)?class-{grade}-[a-z0-9-]+", slug)
+                or note.get("grade", 10) != grade
+            ):
                 raise ValueError(f"Unexpected slug: {slug}")
             raw = (json.dumps(note, ensure_ascii=False, sort_keys=True) + "\n").encode()
             pdf, pages = make_pdf(note)
             sha = hashlib.sha256(pdf).hexdigest()
             fingerprint = hashlib.sha256(raw + sha.encode()).hexdigest()[:20]
-            base_key = f"{KEY_ROOT}{slug}/{fingerprint}"
+            base_key = f"{key_root}{slug}/{fingerprint}"
             key = f"{base_key}.pdf"
             imported.append((note, raw, pdf, pages, sha, base_key, key))
 
@@ -395,7 +423,7 @@ async def publish(manifest: list[dict], apply: bool) -> None:
 
             for index, note in enumerate(manifest):
                 slug = note["slug"]
-                title = f"Class 10 {SUBJECTS[note['subject']]}: {note['title']}"
+                title = f"Class {grade} {SUBJECTS[note['subject']]}: {note['title']}"
                 existing_note = matches.get(slug, (None, None))[0]
                 if existing_note is None:
                     existing_note = Note(
@@ -420,14 +448,15 @@ if __name__ == "__main__":
         "--prepare-from", type=Path, help="Directory of saved Nextoper source HTML and its chapter index"
     )
     parser.add_argument("--publish", action="store_true", help="Write verified PDFs, text and notes")
+    parser.add_argument("--grade", choices=(9, 10, 11, 12), default=10, type=int)
     parser.add_argument("--slug", help="Dry run or publish one chapter")
     args = parser.parse_args()
     if args.prepare_from:
-        prepare(args.prepare_from)
+        prepare(args.prepare_from, args.grade)
     else:
-        manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+        manifest = json.loads(manifest_path(args.grade).read_text(encoding="utf-8"))
         if args.slug:
             manifest = [note for note in manifest if args.slug == note["slug"]]
         if not manifest:
             parser.error("No matching notes")
-        asyncio.run(publish(manifest, args.publish))
+        asyncio.run(publish(manifest, args.grade, args.publish))

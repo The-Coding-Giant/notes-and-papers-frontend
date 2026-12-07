@@ -14,8 +14,9 @@ import {
   LatestPapersSection,
 } from "@/components/shared/home-sections";
 import { SearchBar } from "@/components/shared/search-bar";
+import { NoteCards } from "@/components/shared/note-cards";
 import { buttonVariants } from "@/components/ui/button";
-import { getExams, getLatestPapers, getUniversities } from "@/lib/api/public";
+import { getExams, getLatestPapers, getUniversities, listNotes } from "@/lib/api/public";
 import { getNavFlags } from "@/lib/api/nav-flags";
 import { routes } from "@/lib/routes";
 import { buildMetadata } from "@/lib/seo";
@@ -68,20 +69,22 @@ const QUICK = [
  * An unreachable API must not take the page down, so each fetch degrades to null.
  */
 async function load() {
-  const [uni, latest, exams] = await Promise.allSettled([
+  const [uni, latest, exams, notes] = await Promise.allSettled([
     getUniversities(),
     getLatestPapers(8),
     getExams(),
+    listNotes({ size: 4 }),
   ]);
   return {
     university: uni.status === "fulfilled" ? uni.value : null,
     latest: latest.status === "fulfilled" ? latest.value : null,
     exams: exams.status === "fulfilled" ? exams.value : null,
+    notes: notes.status === "fulfilled" ? notes.value.items : [],
   };
 }
 
 export default async function HomePage() {
-  const { university, latest, exams } = await load();
+  const { university, latest, exams, notes } = await load();
   const flags = await getNavFlags();
 
   // Dynamic paper counts from DB / API
@@ -275,6 +278,17 @@ export default async function HomePage() {
       </section>
 
       <LatestPapersSection initial={latest} />
+      {notes.length > 0 && (
+        <section aria-labelledby="recent-notes-heading" className="space-y-4 sm:space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="recent-notes-heading" className="text-2xl leading-none sm:text-4xl lg:text-5xl">Recent notes</h2>
+            <Link href={routes.notes} className={cn(buttonVariants({ variant: "outline", size: "sm" }), "gap-2")}>
+              All notes <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <NoteCards notes={notes} />
+        </section>
+      )}
       <div className="hidden sm:block">
         <UniversitiesSection initial={university} />
       </div>

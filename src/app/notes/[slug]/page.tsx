@@ -1,140 +1,281 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Download } from "lucide-react";
+import { Download, FileText } from "lucide-react";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { JsonLdScript } from "@/components/shared/json-ld";
 import Link from "@/components/shared/link";
 import { PdfPreview } from "@/components/shared/pdf-preview";
-import { ProsePage } from "@/components/shared/prose-page";
-import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
+import { NotesDirectory } from "@/components/shared/notes-directory";
+import { Card } from "@/components/ui/card";
 import {
-  class10Chapters,
-  class10Crumbs,
-  getClass10Subject,
+  getSchoolClass,
   getSchoolNote,
+  notesCrumbs,
+  schoolChapterDescription,
+  schoolChapterTitle,
+  schoolChapterTopics,
+  schoolChapters,
+  schoolClassCrumbs,
+  schoolClassDescription,
+  schoolClasses,
+  schoolSubjectName,
 } from "@/content/school-notes";
 import { getNote } from "@/lib/api/public";
 import { noteDownloadUrl } from "@/lib/api/urls";
 import { routes } from "@/lib/routes";
-import { articleLd, buildMetadata } from "@/lib/seo";
-import { cn } from "@/lib/utils";
+import { absoluteUrl, articleLd, buildMetadata, collectionPageLd, itemListLd } from "@/lib/seo";
 
 export const revalidate = 604800;
 export const dynamicParams = true;
 
-// Publish the editorial notes as HTML and keep database-only notes available on demand.
 export function generateStaticParams() {
-  return class10Chapters.map(({ slug }) => ({ slug }));
+  return [...schoolClasses, ...schoolChapters].map(({ slug }) => ({ slug }));
 }
 
-export async function generateMetadata(props: PageProps<"/notes/[slug]">) {
+export async function generateMetadata(props: PageProps<"/notes/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
+  const schoolClass = getSchoolClass(slug);
+  if (schoolClass) {
+    return buildMetadata({
+      title: schoolClass.title,
+      description: schoolClassDescription(schoolClass),
+      path: routes.schoolNotes(schoolClass.grade),
+    });
+  }
   const chapter = getSchoolNote(slug);
   if (chapter) {
-    return buildMetadata({
-      title: `${chapter.title} | Class 10 Notes`,
-      description: chapter.description,
+    const metadata = buildMetadata({
+      title: schoolChapterTitle(chapter),
+      description: schoolChapterDescription(chapter),
       path: routes.note(chapter.slug),
       type: "article",
     });
+    return {
+      ...metadata,
+      openGraph: {
+        ...metadata.openGraph,
+        type: "article",
+        locale: chapter.language.replace("-", "_"),
+        publishedTime: chapter.datePublished,
+        modifiedTime: chapter.dateModified,
+        section: schoolSubjectName(chapter.subject),
+        tags: [
+          `Class ${chapter.grade}`,
+          schoolSubjectName(chapter.subject),
+          ...schoolChapterTopics(chapter),
+        ],
+      },
+    };
   }
-  const n = await getNote(slug);
-  if (!n) return { title: "Note not found", robots: { index: false } };
+
+  const note = await getNote(slug);
+  if (!note) return { title: "Note not found", robots: { index: false } };
   return buildMetadata({
-    title: `${n.title} - Notes`,
-    description:
-      n.description ??
-      `${n.title}: student notes${n.subject_name ? ` for ${n.subject_name}` : ""}. Free to read and download.`,
-    path: `/notes/${slug}`,
+    title: `${note.title} - Notes`,
+    description: note.description ?? `${note.title}: free notes to read and download.`,
+    path: routes.note(slug),
     type: "article",
   });
 }
 
+function ClassNotes({ schoolClass }: { schoolClass: (typeof schoolClasses)[number] }) {
+  const { grade, title, subjects } = schoolClass;
+  const path = routes.schoolNotes(grade);
+
+  return (
+    <NotesDirectory title={title} path={path} parents={notesCrumbs}>
+      <JsonLdScript
+        data={[
+          collectionPageLd(title, path, schoolClassDescription(schoolClass)),
+          itemListLd(
+            subjects.map(({ slug, name }) => ({ name, path: routes.schoolSubject(grade, slug) })),
+          ),
+        ]}
+      />
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {subjects.map(({ slug, name, count }) => (
+          <Card key={slug} className="h-full transition-colors hover:border-primary">
+            <Link href={routes.schoolSubject(grade, slug)} className="block h-full p-4 sm:p-5">
+              <h2 className="text-xl sm:text-2xl">{name}</h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {count} chapter {count === 1 ? "note" : "notes"}
+              </p>
+            </Link>
+          </Card>
+        ))}
+      </div>
+    </NotesDirectory>
+  );
+}
+
+function NotePdf({ slug, title }: { slug: string; title: string }) {
+  return (
+    <section
+      id="download"
+      aria-labelledby="note-download-heading"
+      className="scroll-mt-24 overflow-hidden border-2 border-border bg-card shadow-hard"
+    >
+      <div className="grid gap-4 border-b-2 border-border bg-muted/30 p-4 sm:p-6 lg:grid-cols-[1fr_auto] lg:items-center">
+        <div className="flex min-w-0 items-center gap-3">
+          <FileText className="size-6 shrink-0" aria-hidden="true" />
+          <h2 id="note-download-heading" className="text-xl sm:text-3xl">
+            Chapter PDF
+          </h2>
+        </div>
+        <a
+          href={noteDownloadUrl(slug)}
+          className="inline-flex min-h-12 items-center justify-center gap-2 border-2 border-border bg-primary px-6 text-sm font-bold uppercase tracking-wider text-primary-foreground shadow-hard-sm hover:shadow-hard"
+        >
+          <Download className="size-5 shrink-0" aria-hidden="true" /> Download PDF
+        </a>
+      </div>
+      <div className="p-3.5 sm:p-5">
+        <PdfPreview slug={`note-${slug}`} title={title} src={noteDownloadUrl(slug, true)} />
+      </div>
+    </section>
+  );
+}
+
 export default async function NotePage(props: PageProps<"/notes/[slug]">) {
   const { slug } = await props.params;
+  const schoolClass = getSchoolClass(slug);
+  if (schoolClass) return <ClassNotes schoolClass={schoolClass} />;
+
   const chapter = getSchoolNote(slug);
-  const subject = chapter && getClass10Subject(chapter.subject);
-  if (chapter && subject) {
+  if (chapter) {
+    const subject = schoolSubjectName(chapter.subject);
     const path = routes.note(chapter.slug);
+    const description = schoolChapterDescription(chapter);
+    const fullTitle = `Class ${chapter.grade} ${subject}: ${chapter.title}`;
+    const subjectPath = routes.schoolSubject(chapter.grade, chapter.subject);
     const article = articleLd({
       ...chapter,
-      summary: chapter.description,
+      title: schoolChapterTitle(chapter),
+      summary: description,
       path,
       author: "Nextoper Editorial Team",
     });
-    const parents = [
-      ...class10Crumbs,
-      { name: subject.name, path: routes.class10Subject(subject.slug) },
+    const crumbs = [
+      { name: "Home", path: routes.home },
+      ...schoolClassCrumbs(chapter.grade),
+      { name: subject, path: subjectPath },
+      { name: chapter.title, path },
     ];
 
     return (
-      <ProsePage title={chapter.title} path={path} parents={parents}>
-        <JsonLdScript data={{ ...article, inLanguage: chapter.language }} />
-        <article aria-label={chapter.title} lang={chapter.language} className="space-y-5">
-          <p className="text-sm text-muted-foreground">
-            {subject.name}
+      <article className="min-w-0 space-y-8 sm:space-y-12">
+        <Breadcrumbs items={crumbs} />
+        <JsonLdScript
+          data={{
+            ...article,
+            "@type": ["Article", "LearningResource"],
+            inLanguage: chapter.language,
+            about: { "@type": "Thing", name: subject },
+            educationalLevel: `Class ${chapter.grade}`,
+            learningResourceType: "Study notes",
+            educationalUse: "Revision",
+            teaches: schoolChapterTopics(chapter),
+            isAccessibleForFree: true,
+            isPartOf: {
+              "@type": "CollectionPage",
+              name: `${subject} Notes`,
+              url: absoluteUrl(subjectPath),
+            },
+          }}
+        />
+        <header className="max-w-6xl space-y-3 sm:space-y-4">
+          <Link
+            href={routes.schoolNotes(chapter.grade)}
+            className="eyebrow inline-block bg-accent px-2 py-0.5 text-accent-foreground"
+          >
+            Class {chapter.grade} Notes
+          </Link>
+          <h1
+            lang={chapter.language}
+            className="break-words text-2xl leading-tight sm:text-5xl lg:text-7xl"
+          >
+            {chapter.title}
+          </h1>
+          <p className="text-sm text-muted-foreground sm:text-xl">
+            <Link href={subjectPath} className="underline-offset-4 hover:underline">
+              {subject}
+            </Link>
             {chapter.book && ` · ${chapter.book}`}
           </p>
-          <a
-            href={noteDownloadUrl(slug)}
-            className={cn(buttonVariants({ variant: "outline" }), "gap-2 [&&]:no-underline")}
+          <Link
+            href="#download"
+            className="inline-block text-sm font-bold underline underline-offset-4"
           >
-            <Download className="size-4" aria-hidden="true" /> Download PDF
-          </a>
-          {chapter.sections.length > 2 && (
-            <nav aria-label="In this chapter" className="border-2 border-border bg-card p-4">
-              <ul className="space-y-2">
-                {chapter.sections.map(({ id, heading }) => (
-                  <li key={id}>
-                    <Link href={`#${id}`}>{heading}</Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          )}
+            Jump to PDF
+          </Link>
+        </header>
+
+        {chapter.sections.length > 2 && (
+          <details className="max-w-5xl border-2 border-border bg-card p-4 shadow-hard-sm">
+            <summary className="cursor-pointer font-bold">On this page</summary>
+            <ol className="mt-3 grid list-inside list-decimal gap-2 text-sm sm:grid-cols-2">
+              {chapter.sections.map(({ id, heading }) => (
+                <li key={id}>
+                  <Link
+                    href={`#${id}`}
+                    className="text-link underline-offset-4 hover:underline"
+                    lang={chapter.language}
+                  >
+                    {heading}
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </details>
+        )}
+
+        <div lang={chapter.language} className="max-w-5xl space-y-8 leading-relaxed sm:text-lg">
           {chapter.sections.map(({ id, heading, html }) => (
-            <section key={id}>
-              <h2 id={id} tabIndex={-1} className="scroll-mt-24">
+            <section
+              key={id}
+              aria-labelledby={id}
+              className="min-w-0 space-y-3 border-b border-border/60 pb-6"
+            >
+              <h2 id={id} tabIndex={-1} className="scroll-mt-24 break-words text-xl sm:text-3xl">
                 {heading}
               </h2>
-              {/* Source markup is limited to structural tags during import. */}
+              {/* The import keeps only allowed structural markup. */}
               <div
-                className="mt-3 space-y-3 overflow-x-auto [&_blockquote]:border-l-2 [&_blockquote]:pl-4 [&_h3]:mt-4 [&_h3]:font-bold [&_h4]:font-semibold [&_ol>li]:list-decimal [&_td]:border [&_td]:p-2 [&_th]:border [&_th]:p-2"
+                className="min-w-0 space-y-3 overflow-x-auto [overflow-wrap:anywhere] [&_blockquote]:border-l-2 [&_blockquote]:pl-4 [&_h3]:mt-4 [&_h3]:font-bold [&_h4]:font-semibold [&_li]:ml-5 [&_ol>li]:list-decimal [&_ul>li]:list-disc [&_td]:border [&_td]:p-2 [&_th]:border [&_th]:bg-muted [&_th]:p-2"
                 dangerouslySetInnerHTML={{ __html: html }}
               />
             </section>
           ))}
-        </article>
-      </ProsePage>
+        </div>
+        <NotePdf slug={slug} title={fullTitle} />
+      </article>
     );
   }
-  const n = await getNote(slug);
-  if (!n) notFound();
+
+  const note = await getNote(slug);
+  if (!note) notFound();
 
   return (
-    <article className="space-y-6">
+    <article className="space-y-8 sm:space-y-12">
       <Breadcrumbs
         items={[
-          { name: "Home", path: "/" },
-          { name: "Notes", path: "/notes" },
-          { name: n.title, path: `/notes/${slug}` },
+          { name: "Home", path: routes.home },
+          ...notesCrumbs,
+          { name: note.title, path: routes.note(slug) },
         ]}
       />
-      <header className="space-y-3">
-        <h1 className="text-5xl sm:text-6xl">{n.title}</h1>
-        <div className="flex flex-wrap gap-2">
-          {n.course_name && <Badge tone="primary">{n.course_name}</Badge>}
-          {n.subject_name && <Badge>{n.subject_name}</Badge>}
-        </div>
-        {n.description && <p className="max-w-2xl text-muted-foreground">{n.description}</p>}
-        <a
-          href={noteDownloadUrl(slug)}
-          className={cn(buttonVariants({ size: "lg" }), "w-full sm:w-auto")}
-        >
-          <Download className="size-4" aria-hidden="true" /> Download PDF
-        </a>
+      <header className="max-w-6xl space-y-3">
+        <h1 className="break-words text-2xl leading-tight sm:text-5xl lg:text-7xl">{note.title}</h1>
+        {(note.course_name || note.subject_name) && (
+          <p className="text-sm text-muted-foreground sm:text-xl">
+            {[note.course_name, note.subject_name].filter(Boolean).join(" · ")}
+          </p>
+        )}
+        {note.description && (
+          <p className="max-w-5xl leading-relaxed text-muted-foreground">{note.description}</p>
+        )}
       </header>
-      <PdfPreview slug={`note-${slug}`} title={n.title} src={noteDownloadUrl(slug, true)} />
+      <NotePdf slug={slug} title={note.title} />
     </article>
   );
 }

@@ -1,5 +1,5 @@
 import { SITE_URL } from "@/lib/env";
-import { class10Subjects } from "@/content/school-notes";
+import { schoolClasses } from "@/content/school-notes";
 import { routes } from "@/lib/routes";
 import type { SitemapEntry } from "@/lib/api/types";
 
@@ -24,8 +24,10 @@ export const STATIC_PATHS = [
   routes.categories,
   routes.exams,
   routes.notes,
-  routes.class10Notes,
-  ...class10Subjects.map(({ slug }) => routes.class10Subject(slug)),
+  ...schoolClasses.flatMap(({ grade, subjects }) => [
+    routes.schoolNotes(grade),
+    ...subjects.map(({ slug }) => routes.schoolSubject(grade, slug)),
+  ]),
   "/about",
   "/contact",
   "/privacy",

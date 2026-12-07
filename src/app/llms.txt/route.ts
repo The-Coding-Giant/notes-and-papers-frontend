@@ -1,4 +1,5 @@
 import { guides, GUIDES_TITLE } from "@/content/guides";
+import { schoolClasses } from "@/content/school-notes";
 import { getExams, getStats, getUniversities } from "@/lib/api/public";
 import { CONTACT_EMAIL, INSTAGRAM_URL, SITE_NAME, SITE_URL, TELEGRAM_URL } from "@/lib/env";
 import { routes } from "@/lib/routes";
@@ -51,7 +52,9 @@ export async function GET() {
     ),
     "",
     "## School notes",
-    `- [Class 10 notes](${SITE_URL}${routes.class10Notes}): Chapter notes by subject.`,
+    ...schoolClasses.map(({ grade, title, subjects }) =>
+      `- [${title}](${SITE_URL}${routes.schoolNotes(grade)}): ${subjects.map(({ name }) => name).join(", ")}.`,
+    ),
     "",
     "## Universities",
     ...unis

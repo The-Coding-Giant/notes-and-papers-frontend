@@ -91,7 +91,11 @@ export const searchPapers = (params: SearchParams) =>
   apiFetch<SearchResponse>("/search", { query: { ...params }, revalidate: false });
 
 export const getSitemapPage = (type: string, page: number) =>
-  apiFetch<SitemapPage>(`/seo/sitemap/${type}`, { query: { page }, revalidate: 86400 });
+  apiFetch<SitemapPage>(`/seo/sitemap/${type}`, {
+    query: { page },
+    revalidate: 86400,
+    tags: type === "notes" ? ["notes"] : undefined,
+  });
 
 export { downloadUrl } from "./urls";
 
