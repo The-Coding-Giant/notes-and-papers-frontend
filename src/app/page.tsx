@@ -149,7 +149,7 @@ export default async function HomePage() {
             id="hero-heading"
             className="font-display text-3xl uppercase leading-tight tracking-tight sm:text-6xl sm:leading-none lg:text-7xl"
           >
-            Notes &amp; PYQs
+            Notes <span className="text-accent">&amp;</span> PYQs Papers
           </h1>
 
           <p className="mx-auto max-w-2xl text-sm text-muted-foreground sm:text-base">
