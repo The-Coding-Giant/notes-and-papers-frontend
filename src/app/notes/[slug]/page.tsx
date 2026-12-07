@@ -6,7 +6,7 @@ import { JsonLdScript } from "@/components/shared/json-ld";
 import Link from "@/components/shared/link";
 import { PdfPreview } from "@/components/shared/pdf-preview";
 import { NotesDirectory } from "@/components/shared/notes-directory";
-import { Card } from "@/components/ui/card";
+import { RbseCardGrid } from "@/components/shared/rbse-simple";
 import {
   getSchoolClass,
   getSchoolNote,
@@ -83,7 +83,12 @@ function ClassNotes({ schoolClass }: { schoolClass: (typeof schoolClasses)[numbe
   const path = routes.schoolNotes(grade);
 
   return (
-    <NotesDirectory title={title} path={path} parents={notesCrumbs}>
+    <NotesDirectory
+      title={title}
+      path={path}
+      parents={notesCrumbs}
+      intro={`${subjects.length} subjects · ${schoolClass.chapters.length} chapter notes. Pick your subject.`}
+    >
       <JsonLdScript
         data={[
           collectionPageLd(title, path, schoolClassDescription(schoolClass)),
@@ -92,18 +97,18 @@ function ClassNotes({ schoolClass }: { schoolClass: (typeof schoolClasses)[numbe
           ),
         ]}
       />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {subjects.map(({ slug, name, count }) => (
-          <Card key={slug} className="h-full transition-colors hover:border-primary">
-            <Link href={routes.schoolSubject(grade, slug)} className="block h-full p-4 sm:p-5">
-              <h2 className="text-xl sm:text-2xl">{name}</h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                {count} chapter {count === 1 ? "note" : "notes"}
-              </p>
-            </Link>
-          </Card>
-        ))}
-      </div>
+      <RbseCardGrid
+        icon="subject"
+        noun="chapter note"
+        cta="Open notes"
+        items={subjects.map(({ slug, name, count }) => ({
+          href: routes.schoolSubject(grade, slug),
+          name,
+          count,
+          badge: `Class ${grade}`,
+          tag: "Notes",
+        }))}
+      />
     </NotesDirectory>
   );
 }
@@ -153,7 +158,7 @@ export default async function NotePage(props: PageProps<"/notes/[slug]">) {
       title: schoolChapterTitle(chapter),
       summary: description,
       path,
-      author: "Nextoper Editorial Team",
+      author: "Notes & Papers Editorial Team",
     });
     const crumbs = [
       { name: "Home", path: routes.home },

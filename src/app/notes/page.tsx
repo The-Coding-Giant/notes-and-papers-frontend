@@ -1,9 +1,8 @@
-import Link from "@/components/shared/link";
 import { Search } from "lucide-react";
-import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/shared/empty-state";
 import { JsonLdScript } from "@/components/shared/json-ld";
 import { NoteCards } from "@/components/shared/note-cards";
+import { RbseCardGrid } from "@/components/shared/rbse-simple";
 import { Pagination } from "@/components/shared/pagination";
 import { schoolClasses } from "@/content/school-notes";
 import { listNotes } from "@/lib/api/public";
@@ -43,7 +42,13 @@ export default async function NotesPage(props: PageProps<"/notes">) {
   return (
     <div className="space-y-8 sm:space-y-12">
       <header className="space-y-3">
-        <h1 className="break-words text-3xl leading-tight sm:text-5xl lg:text-6xl">Notes</h1>
+        <h1 className="break-words font-display text-3xl uppercase leading-tight tracking-tight sm:text-5xl">
+          Notes for Class 9, 10, 11 &amp; 12
+        </h1>
+        <p className="max-w-3xl text-muted-foreground">
+          {schoolClasses.reduce((n, c) => n + c.chapters.length, 0)} chapter notes with PDFs, by class and subject. Pick your
+          class.
+        </p>
         <form
           action={routes.notes}
           role="search"
@@ -82,23 +87,20 @@ export default async function NotesPage(props: PageProps<"/notes">) {
               ),
             ]}
           />
-          <h2 id="school-notes-heading" className="text-2xl sm:text-4xl">
-            School notes
+          <h2 id="school-notes-heading" className="font-display text-xl uppercase tracking-wide sm:text-2xl">
+            School notes by class
           </h2>
-          <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            {schoolClasses.map(({ grade, title, chapters, subjects }) => (
-              <li key={grade} className="min-w-0">
-                <Card className="h-full transition-colors hover:border-primary">
-                  <Link href={routes.schoolNotes(grade)} className="block h-full p-4 sm:p-5">
-                    <h3 className="text-lg sm:text-2xl">{title}</h3>
-                    <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
-                      {subjects.length} subjects · {chapters.length} chapters
-                    </p>
-                  </Link>
-                </Card>
-              </li>
-            ))}
-          </ul>
+          <RbseCardGrid
+            noun="chapter note"
+            cta="Read notes"
+            items={schoolClasses.map(({ grade, title, chapters, subjects }) => ({
+              href: routes.schoolNotes(grade),
+              name: title,
+              count: chapters.length,
+              badge: `${subjects.length} subjects`,
+              tag: "School notes",
+            }))}
+          />
         </section>
       )}
 
@@ -110,7 +112,7 @@ export default async function NotesPage(props: PageProps<"/notes">) {
         />
       ) : (
         <section aria-labelledby="notes-results" className="space-y-4">
-          <h2 id="notes-results" className="text-2xl sm:text-4xl">
+          <h2 id="notes-results" className="font-display text-xl uppercase tracking-wide sm:text-2xl">
             {q ? "Search results" : "Recent notes"}
           </h2>
           <NoteCards notes={data.items} />
