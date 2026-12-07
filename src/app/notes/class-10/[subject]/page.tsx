@@ -23,9 +23,9 @@ export async function generateMetadata({ params }: Props) {
   const subject = getClass10Subject((await params).subject);
   if (!subject) notFound();
   return buildMetadata({
-    title: `CBSE Class 10 ${subject.name} Notes`,
-    description: `Read concise NCERT-aligned Class 10 ${subject.name} notes organised by chapter, with downloadable PDFs.`,
-    path: routes.cbseClass10Subject(subject.slug),
+    title: `Class 10 ${subject.name} Notes`,
+    description: `Read Class 10 ${subject.name} notes organised by chapter, with downloadable PDFs.`,
+    path: routes.class10Subject(subject.slug),
   });
 }
 
@@ -39,7 +39,7 @@ export default async function Class10SubjectPage({ params }: Props) {
   return (
     <ProsePage
       title={`Class 10 ${subject.name} Notes`}
-      path={routes.cbseClass10Subject(subject.slug)}
+      path={routes.class10Subject(subject.slug)}
       parents={class10Crumbs}
     >
       <JsonLdScript

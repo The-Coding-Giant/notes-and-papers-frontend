@@ -64,7 +64,7 @@ export default async function NotePage(props: PageProps<"/notes/[slug]">) {
     });
     const parents = [
       ...class10Crumbs,
-      { name: subject.name, path: routes.cbseClass10Subject(subject.slug) },
+      { name: subject.name, path: routes.class10Subject(subject.slug) },
     ];
 
     return (
@@ -99,15 +99,12 @@ export default async function NotePage(props: PageProps<"/notes/[slug]">) {
               </h2>
               {/* Source markup is limited to structural tags during import. */}
               <div
-                className="mt-3 space-y-3 overflow-x-auto [&_h3]:mt-4 [&_h3]:font-bold [&_h4]:font-semibold [&_ol>li]:list-decimal [&_td]:border [&_td]:p-2 [&_th]:border [&_th]:p-2"
+                className="mt-3 space-y-3 overflow-x-auto [&_blockquote]:border-l-2 [&_blockquote]:pl-4 [&_h3]:mt-4 [&_h3]:font-bold [&_h4]:font-semibold [&_ol>li]:list-decimal [&_td]:border [&_td]:p-2 [&_th]:border [&_th]:p-2"
                 dangerouslySetInnerHTML={{ __html: html }}
               />
             </section>
           ))}
         </article>
-        <p className="border-t-2 border-border pt-4 text-sm text-muted-foreground">
-          Adapted from <a href={chapter.sourceUrl}>Nextoper’s chapter notes</a>.
-        </p>
       </ProsePage>
     );
   }

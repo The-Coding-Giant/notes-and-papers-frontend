@@ -4,7 +4,7 @@ import { ProsePage } from "@/components/shared/prose-page";
 import { Card } from "@/components/ui/card";
 import {
   CLASS_10_NOTES,
-  cbseNoteCrumbs,
+  notesCrumbs,
   class10Chapters,
   class10Subjects,
 } from "@/content/school-notes";
@@ -12,10 +12,10 @@ import { routes } from "@/lib/routes";
 import { buildMetadata, itemListLd } from "@/lib/seo";
 
 const description =
-  "Read concise NCERT-aligned Class 10 notes for Mathematics, Science, Social Science, English and Hindi.";
+  "Read Class 10 chapter notes for Mathematics, Science, Social Science, English and Hindi.";
 export const metadata = buildMetadata({
   title: CLASS_10_NOTES,
-  path: routes.cbseClass10Notes,
+  path: routes.class10Notes,
   description,
 });
 
@@ -23,15 +23,15 @@ export default function Class10NotesPage() {
   return (
     <ProsePage
       title={CLASS_10_NOTES}
-      path={routes.cbseClass10Notes}
+      path={routes.class10Notes}
       intro={description}
-      parents={cbseNoteCrumbs}
+      parents={notesCrumbs}
     >
       <JsonLdScript
         data={itemListLd(
           class10Subjects.map(({ slug, name }) => ({
             name,
-            path: routes.cbseClass10Subject(slug),
+            path: routes.class10Subject(slug),
           })),
         )}
       />
@@ -39,7 +39,7 @@ export default function Class10NotesPage() {
         {class10Subjects.map(({ slug, name }) => (
           <Card key={slug} className="p-4 sm:p-5">
             <h2 className="[&&]:mt-0">
-              <Link href={routes.cbseClass10Subject(slug)}>{name}</Link>
+              <Link href={routes.class10Subject(slug)}>{name}</Link>
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
               {class10Chapters.filter((chapter) => chapter.subject === slug).length} chapter notes

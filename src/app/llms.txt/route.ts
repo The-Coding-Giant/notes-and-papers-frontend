@@ -51,7 +51,7 @@ export async function GET() {
     ),
     "",
     "## School notes",
-    `- [CBSE Class 10 notes](${SITE_URL}${routes.cbseClass10Notes}): NCERT-aligned chapter notes by subject.`,
+    `- [Class 10 notes](${SITE_URL}${routes.class10Notes}): Chapter notes by subject.`,
     "",
     "## Universities",
     ...unis

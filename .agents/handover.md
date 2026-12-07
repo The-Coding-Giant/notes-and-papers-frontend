@@ -1,7 +1,7 @@
-# Handover (2026-12-07, CBSE Class 10 Notes)
+# Handover (2026-12-07, Class 10 Notes)
 
-- The Notes hub links to `/notes/cbse/class-10` and its five subject indexes. Existing `/notes/[slug]` routes render the editorial chapter text and use the existing PDF download API.
-- `src/content/school-notes/class-10.json` holds the shortened Nextoper notes used for server rendering. Import from the five Class 10 subject collections and check each chapter's actual class. The English collection links to a Class 9 article for The Beggar, which this import skips.
+- The Notes hub links to `/notes/class-10` and its five subject indexes. Existing `/notes/[slug]` routes render full chapter text and use the existing PDF download API.
+- `src/content/school-notes/class-10.json` holds the Nextoper chapter text used for server rendering. The import preserves the lesson sections, examples and questions in source order. The English collection links to a Class 9 article for The Beggar, which this import skips.
 - Run `scripts/import-class10-notes.py` with the backend virtual environment to build a dry run. The `--publish` option saves chapter JSON and PDF copies under `notes/cbse/class-10/` in the second Backblaze bucket and links each PDF through the existing `files` and `notes` tables. `--slug` limits a run to one chapter.
 
 # Handover (2026-12-07, Study Guides)

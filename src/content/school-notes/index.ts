@@ -2,8 +2,7 @@ import "server-only";
 import class10 from "./class-10.json";
 import { routes } from "@/lib/routes";
 
-export const CBSE_NOTES = "CBSE Notes";
-export const CLASS_10_NOTES = "CBSE Class 10 Notes";
+export const CLASS_10_NOTES = "Class 10 Notes";
 
 export const class10Subjects = [
   { slug: "mathematics", name: "Mathematics" },
@@ -36,12 +35,6 @@ export function getClass10Subject(slug: string) {
   return class10Subjects.find((subject) => subject.slug === slug);
 }
 
-export const cbseNoteCrumbs = [
-  { name: "Notes", path: routes.notes },
-  { name: CBSE_NOTES, path: routes.cbseNotes },
-];
+export const notesCrumbs = [{ name: "Notes", path: routes.notes }];
 
-export const class10Crumbs = [
-  ...cbseNoteCrumbs,
-  { name: "Class 10", path: routes.cbseClass10Notes },
-];
+export const class10Crumbs = [...notesCrumbs, { name: "Class 10", path: routes.class10Notes }];

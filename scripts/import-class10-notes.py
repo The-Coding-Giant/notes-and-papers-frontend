@@ -1,4 +1,4 @@
-"""Prepare shortened Nextoper notes and publish their PDFs to the existing Notes catalog."""
+"""Prepare full Nextoper chapter notes and publish their PDFs to the existing Notes catalog."""
 
 from __future__ import annotations
 
@@ -29,6 +29,7 @@ SUBJECTS = {
 ALLOWED = {
     "p",
     "br",
+    "hr",
     "strong",
     "b",
     "em",
@@ -45,29 +46,41 @@ ALLOWED = {
     "tr",
     "th",
     "td",
+    "caption",
+    "blockquote",
+    "details",
+    "summary",
+    "pre",
+    "code",
+    "dl",
+    "dt",
+    "dd",
+    "figcaption",
 }
-DISCARD = {"script", "style", "blockquote", "iframe", "figure", "form", "svg", "button"}
-EXTRAS = re.compile(
-    r"\b(table of contents|mcqs?|pdf|sign[- ]?up|previous year|free download)\b|"
-    r"मुफ़्त पीडीएफ|विषय-सूची",
+DISCARD = {"script", "style", "iframe", "form", "svg", "button", "nav", "noscript"}
+BLOCKS = {
+    "p",
+    "table",
+    "ul",
+    "ol",
+    "blockquote",
+    "details",
+    "pre",
+    "dl",
+    "figcaption",
+}
+TOP_LEVEL = {"h1", "h2", "h3", "h4", "h5", "h6", *BLOCKS}
+CONTENTS = re.compile(r"^(?:table of contents|contents|jump to a section|विषय[-\s]सूची)\b", re.I)
+RELATED = re.compile(
+    r"^(?:also read|more class 10 .* notes|more notes|related notes|related posts|"
+    r"your are nextoper|leave a reply|stay connected|more mark low efforts)",
     re.I,
 )
-RECAP = re.compile(
-    r"quick revision|त्वरित पुनरावृत्ति|revise .{0,75}(fast|quickly|before)|revise fog|night before", re.I
-)
-OVERVIEW = re.compile(r"chapter overview|पाठ परिचय|chapter \d+ overview|^what is .{0,85} about\??$", re.I)
-CORE = re.compile(
-    r"important topics and concepts|important points|मुख्य बिंदु|"
-    r"detailed summary|story summary|what is the summary|summary of|:\s*summary|"
-    r"summary, step by step|feet summary|सारांश",
-    re.I,
-)
-SUPPLEMENT = re.compile(
-    r"^(?:key equations|key formulas|important formulas|important definitions|"
-    r"solved examples|important dates|map work|word meanings|शब्दार्थ|"
-    r"काव्य-सौंदर्य|themes?|character analysis|character sketches|"
-    r"which poetic devices|what are the (?:main )?themes|"
-    r"what do .{0,60} symbolise|who are the (?:main |key )?characters)",
+PROMOTION = re.compile(
+    r"^(?:want notes for every chapter|save free notes pdf|click here to save|"
+    r"get free class 10 .{0,90} pdf notes|download (?:the |your )?free pdf|"
+    r"no sign[- ]?up needed|share this|check out\s*:?\s*$|"
+    r"अधिक नोट्स\s*[:：]|यहाँ क्लिक करके पीडीएफ डाउनलोड करें)",
     re.I,
 )
 
@@ -85,98 +98,91 @@ def safe_markup(node) -> str:
         return html.escape(str(node), quote=False)
     if node.name in DISCARD:
         return ""
+    if node.name in {"br", "hr"}:
+        return f"<{node.name}>"
     content = "".join(safe_markup(child) for child in node.children)
-    if node.name == "br":
-        return "<br>"
     if node.name in ALLOWED:
-        return f"<{node.name}>{content}</{node.name}>"
+        span = ""
+        if node.name in {"th", "td"}:
+            for attr in ("rowspan", "colspan"):
+                value = node.get(attr, "")
+                if re.fullmatch(r"[1-9][0-9]?", value):
+                    span += f' {attr}="{value}"'
+        return f"<{node.name}{span}>{content}</{node.name}>"
     return content
 
 
-def source_sections(soup, recover_malformed: bool) -> Iterator[tuple[str, list[str]]]:
+def content_nodes(body) -> Iterator:
+    from bs4 import Tag
+
+    for node in body.children:
+        if not isinstance(node, Tag) or node.name in DISCARD:
+            continue
+        if node.name in TOP_LEVEL:
+            yield node
+        elif node.find(TOP_LEVEL):
+            yield from content_nodes(node)
+        elif node.name in {"div", "section", "figure", "span"} and node.get_text(strip=True):
+            yield node
+
+
+def source_sections(soup, source_slug: str, language: str) -> list[dict[str, str]]:
     body = soup.select_one(".entry-content")
     if body is None:
-        raise ValueError("Missing article body")
-    scope = soup if recover_malformed else body
-    tags = scope.select("h1, h2, h3, h4, h5, p, table, ul, ol")
-    hlevel = 3 if not recover_malformed and len(body.find_all("h2")) <= 1 else 2
-    heading = ""
+        raise ValueError(f"Missing article body: {source_slug}")
+
+    hlevel = 3 if len(body.find_all("h2")) <= 1 else 2
+    if source_slug == "class-10-english-how-to-tell-wild-animals-notes":
+        # Invalid div nesting splits this post across the surrounding layout.
+        start = body.find("h1")
+        if start is None:
+            raise ValueError("Missing article heading in the malformed source")
+        nodes = (
+            node
+            for node in start.find_all_next(TOP_LEVEL)
+            if not node.find_parent(["footer", *BLOCKS, *DISCARD])
+        )
+        hlevel = 2
+    else:
+        nodes = content_nodes(body)
+
+    heading = "परिचय" if language == "hi-IN" else "Introduction"
     blocks = []
-    for tag in tags:
-        if tag.find_parent(["p", "ul", "ol", "table", *DISCARD]):
+    sections = []
+    skipped_section = False
+    for node in nodes:
+        visible = node.get_text(" ", strip=True)
+        if not visible:
             continue
-        if tag.name.startswith("h"):
-            value = tag.get_text(" ", strip=True)
-            if not value:
+        if node.name in TOP_LEVEL - BLOCKS:
+            if node.name == "h1":
                 continue
-            if recover_malformed and re.match(r"Frequently Asked|Your are NEXTOPER", value, re.I):
+            if RELATED.match(visible) and sections:
                 break
-            if int(tag.name[1]) <= hlevel:
-                if heading and blocks:
-                    yield heading, blocks
-                heading, blocks = value, []
-            elif heading and not EXTRAS.search(value):
-                blocks.append(f"<h3>{html.escape(value)}</h3>")
+            if int(node.name[1]) <= hlevel:
+                if blocks:
+                    sections.append((heading, "".join(blocks)))
+                heading, blocks = visible, []
+                skipped_section = bool(CONTENTS.match(visible) or PROMOTION.match(visible))
+            elif not skipped_section and not PROMOTION.match(visible):
+                level = min(4, int(node.name[1]) - hlevel + 2)
+                blocks.append(f"<h{level}>{safe_markup(node)}</h{level}>")
             continue
-        value = tag.get_text(" ", strip=True)
-        if not heading or not value or EXTRAS.search(value):
+        if skipped_section or CONTENTS.match(visible) or PROMOTION.match(visible):
             continue
-        blocks.append(safe_markup(tag))
-    if heading and blocks:
-        yield heading, blocks
+        markup = safe_markup(node)
+        if node.name not in BLOCKS:
+            markup = f"<p>{markup}</p>"
+        if words(markup):
+            blocks.append(markup)
+    if blocks:
+        sections.append((heading, "".join(blocks)))
 
-
-def take(blocks: list[str], budget: int) -> list[str]:
-    selected = []
-    waiting_heading = ""
-    used = 0
-    for block in blocks:
-        if block.startswith("<h3>"):
-            waiting_heading = block
-            continue
-        count = words(block) + words(waiting_heading)
-        if used + count > budget:
-            waiting_heading = ""
-            continue
-        if waiting_heading:
-            selected.append(waiting_heading)
-            waiting_heading = ""
-        selected.append(block)
-        used += count
-    return selected
-
-
-def make_sections(soup, entry: dict) -> list[dict[str, str]]:
-    source_slug = urlsplit(entry["url"]).path.strip("/")
-    sections = list(source_sections(soup, source_slug == "class-10-english-how-to-tell-wild-animals-notes"))
-    pools: dict[str, list[str]] = {"overview": [], "concepts": [], "examples": [], "revision": []}
-    for heading, blocks in sections:
-        if EXTRAS.search(heading) or re.search(
-            r"frequently asked|questions and answers|exam tips|निष्कर्ष", heading, re.I
-        ):
-            continue
-        if RECAP.search(heading):
-            pools["revision"].extend(blocks)
-        elif CORE.search(heading):
-            pools["concepts"].extend(blocks)
-        elif OVERVIEW.search(heading):
-            pools["overview"].extend(blocks)
-        elif SUPPLEMENT.search(heading):
-            pools["examples"].extend(blocks)
-    if not pools["concepts"]:
-        pools["concepts"] = pools["examples"]
-        pools["examples"] = []
-    headings = (
-        ("पाठ परिचय", "मुख्य बिंदु", "शब्दार्थ और उदाहरण", "त्वरित पुनरावृत्ति")
-        if entry["subject"] == "hindi"
-        else ("Chapter overview", "Key concepts", "Examples and key terms", "Quick revision")
-    )
-    selected = []
-    for (key, blocks), title, limit in zip(pools.items(), headings, (110, 430, 180, 135), strict=True):
-        body = "".join(take(blocks, limit))
-        if body:
-            selected.append({"id": key, "heading": title, "html": body})
-    return selected
+    return [
+        {"id": f"section-{index}", "heading": title, "html": body_markup}
+        for index, (title, body_markup) in enumerate(sections, 1)
+        if words(body_markup) >= 3
+    ]
 
 
 def prepare(source_dir: Path) -> None:
@@ -209,13 +215,14 @@ def prepare(source_dir: Path) -> None:
         if subject == "english":
             slug = "cbse-class-10-english-" + re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
         description = (
-            f"कक्षा 10 के लिए {title} के संक्षिप्त NCERT-आधारित नोट्स और पुनरावृत्ति बिंदु।"
+            f"कक्षा 10 के लिए {title} के अध्ययन नोट्स, व्याख्या और अभ्यास प्रश्न।"
             if subject == "hindi"
-            else f"Revise {title} with concise NCERT-aligned CBSE Class 10 {subject_name} notes and key points."
+            else f"Read the Class 10 {subject_name} notes for {title}, with chapter explanations and practice questions."
         )
         published = soup.select_one('meta[property="article:published_time"]')
         published_date = published.get("content", "")[:10] if published else ""
-        sections = make_sections(soup, entry)
+        language = "hi-IN" if subject == "hindi" else "en-IN"
+        sections = source_sections(soup, source_slug, language)
         count = sum(words(section["html"]) for section in sections)
         if count < 120 or len(sections) < 2:
             raise ValueError(
@@ -230,7 +237,7 @@ def prepare(source_dir: Path) -> None:
                 "book": book,
                 "title": title,
                 "description": description,
-                "language": "hi-IN" if subject == "hindi" else "en-IN",
+                "language": language,
                 "sourceUrl": entry["url"],
                 "datePublished": published_date or date.today().isoformat(),
                 "dateModified": date.today().isoformat(),
@@ -245,7 +252,7 @@ def prepare(source_dir: Path) -> None:
 
 
 def make_pdf(note: dict) -> tuple[bytes, int]:
-    import fitz
+    import pymupdf as fitz
 
     title = html.escape(note["title"])
     lang = note["language"]
@@ -255,12 +262,13 @@ def make_pdf(note: dict) -> tuple[bytes, int]:
         + "".join(
             f"<h2>{html.escape(section['heading'])}</h2>{section['html']}" for section in note["sections"]
         )
-        + f'<p>Adapted from <a href="{html.escape(note["sourceUrl"], quote=True)}">Nextoper</a></p></div>'
+        + "</div>"
     )
     css = """
       body {font-size: 11pt; font-family: sans-serif;}
       h1 {font-size: 21pt;} h2 {font-size: 15pt;} h3 {font-size: 12pt;}
-      th,td {border: 1px solid #aaa; padding: 4px;} a {color: #173969;}
+      table {font-size: 10pt;} th,td {border: 1px solid #aaa; padding: 4px;}
+      pre {white-space: pre-wrap;}
     """
     from io import BytesIO
 
@@ -270,13 +278,18 @@ def make_pdf(note: dict) -> tuple[bytes, int]:
     frame = page + (42, 38, -42, -38)
     writer = fitz.DocumentWriter(output)
     more = True
-    while more:
+    for _ in range(30):
         device = writer.begin_page(page)
         more, filled = story.place(frame)
         if fitz.Rect(filled).is_empty:
             raise ValueError(f"PDF could not lay out {note['slug']}")
         story.draw(device)
         writer.end_page()
+        if not more:
+            break
+    else:
+        writer.close()
+        raise ValueError(f"PDF exceeded the page limit: {note['slug']}")
     writer.close()
     with fitz.open(stream=output.getvalue(), filetype="pdf") as document:
         document.set_metadata({"title": note["title"], "author": "Nextoper Editorial Team"})
@@ -358,7 +371,8 @@ async def publish(manifest: list[dict], apply: bool) -> None:
                 file.sha256: file
                 for file in (await session.scalars(select(File).where(File.sha256.in_(shas)))).all()
             }
-            for index, (note, _, pdf, pages, sha, _, key) in enumerate(imported):
+            linked_files = {}
+            for note, _, pdf, pages, sha, _, key in imported:
                 slug = note["slug"]
                 current = current_files.get(sha)
                 if current is not None and current.r2_key != key:
@@ -374,9 +388,14 @@ async def publish(manifest: list[dict], apply: bool) -> None:
                         in_new_bucket=True,
                     )
                     session.add(current)
-                    await session.flush()
+                    current_files[sha] = current
                 current.in_new_bucket = True
-                title = f"CBSE Class 10 {SUBJECTS[note['subject']]}: {note['title']}"
+                linked_files[slug] = current
+            await session.flush()
+
+            for index, note in enumerate(manifest):
+                slug = note["slug"]
+                title = f"Class 10 {SUBJECTS[note['subject']]}: {note['title']}"
                 existing_note = matches.get(slug, (None, None))[0]
                 if existing_note is None:
                     existing_note = Note(
@@ -387,8 +406,7 @@ async def publish(manifest: list[dict], apply: bool) -> None:
                     session.add(existing_note)
                 existing_note.title = title
                 existing_note.description = note["description"]
-                existing_note.file_id = current.id
-                print(f"Verified storage and linked {slug}", flush=True)
+                existing_note.file_id = linked_files[slug].id
     await engine.dispose()
     if apply:
         print(f"Committed {len(imported)} notes")
