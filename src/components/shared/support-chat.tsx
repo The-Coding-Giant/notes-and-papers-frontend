@@ -8,7 +8,6 @@ import {
   ArrowRight,
   CheckCircle2,
   HelpCircle,
-  MessageCircle,
   RotateCw,
   Send,
   Sparkles,
@@ -370,12 +369,12 @@ function SupportChatWidget({ user, isPending }: { user: Me | null; isPending: bo
               setUnreadCount(0);
               setFloatingAnim("happy");
             }}
-            className="group relative flex size-12 items-center justify-center rounded-full border-2 border-border bg-primary text-primary-foreground shadow-hard-sm sm:size-auto sm:border-0 sm:bg-transparent sm:shadow-none transition-transform hover:scale-105 active:scale-95 cursor-pointer"
+            className="group relative flex items-center justify-center transition-transform hover:scale-105 active:scale-95 cursor-pointer"
             title="Chat with Support"
             aria-label="Chat with Support"
           >
-            <MessageCircle className="size-5 sm:hidden" aria-hidden="true" />
-            <span className="hidden sm:block">
+            {/* The same Notey mascot on every screen size (a little smaller on phones). */}
+            <span className="block origin-bottom-right scale-[0.88] sm:scale-100">
               <NoteyAvatar
                 animation={floatingAnim}
                 size={58}

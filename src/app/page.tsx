@@ -157,18 +157,22 @@ export default async function HomePage() {
             for RBSE, CBSE and other school boards, UNIRAJ, RTU Kota &amp; competitive exams.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+          <div className="mx-auto grid w-full max-w-md grid-cols-2 gap-2.5 pt-1 sm:flex sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center sm:gap-3">
             <Link
               href={routes.notes}
-              className="inline-flex h-12 items-center gap-2 border-2 border-border bg-primary px-6 text-sm font-bold uppercase tracking-wider text-primary-foreground shadow-hard transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-hard-lg"
+              aria-label="Notes for Class 9 to 12"
+              className="inline-flex h-12 w-full items-center justify-center gap-2 border-2 border-border bg-primary px-2 text-xs font-bold uppercase tracking-wide text-primary-foreground shadow-hard-sm transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-hard sm:w-auto sm:px-6 sm:text-sm sm:tracking-wider sm:shadow-hard"
             >
-              Notes · Class 9–12
+              <span className="sm:hidden">Notes 9–12</span>
+              <span className="hidden sm:inline">Notes · Class 9–12</span>
             </Link>
             <Link
               href="/exams"
-              className="inline-flex h-12 items-center gap-2 border-2 border-border bg-card px-6 text-sm font-bold uppercase tracking-wider text-foreground shadow-hard transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-hard-lg"
+              aria-label="Previous year papers"
+              className="inline-flex h-12 w-full items-center justify-center gap-2 border-2 border-border bg-card px-2 text-xs font-bold uppercase tracking-wide text-foreground shadow-hard-sm transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-hard sm:w-auto sm:px-6 sm:text-sm sm:tracking-wider sm:shadow-hard"
             >
-              Previous Year Papers
+              <span className="sm:hidden">Past Papers</span>
+              <span className="hidden sm:inline">Previous Year Papers</span>
             </Link>
           </div>
 
