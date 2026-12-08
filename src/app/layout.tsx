@@ -3,6 +3,7 @@ import { Anton, Space_Grotesk, Space_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/shared/providers";
 import { SiteHeader } from "@/components/shared/site-header";
+import { MobileTabBar } from "@/components/shared/mobile-tab-bar";
 import { SiteFooter } from "@/components/shared/site-footer";
 import { OfflineBanner } from "@/components/shared/offline-banner";
 import { SocialCommunityPopup } from "@/components/shared/social-popup";
@@ -264,7 +265,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
       </head>
-      <body className="flex min-h-full flex-col overflow-x-clip">
+      <body className="flex min-h-full flex-col overflow-x-clip max-sm:pb-[calc(4rem+env(safe-area-inset-bottom))]">
         <Providers>
           <Suspense fallback={null}>
             <RouteProgressBar />
@@ -284,6 +285,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </main>
           <SiteFooter />
+          <MobileTabBar />
           <SocialCommunityPopup />
           <SupportChat />
         </Providers>

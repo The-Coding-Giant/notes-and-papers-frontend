@@ -29,13 +29,13 @@ export function RbseCardGrid({
 }) {
   const Icon = icon === "class" ? GraduationCap : BookOpen;
   return (
-    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
       {items.map((it) => (
         <li key={it.href}>
           <Card className="group h-full border-2 border-border transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-hard">
-            <Link href={it.href} className="flex h-full flex-col justify-between p-5">
+            <Link href={it.href} className="flex h-full flex-col justify-between p-3.5 sm:p-5">
               <div className="flex items-start gap-3.5">
-                <span className="grid size-11 shrink-0 place-items-center border-2 border-border bg-primary text-foreground shadow-hard-sm transition-colors group-hover:bg-accent group-hover:text-accent-foreground sm:size-12">
+                <span className="grid size-10 shrink-0 place-items-center border-2 border-border bg-primary text-foreground shadow-hard-sm transition-colors group-hover:bg-accent group-hover:text-accent-foreground sm:size-12">
                   <Icon className="size-5 sm:size-6" aria-hidden="true" />
                 </span>
                 <div className="min-w-0 flex-1">
@@ -53,16 +53,19 @@ export function RbseCardGrid({
                       )}
                     </div>
                   )}
-                  <h2 className="text-xl font-bold leading-snug transition-colors group-hover:text-link sm:text-2xl">
+                  <h2 className="text-lg font-bold leading-snug transition-colors group-hover:text-link sm:text-2xl">
                     {it.name}
                   </h2>
+                  <p className="mt-0.5 text-xs font-semibold text-muted-foreground sm:hidden">
+                    {plural(it.count, noun)}
+                  </p>
                 </div>
                 <ArrowRight
-                  className="hidden size-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-foreground sm:block"
+                  className="size-5 shrink-0 self-center text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-foreground"
                   aria-hidden="true"
                 />
               </div>
-              <div className="mt-4 flex items-center justify-between border-t border-border/30 pt-3 text-xs font-semibold text-muted-foreground">
+              <div className="mt-4 hidden items-center justify-between border-t border-border/30 pt-3 text-xs font-semibold text-muted-foreground sm:flex">
                 <span className="inline-flex items-center gap-1">
                   <FileText className="size-3.5" aria-hidden="true" />
                   {plural(it.count, noun)} available

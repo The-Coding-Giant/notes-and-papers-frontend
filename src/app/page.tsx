@@ -199,13 +199,13 @@ export default async function HomePage() {
       {/* RAJASTHAN 3 CORE CARDS */}
       <section
         aria-label="Rajasthan Core Portals"
-        className="home-portals grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 max-w-6xl mx-auto w-full"
+        className="home-portals grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 max-w-6xl mx-auto w-full"
       >
         <Link
           href={routes.rbse}
-          className="brutal brutal-hover flex flex-col justify-between gap-3 p-4 sm:p-5 bg-card border-2 border-border group shadow-none sm:shadow-hard"
+          className="brutal brutal-hover flex flex-row items-center gap-3.5 p-3.5 sm:flex-col sm:items-stretch sm:justify-between sm:gap-3 sm:p-5 bg-card border-2 border-border group shadow-none sm:shadow-hard"
         >
-          <div className="flex items-center justify-between">
+          <div className="flex shrink-0 items-center justify-between">
             <span className="grid size-11 place-items-center border-2 border-border bg-accent text-accent-foreground shadow-hard-sm">
               <School className="size-5" aria-hidden="true" />
             </span>
@@ -213,24 +213,25 @@ export default async function HomePage() {
               {rbseCount.toLocaleString("en-IN")} Papers
             </span>
           </div>
-          <div className="space-y-1 sm:mt-4">
-            <h2 className="text-base font-bold leading-tight sm:font-display sm:text-2xl sm:font-normal sm:uppercase group-hover:text-link transition-colors">
+          <div className="min-w-0 flex-1 space-y-0.5 sm:mt-4 sm:space-y-1">
+            <h2 className="text-lg font-bold leading-tight sm:font-display sm:text-2xl sm:font-normal sm:uppercase group-hover:text-link transition-colors">
               RBSE Board
             </h2>
-            <p className="hidden text-xs text-muted-foreground sm:block">
+            <p className="text-xs text-muted-foreground">
               Classes 9th to 12th · Model Papers
             </p>
           </div>
           <span className="hidden sm:inline-flex eyebrow mt-4 items-center gap-1 text-xs font-bold text-foreground">
             Browse Papers <ArrowRight className="size-3.5" aria-hidden="true" />
           </span>
+          <ArrowRight className="size-5 shrink-0 text-muted-foreground sm:hidden" aria-hidden="true" />
         </Link>
 
         <Link
           href={routes.uniraj}
-          className="brutal brutal-hover flex flex-col justify-between gap-3 p-4 sm:p-5 bg-card border-2 border-border group shadow-none sm:shadow-hard"
+          className="brutal brutal-hover flex flex-row items-center gap-3.5 p-3.5 sm:flex-col sm:items-stretch sm:justify-between sm:gap-3 sm:p-5 bg-card border-2 border-border group shadow-none sm:shadow-hard"
         >
-          <div className="flex items-center justify-between">
+          <div className="flex shrink-0 items-center justify-between">
             <span className="grid size-11 place-items-center border-2 border-border bg-primary text-primary-foreground shadow-hard-sm">
               <Building2 className="size-5" aria-hidden="true" />
             </span>
@@ -238,24 +239,25 @@ export default async function HomePage() {
               {unirajCount.toLocaleString("en-IN")} Papers
             </span>
           </div>
-          <div className="space-y-1 sm:mt-4">
-            <h2 className="text-base font-bold leading-tight sm:font-display sm:text-2xl sm:font-normal sm:uppercase group-hover:text-link transition-colors">
+          <div className="min-w-0 flex-1 space-y-0.5 sm:mt-4 sm:space-y-1">
+            <h2 className="text-lg font-bold leading-tight sm:font-display sm:text-2xl sm:font-normal sm:uppercase group-hover:text-link transition-colors">
               UNIRAJ Jaipur
             </h2>
-            <p className="hidden text-xs text-muted-foreground sm:block">
+            <p className="text-xs text-muted-foreground">
               B.Com, B.Sc, BCA, B.A, B.Ed &amp; PG
             </p>
           </div>
           <span className="hidden sm:inline-flex eyebrow mt-4 items-center gap-1 text-xs font-bold text-foreground">
             Browse Papers <ArrowRight className="size-3.5" aria-hidden="true" />
           </span>
+          <ArrowRight className="size-5 shrink-0 text-muted-foreground sm:hidden" aria-hidden="true" />
         </Link>
 
         <Link
           href={routes.rtu}
-          className="brutal brutal-hover flex flex-col justify-between gap-3 p-4 sm:p-5 bg-card border-2 border-border group shadow-none sm:shadow-hard"
+          className="brutal brutal-hover flex flex-row items-center gap-3.5 p-3.5 sm:flex-col sm:items-stretch sm:justify-between sm:gap-3 sm:p-5 bg-card border-2 border-border group shadow-none sm:shadow-hard"
         >
-          <div className="flex items-center justify-between">
+          <div className="flex shrink-0 items-center justify-between">
             <span className="grid size-11 place-items-center border-2 border-border bg-accent text-accent-foreground shadow-hard-sm">
               <GraduationCap className="size-5" aria-hidden="true" />
             </span>
@@ -263,25 +265,26 @@ export default async function HomePage() {
               {rtuCount.toLocaleString("en-IN")} Papers
             </span>
           </div>
-          <div className="space-y-1 sm:mt-4">
-            <h2 className="text-base font-bold leading-tight sm:font-display sm:text-2xl sm:font-normal sm:uppercase group-hover:text-link transition-colors">
+          <div className="min-w-0 flex-1 space-y-0.5 sm:mt-4 sm:space-y-1">
+            <h2 className="text-lg font-bold leading-tight sm:font-display sm:text-2xl sm:font-normal sm:uppercase group-hover:text-link transition-colors">
               RTU Kota
             </h2>
-            <p className="hidden text-xs text-muted-foreground sm:block">
+            <p className="text-xs text-muted-foreground">
               B.Tech Engineering Semesters 1 to 8
             </p>
           </div>
           <span className="hidden sm:inline-flex eyebrow mt-4 items-center gap-1 text-xs font-bold text-foreground">
             Browse Papers <ArrowRight className="size-3.5" aria-hidden="true" />
           </span>
+          <ArrowRight className="size-5 shrink-0 text-muted-foreground sm:hidden" aria-hidden="true" />
         </Link>
 
         {flags.notes ? (
           <Link
             href="/notes"
-            className="brutal brutal-hover flex flex-col justify-between gap-3 p-4 sm:p-5 bg-card border-2 border-border group shadow-none sm:shadow-hard"
+            className="brutal brutal-hover flex flex-row items-center gap-3.5 p-3.5 sm:flex-col sm:items-stretch sm:justify-between sm:gap-3 sm:p-5 bg-card border-2 border-border group shadow-none sm:shadow-hard"
           >
-            <div className="flex items-center justify-between">
+            <div className="flex shrink-0 items-center justify-between">
               <span className="grid size-11 place-items-center border-2 border-border bg-primary text-primary-foreground shadow-hard-sm">
                 <BookOpen className="size-5" aria-hidden="true" />
               </span>
@@ -289,24 +292,25 @@ export default async function HomePage() {
                 Free
               </span>
             </div>
-            <div className="space-y-1 sm:mt-4">
-              <h2 className="text-base font-bold leading-tight sm:font-display sm:text-2xl sm:font-normal sm:uppercase group-hover:text-link transition-colors">
+            <div className="min-w-0 flex-1 space-y-0.5 sm:mt-4 sm:space-y-1">
+              <h2 className="text-lg font-bold leading-tight sm:font-display sm:text-2xl sm:font-normal sm:uppercase group-hover:text-link transition-colors">
                 Notes
               </h2>
-              <p className="hidden text-xs text-muted-foreground sm:block">
+              <p className="text-xs text-muted-foreground">
                 Chapter notes &amp; study material
               </p>
             </div>
             <span className="hidden sm:inline-flex eyebrow mt-4 items-center gap-1 text-xs font-bold text-foreground">
               Browse Notes <ArrowRight className="size-3.5" aria-hidden="true" />
             </span>
-          </Link>
+            <ArrowRight className="size-5 shrink-0 text-muted-foreground sm:hidden" aria-hidden="true" />
+        </Link>
         ) : (
           <Link
             href={routes.exams}
-            className="brutal brutal-hover flex flex-col justify-between gap-3 p-4 sm:p-5 bg-card border-2 border-border group shadow-none sm:shadow-hard"
+            className="brutal brutal-hover flex flex-row items-center gap-3.5 p-3.5 sm:flex-col sm:items-stretch sm:justify-between sm:gap-3 sm:p-5 bg-card border-2 border-border group shadow-none sm:shadow-hard"
           >
-            <div className="flex items-center justify-between">
+            <div className="flex shrink-0 items-center justify-between">
               <span className="grid size-11 place-items-center border-2 border-border bg-primary text-primary-foreground shadow-hard-sm">
                 <BookOpen className="size-5" aria-hidden="true" />
               </span>
@@ -314,18 +318,19 @@ export default async function HomePage() {
                 {examTotalCount > 0 ? `${examTotalCount.toLocaleString("en-IN")} Papers` : "Free"}
               </span>
             </div>
-            <div className="space-y-1 sm:mt-4">
-              <h2 className="text-base font-bold leading-tight sm:font-display sm:text-2xl sm:font-normal sm:uppercase group-hover:text-link transition-colors">
+            <div className="min-w-0 flex-1 space-y-0.5 sm:mt-4 sm:space-y-1">
+              <h2 className="text-lg font-bold leading-tight sm:font-display sm:text-2xl sm:font-normal sm:uppercase group-hover:text-link transition-colors">
                 Competitive Exams
               </h2>
-              <p className="hidden text-xs text-muted-foreground sm:block">
+              <p className="text-xs text-muted-foreground">
                 UPSC, SSC, GATE, NEET &amp; State Exams
               </p>
             </div>
             <span className="hidden sm:inline-flex eyebrow mt-4 items-center gap-1 text-xs font-bold text-foreground">
               Browse Exams <ArrowRight className="size-3.5" aria-hidden="true" />
             </span>
-          </Link>
+            <ArrowRight className="size-5 shrink-0 text-muted-foreground sm:hidden" aria-hidden="true" />
+        </Link>
         )}
       </section>
 

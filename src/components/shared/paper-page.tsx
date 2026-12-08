@@ -3,6 +3,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { CheckCircle2, Clock, Download, ShieldCheck, Sparkles } from "lucide-react";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { FaqAccordion } from "@/components/shared/faq-accordion";
+import { MobileDownloadPill } from "@/components/shared/mobile-download-pill";
 import { JsonLdScript } from "@/components/shared/json-ld";
 import { BookmarkButton } from "@/components/shared/bookmark-button";
 import { PaperList } from "@/components/shared/paper-list";
@@ -202,6 +203,7 @@ export async function PaperPage({
   return (
     <article className="space-y-8 sm:space-y-20">
       <TrackOnMount type="resource_view" paperSlug={slug} />
+      {ready && <MobileDownloadPill />}
       <Breadcrumbs items={crumbs} />
 
       <header className="flex flex-col gap-5 sm:gap-8">

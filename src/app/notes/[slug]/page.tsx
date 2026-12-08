@@ -4,6 +4,7 @@ import { Download, FileText } from "lucide-react";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { JsonLdScript } from "@/components/shared/json-ld";
 import Link from "@/components/shared/link";
+import { MobileDownloadPill } from "@/components/shared/mobile-download-pill";
 import { PdfPreview } from "@/components/shared/pdf-preview";
 import { NotesDirectory } from "@/components/shared/notes-directory";
 import { RbseCardGrid } from "@/components/shared/rbse-simple";
@@ -118,7 +119,7 @@ function NotePdf({ slug, title }: { slug: string; title: string }) {
     <section
       id="download"
       aria-labelledby="note-download-heading"
-      className="scroll-mt-24 overflow-hidden border-2 border-border bg-card shadow-hard"
+      className="scroll-mt-24 overflow-hidden border border-border bg-card shadow-hard-sm sm:border-2 sm:shadow-hard"
     >
       <div className="grid gap-4 border-b-2 border-border bg-muted/30 p-4 sm:p-6 lg:grid-cols-[1fr_auto] lg:items-center">
         <div className="flex min-w-0 items-center gap-3">
@@ -135,7 +136,7 @@ function NotePdf({ slug, title }: { slug: string; title: string }) {
         </a>
       </div>
       <div className="p-3.5 sm:p-5">
-        <PdfPreview slug={`note-${slug}`} title={title} src={noteDownloadUrl(slug, true)} />
+        <PdfPreview slug={`note-${slug}`} title={title} src={noteDownloadUrl(slug, true)} plain />
       </div>
     </section>
   );
@@ -170,6 +171,7 @@ export default async function NotePage(props: PageProps<"/notes/[slug]">) {
     return (
       <article className="min-w-0 space-y-8 sm:space-y-12">
         <Breadcrumbs items={crumbs} />
+        <MobileDownloadPill />
         <JsonLdScript
           data={{
             ...article,
@@ -246,7 +248,7 @@ export default async function NotePage(props: PageProps<"/notes/[slug]">) {
               </h2>
               {/* The import keeps only allowed structural markup. */}
               <div
-                className="min-w-0 space-y-3 overflow-x-auto [overflow-wrap:anywhere] [&_blockquote]:border-l-2 [&_blockquote]:pl-4 [&_h3]:mt-4 [&_h3]:font-bold [&_h4]:font-semibold [&_li]:ml-5 [&_ol>li]:list-decimal [&_ul>li]:list-disc [&_td]:border [&_td]:p-2 [&_th]:border [&_th]:bg-muted [&_th]:p-2"
+                className="min-w-0 space-y-3 [overflow-wrap:break-word] [&_blockquote]:border-l-2 [&_blockquote]:pl-4 [&_h3]:mt-4 [&_h3]:font-bold [&_h4]:font-semibold [&_li]:ml-5 [&_ol>li]:list-decimal [&_ul>li]:list-disc [&_table]:block [&_table]:max-w-full [&_table]:overflow-x-auto [&_table]:text-sm sm:[&_table]:text-base [&_td]:min-w-[6.5rem] [&_td]:border [&_td]:p-2 [&_td]:align-top [&_td]:[overflow-wrap:normal] [&_th]:min-w-[6.5rem] [&_th]:border [&_th]:bg-muted [&_th]:p-2 [&_th]:text-left"
                 dangerouslySetInnerHTML={{ __html: html }}
               />
             </section>

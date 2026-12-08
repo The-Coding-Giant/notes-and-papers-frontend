@@ -359,7 +359,7 @@ function SupportChatWidget({ user, isPending }: { user: Me | null; isPending: bo
       {!isContactPage && (
         <aside
           aria-label="Notey study companion and support chat"
-          className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 select-none"
+          className="fixed bottom-[4.75rem] right-3 sm:bottom-6 sm:right-6 z-40 select-none"
         >
           <button
             type="button"

@@ -13,6 +13,8 @@ interface PdfPreviewProps {
   defaultOpen?: boolean;
   autoOpenBlob?: boolean;
   pages?: number | null;
+  /** No card around the toolbar and no "Official Reader" label: for pages that already show the viewer inside a card (notes). */
+  plain?: boolean;
 }
 
 /**
@@ -28,6 +30,7 @@ export function PdfPreview({
   defaultOpen = false,
   autoOpenBlob = true,
   pages,
+  plain = false,
 }: PdfPreviewProps) {
   const [userToggled, setUserToggled] = useState<boolean | null>(null);
   const open = userToggled ?? (defaultOpen || (autoOpenBlob && Boolean(blobUrl)));
@@ -53,9 +56,15 @@ export function PdfPreview({
       }`}
     >
       {/* TOOLBAR & HEADER */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-2 border-border bg-card p-3.5 shadow-hard-sm">
+      <div
+        className={
+          plain
+            ? "flex flex-wrap items-center justify-between gap-3"
+            : "flex flex-wrap items-center justify-between gap-3 border-2 border-border bg-card p-3.5 shadow-hard-sm"
+        }
+      >
         <div className="flex flex-wrap items-center gap-2">
-          <span id={`preview-heading-${slug}`} className="eyebrow flex items-center gap-1.5 border border-border bg-primary px-2.5 py-1 font-bold text-primary-foreground shadow-hard-sm">
+          <span id={`preview-heading-${slug}`} className={plain ? "sr-only" : "eyebrow flex items-center gap-1.5 border border-border bg-primary px-2.5 py-1 font-bold text-primary-foreground shadow-hard-sm"}>
             <Sparkles className="size-3.5" aria-hidden="true" />
             Official Reader
           </span>
