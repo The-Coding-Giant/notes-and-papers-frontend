@@ -13,6 +13,15 @@ import { guide as ssc } from "./ssc-previous-year-papers";
 import { guide as gate } from "./gate-previous-year-papers";
 import { guide as revision } from "./last-30-days-revision-plan";
 
+import { guide as class9Guide } from "./rbse-class-9-half-yearly-papers-2025-26";
+import { guide as class10Guide } from "./rbse-class-10-half-yearly-papers-2025-26";
+import { guide as class11Guide } from "./rbse-class-11-half-yearly-papers-2025-26";
+import { guide as class12Guide } from "./rbse-class-12-half-yearly-papers-2025-26";
+import { guide as codesGuide } from "./rbse-half-yearly-paper-codes";
+import { guide as sanskritGuide } from "./rbse-class-9-sanskrit-half-yearly-paper";
+import { guide as mathsGuide } from "./rbse-class-9-10-maths-half-yearly-papers";
+import { guide as physicsGuide } from "./rbse-class-11-12-physics-half-yearly-papers";
+
 export const GUIDE_AUTHOR = "Notes & Papers Editorial Team";
 export const GUIDES_TITLE = "Study Guides";
 export const GUIDES_DESCRIPTION =
@@ -237,11 +246,21 @@ const entries = [
   },
 ] satisfies readonly (GuideContent & Pick<Guide, "papers" | "relatedSlugs">)[];
 
-export const guides: readonly Guide[] = entries.map((guide) => ({
-  ...guide,
-  datePublished: firstEdition,
-  dateModified: firstEdition,
-}));
+export const guides: readonly Guide[] = [
+  class9Guide,
+  class10Guide,
+  class11Guide,
+  class12Guide,
+  codesGuide,
+  sanskritGuide,
+  mathsGuide,
+  physicsGuide,
+  ...entries.map((guide) => ({
+    ...guide,
+    datePublished: firstEdition,
+    dateModified: firstEdition,
+  })),
+];
 
 export function getGuide(slug: string) {
   return guides.find((guide) => guide.slug === slug);

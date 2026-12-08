@@ -1,0 +1,15 @@
+import { routes } from "@/lib/routes";
+
+const classGuides: Record<string, string> = {
+  "9": "rbse-class-9-half-yearly-papers-2025-26",
+  "10": "rbse-class-10-half-yearly-papers-2025-26",
+  "11": "rbse-class-11-half-yearly-papers-2025-26",
+  "12": "rbse-class-12-half-yearly-papers-2025-26",
+};
+
+export function rbseClassGuide(grade: string) {
+  const slug = classGuides[grade];
+  return slug ? routes.guide(slug) : undefined;
+}
+
+export const rbseCodeGuide = routes.guide("rbse-half-yearly-paper-codes");

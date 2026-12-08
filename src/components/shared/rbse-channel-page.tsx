@@ -3,6 +3,8 @@ import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { FaqAccordion } from "@/components/shared/faq-accordion";
 import { JsonLdScript } from "@/components/shared/json-ld";
 import { RbseCardGrid, subjectCards } from "@/components/shared/rbse-simple";
+import Link from "@/components/shared/link";
+import { rbseClassGuide } from "@/content/guides/rbse-guide-paths";
 import { getExam } from "@/lib/api/public";
 import { RBSE_CHANNELS, getRbseChannelData } from "@/lib/rbse-channels";
 import { buildMetadata, collectionPageLd, faqLd } from "@/lib/seo";
@@ -80,6 +82,8 @@ export async function RbseChannelPageComponent({ channelSlug }: { channelSlug: s
 
   const channelData = getRbseChannelData(exam, channelSlug);
   const faqs = (FAQS_BY_CHANNEL[channelSlug] ?? FAQS_BY_CHANNEL["class-10"]).slice(0, 3);
+  const grade = channelSlug.replace(/^class-/, "");
+  const guide = rbseClassGuide(grade);
   const path = `/rajasthanboard/${channelSlug}`;
 
   return (
@@ -99,6 +103,11 @@ export async function RbseChannelPageComponent({ channelSlug }: { channelSlug: s
         <p className="text-muted-foreground">
           {channelData.totalPapers} papers, {channelData.years.length} years. Pick a subject.
         </p>
+        {guide && (
+          <Link href={guide} className="inline-block font-semibold text-link underline">
+            Half-yearly paper codes for Class {grade}
+          </Link>
+        )}
       </header>
 
       <RbseCardGrid items={subjectCards(channelData.subjects)} icon="subject" />

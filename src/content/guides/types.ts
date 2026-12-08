@@ -13,12 +13,22 @@ interface GuideSection extends GuideParagraphs {
   subsections?: readonly GuideParagraphs[];
 }
 
+export interface GuidePaperCode extends GuideLink {
+  code: string;
+  subject: string;
+  session: string;
+  grade: number;
+}
+
 export interface GuideContent {
   slug: string;
   title: string;
   summary: string;
   introduction: string;
   sections: readonly GuideSection[];
+  seoTitle?: string;
+  codeRows?: readonly GuidePaperCode[];
+  faqs?: readonly { q: string; a: string }[];
 }
 
 export interface Guide extends GuideContent {

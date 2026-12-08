@@ -11,9 +11,9 @@ import {
   readingMinutes,
   relatedGuides,
 } from "@/content/guides";
-import type { GuideLink } from "@/content/guides/types";
+import type { GuideLink, GuidePaperCode } from "@/content/guides/types";
 import { routes } from "@/lib/routes";
-import { articleLd, buildMetadata } from "@/lib/seo";
+import { articleLd, buildMetadata, faqLd } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props) {
   if (!guide) notFound();
 
   const metadata = buildMetadata({
-    title: guide.title,
+    title: guide.seoTitle ?? guide.title,
     description: guide.summary,
     path: routes.guide(guide.slug),
     type: "article",
@@ -64,6 +64,34 @@ function GuideLinks({ title, links }: { title: string; links: readonly GuideLink
   );
 }
 
+function PaperCodeTable({ rows }: { rows: readonly GuidePaperCode[] }) {
+  return (
+    <div className="max-w-full overflow-x-auto border-2 border-border" tabIndex={0} role="region" aria-label="RBSE paper code table">
+      <table className="w-full min-w-max border-collapse text-left text-sm">
+        <thead className="bg-muted">
+          <tr>
+            {["Code", "Subject", "Session", "Paper"].map((heading) => (
+              <th key={heading} scope="col" className="px-3 py-2">{heading}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(({ code, subject, session, grade, href, label }) => (
+            <tr key={href} className="border-t border-border">
+              <th scope="row" className="whitespace-nowrap px-3 py-2">{code}</th>
+              <td className="px-3 py-2">{subject}</td>
+              <td className="whitespace-nowrap px-3 py-2">{session}</td>
+              <td className="px-3 py-2">
+                <Link href={href} aria-label={label}>Class {grade} paper</Link>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export default async function GuidePage({ params }: Props) {
   const guide = getGuide((await params).slug);
   if (!guide) notFound();
@@ -77,6 +105,7 @@ export default async function GuidePage({ params }: Props) {
       parents={[{ name: GUIDES_TITLE, path: routes.guides }]}
     >
       <JsonLdScript data={articleLd({ ...guide, path, author: GUIDE_AUTHOR })} />
+      {guide.faqs?.length ? <JsonLdScript data={faqLd([...guide.faqs])} /> : null}
       <article aria-label={guide.title} className="space-y-6">
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
           <p className="font-semibold text-foreground">{GUIDE_AUTHOR}</p>
@@ -101,6 +130,7 @@ export default async function GuidePage({ params }: Props) {
               On this page
             </h2>
             <ul className="mt-2 space-y-1">
+              {guide.codeRows?.length ? <li><Link href="#paper-codes">Paper codes and PDFs</Link></li> : null}
               {guide.sections.map(({ heading, id }) => (
                 <li key={id}>
                   <Link href={`#${id}`} className="inline-block py-1 underline-offset-4">
@@ -108,9 +138,16 @@ export default async function GuidePage({ params }: Props) {
                   </Link>
                 </li>
               ))}
+              {guide.faqs?.length ? <li><Link href="#guide-faq">Frequently asked questions</Link></li> : null}
             </ul>
           </nav>
         </Card>
+        {guide.codeRows?.length ? (
+          <section>
+            <h2 id="paper-codes" className="scroll-mt-24">Paper codes and PDFs</h2>
+            <PaperCodeTable rows={guide.codeRows} />
+          </section>
+        ) : null}
         {guide.sections.map(({ id, heading, paragraphs, subsections }) => (
           <section key={id} className="space-y-3">
             <h2 id={id} tabIndex={-1} className="scroll-mt-24">
@@ -129,6 +166,17 @@ export default async function GuidePage({ params }: Props) {
             ))}
           </section>
         ))}
+        {guide.faqs?.length ? (
+          <section className="space-y-3">
+            <h2 id="guide-faq" className="scroll-mt-24">Frequently asked questions</h2>
+            {guide.faqs.map(({ q, a }) => (
+              <div key={q}>
+                <h3 className="font-semibold">{q}</h3>
+                <p>{a}</p>
+              </div>
+            ))}
+          </section>
+        ) : null}
       </article>
       <aside aria-label="More study resources" className="mt-8 border-t-2 border-border">
         <GuideLinks title="Related papers" links={guide.papers} />
