@@ -141,28 +141,47 @@ export interface BoardPaperInfo {
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-export function boardPaperInfo(p: Pick<PaperDetail, "title" | "year" | "exam_slug">): BoardPaperInfo | null {
+function trailingBoardDate(value: string) {
+  const match = /\s\(?(\d{2})(\d{2})(\d{2})\)?$/.exec(value);
+  if (!match) return null;
+  const [, day, month, year] = match;
+  const date = new Date(Date.UTC(2000 + Number(year), Number(month) - 1, Number(day)));
+  if (date.getUTCDate() !== Number(day) || date.getUTCMonth() !== Number(month) - 1) return null;
+  return { text: `${Number(day)} ${MONTHS[Number(month) - 1]} 20${year}`, start: match.index };
+}
+
+export function boardPaperInfo(p: Pick<PaperDetail, "title" | "year" | "exam_slug" | "paper_code" | "session">): BoardPaperInfo | null {
   if (p.exam_slug !== "uni-rajasthanboard") return null;
-  const m = /^(.+?)\s+-\s+RBSE\s+Class\s+(\d{1,2})\s+(.+?),?\s*(\d{4})?\s*$/i.exec(p.title.trim());
+  const m = /^(.+?)\s+-\s+RBSE\s+Class\s+(\d{1,2})\s+([^,]+?)(?:,\s*(\d{4}))?\s*$/i.exec(p.title.trim());
   if (!m) return null;
   let left = m[1].replace(/\s+/g, " ").trim();
   const type = m[3].replace(/\s+/g, " ").trim();
   let date: string | null = null;
-  let code: string | null = null;
-  const d = /\s\(?(\d{2})(\d{2})(\d{2})\)?$/.exec(left);
-  if (d && +d[1] >= 1 && +d[1] <= 31 && +d[2] >= 1 && +d[2] <= 12) {
-    date = `${+d[1]} ${MONTHS[+d[2] - 1]} 20${d[3]}`;
-    left = left.slice(0, d.index).trim();
+  let code: string | null = p.paper_code?.trim() || null;
+  const datedSuffix = trailingBoardDate(left);
+  if (datedSuffix) {
+    date = datedSuffix.text;
+    left = left.slice(0, datedSuffix.start).trim();
   }
   const c = /\s\(?(\d{3,4})\)?$/.exec(left);
   if (c) {
-    code = c[1];
+    code = code && code !== c[1] ? null : c[1];
     left = left.slice(0, c.index).trim();
+    const dateBeforeCode = date ? null : trailingBoardDate(left);
+    if (dateBeforeCode) {
+      date = dateBeforeCode.text;
+      left = left.slice(0, dateBeforeCode.start).trim();
+    }
   }
-  const subject = left.replace(/^(half[- ]?yearly|pre[- ]?board|model paper|annual|quarterly)\s+/i, "").trim();
-  if (!subject) return null;
+  let subject = left.replace(/^(half[- ]?yearly|pre[- ]?board|model paper|annual|quarterly)\s+/i, "").trim();
+  if (/^\d{3,4}$/.test(subject) && /half[- ]?yearly/i.test(type)) {
+    code = code && code !== subject ? null : subject;
+    subject = "";
+  }
+  if (!subject && !code) return null;
   const year = p.year ?? (m[4] ? Number(m[4]) : null);
-  const session = year ? `${year - 1}-${String(year).slice(2)}` : null;
+  const explicitSession = p.session?.match(/^(\d{4})[-\u2013](?:\d{2})?(\d{2})$/);
+  const session = explicitSession ? `${explicitSession[1]}-${explicitSession[2]}` : year ? `${year - 1}-${String(year).slice(2)}` : null;
   return { cls: m[2], subject, type, session, code, examDate: date };
 }
 
@@ -170,20 +189,37 @@ export function paperMeta(p: PaperDetail) {
   const board = boardPaperInfo(p);
   if (board) {
     const kind = /pre[- ]?board/i.test(board.type) ? "Pre-Board" : /half/i.test(board.type) ? "Half Yearly" : board.type;
-    // Students search for "Sanskrit", not the board's "Sanskritam"; the page keeps both words (the description and the H1 below).
-    const subject = board.subject.replace(/Sanskritam/i, "Sanskrit");
-    const core = `RBSE Class ${board.cls} ${subject} ${kind}`;
+    const subject = board.subject.replace(/\bSanskritam\b/i, "Sanskrit");
+    const prefix = `RBSE Class ${board.cls}`;
     const when = board.session ? ` ${board.session}` : "";
-    const long = `${core} Question Paper${when} PDF`;
+    const core = [prefix, subject, kind].filter(Boolean).join(" ");
+    const suffixes = [
+      ` ${kind} Question Paper${when} PDF`,
+      ` ${kind} Question Paper${when}`,
+      ` ${kind} Paper${when} PDF`,
+      ` ${kind} Paper${when}`,
+    ];
+    const shortSubject = subject
+      .replace(/\bMathematics\b/i, "Maths")
+      .replace(/\bConcept of Information Technology\b/i, "Information Technology")
+      .replace(/\bHealth and Physical Education\b/i, "Physical Education");
+    const titles = [...new Set([subject, shortSubject])].flatMap((name) =>
+      suffixes.map((suffix) => [prefix, name].filter(Boolean).join(" ") + suffix),
+    );
+    const shortSuffix = suffixes[suffixes.length - 1];
+    const limit = 60 - prefix.length - shortSuffix.length - 1;
     return {
-      // The words people type ("question paper", "half yearly", the session) first; the longer wording only when it fits.
-      title: long.length <= 60 ? long : `${core} Paper${when} PDF`,
-      description:
-        `Download RBSE Class ${board.cls} ${subject} ${kind.toLowerCase()} exam question paper${when} PDF free` +
-        `${board.code ? ` (paper code ${board.code})` : ""}. Class ${board.cls}th ${board.subject} paper of the Rajasthan Board` +
-        `${p.pages ? `, ${p.pages} pages` : ""}, for exam practice.`,
+      title: titles.find((title) => title.length <= 60) ??
+        (limit > 0 && shortSubject ? `${prefix} ${clip(shortSubject, limit)}${shortSuffix}` : clip(prefix + shortSuffix, 60)),
+      description: clip(
+        `Download the ${core} question paper${when} PDF` +
+        `${board.code ? ` (code ${board.code})` : ""}.` +
+        (board.subject !== subject ? ` Listed as ${board.subject} on the archive.` : "") +
+        (p.pages ? ` ${p.pages} pages for exam practice.` : " Use the printed instructions for practice."),
+        155,
+      ),
       h1: `${core} Question Paper${when}`,
-      label: `RBSE Class ${board.cls}`,
+      label: prefix,
     };
   }
   const label = termLabel(p.term_kind, p.term_number);

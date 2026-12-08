@@ -13,3 +13,10 @@ export function rbseClassGuide(grade: string) {
 }
 
 export const rbseCodeGuide = routes.guide("rbse-half-yearly-paper-codes");
+
+export function rbseSubjectGuide(grade: string, subject: string) {
+  if (grade === "9" && /^sanskrit(?:am)?$/i.test(subject)) return routes.guide("rbse-class-9-sanskrit-half-yearly-paper");
+  if (["9", "10"].includes(grade) && /^math(?:s|ematics)$/i.test(subject)) return routes.guide("rbse-class-9-10-maths-half-yearly-papers");
+  if (["11", "12"].includes(grade) && /^physics$/i.test(subject)) return routes.guide("rbse-class-11-12-physics-half-yearly-papers");
+  return undefined;
+}

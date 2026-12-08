@@ -12,6 +12,7 @@ import { getLatestPapers, getPaper, getPaperRedirect } from "@/lib/api/public";
 import type { PaperSummary } from "@/lib/api/types";
 import { kindLabel, paperContext, paperHref, routes, subjectHref } from "@/lib/routes";
 import { cleanPreviewExcerpt } from "@/lib/sanitize-preview";
+import { rbseClassGuide, rbseCodeGuide, rbseSubjectGuide } from "@/content/guides/rbse-guide-paths";
 import { boardPaperInfo, buildMetadata, faqLd, learningResourceLd, paperMeta } from "@/lib/seo";
 import { getRbseSubjectBySlug, matchRbseSubject } from "@/lib/rbse-channels";
 
@@ -54,6 +55,10 @@ export async function PaperPage({
   const selfPath = paperHref(p);
   const m = paperMeta(p);
   const board = boardPaperInfo(p);
+  const halfYearly = board && /half[- ]?yearly/i.test(board.type) ? board : null;
+  const boardGuide = halfYearly ? rbseClassGuide(halfYearly.cls) : undefined;
+  const subjectGuide = halfYearly ? rbseSubjectGuide(halfYearly.cls, halfYearly.subject) : undefined;
+  const visibleCode = halfYearly ? halfYearly.code : p.paper_code;
   const ready = p.file_available;
 
   const isCourse = Boolean(p.course_slug && p.term_slug);
@@ -81,7 +86,7 @@ export async function PaperPage({
       : "";
   const quickAnswer = [
     `${m.h1} is a ${kindLabel(p.kind).toLowerCase()}${where}${p.year ? `, ${p.year}` : ""}${p.session ? ` (${p.session})` : ""}.`,
-    p.paper_code ? `Paper code: ${p.paper_code}.` : "",
+    visibleCode && !halfYearly ? `Paper code: ${visibleCode}.` : "",
     p.language ? `Language: ${p.language}.` : "",
     p.pages ? `The PDF has ${p.pages} pages.` : "",
     "It is free to download with a free account.",
@@ -107,8 +112,8 @@ export async function PaperPage({
         ? `It is a ${kindLabel(p.kind).toLowerCase()} for ${p.course_name} ${m.label} of ${uniName}${p.session ? `, ${p.session} session` : ""}.`
         : `It is a ${kindLabel(p.kind).toLowerCase()} listed under ${p.exam_name ?? "its exam"}${p.year ? `, ${p.year}` : ""}.`,
     },
-    ...(p.paper_code
-      ? [{ q: `What is the paper code of the ${m.h1}?`, a: `The paper code is ${p.paper_code}.` }]
+    ...(visibleCode
+      ? [{ q: `What is the paper code of the ${m.h1}?`, a: `The paper code is ${visibleCode}.` }]
       : []),
     ...(p.pages
       ? [{ q: `How many pages is the ${m.h1} PDF?`, a: `The PDF has ${p.pages} pages.` }]
@@ -182,7 +187,7 @@ export async function PaperPage({
       {[
         ["Year", p.year ? String(p.year) : null],
         ["Session", p.session],
-        ["Paper code", p.paper_code],
+        ["Paper code", halfYearly?.code ? null : p.paper_code],
         ["Language", p.language],
         ["Type", kindLabel(p.kind)],
         ["Pages", p.pages ? String(p.pages) : null],
@@ -217,6 +222,11 @@ export async function PaperPage({
             {paperContext(p)}
             {isCourse && uniName ? ` · ${uniName}` : ""}
           </p>
+          {halfYearly?.code && (
+            <p className="text-sm font-semibold sm:text-base">
+              Paper code: {halfYearly.code} (Class {halfYearly.cls}{halfYearly.subject ? ` ${halfYearly.subject}` : ""})
+            </p>
+          )}
           {ready && (
             <a href="#download" className="inline-block text-sm font-bold underline underline-offset-4 hover:no-underline">
               Jump to the PDF download ↓
@@ -260,11 +270,8 @@ export async function PaperPage({
               {p.pages ? "." : ""}
             </p>
             <p>
-              {/pre[- ]?board/i.test(board.type)
-                ? "Pre-board papers are set as a rehearsal for the board examination, so they follow the full syllabus and the board's question pattern."
-                : "Half-yearly papers test the syllabus taught in the first half of the session and follow the same question pattern as the annual examination."}{" "}
-              Solve it in the time given, then check your answers against your textbook and notes. Papers of the other
-              subjects of Class {board.cls} are listed below under related papers.{" "}
+              Read the printed instructions for the questions, choices and timing of this paper. Compare its topics
+              with your own revision list before attempting a full paper.{" "}
               <Link href={subjectHref(p)} className="text-link underline">
                 More {p.exam_name ?? "exam"} papers
               </Link>
@@ -436,6 +443,17 @@ export async function PaperPage({
           </div>
         </div>
       </section>
+
+      {boardGuide && (
+        <aside aria-labelledby="paper-study-guides" className="max-w-4xl space-y-3 border-2 border-border bg-card p-4">
+          <h2 id="paper-study-guides" className="text-xl">Half-yearly study guides</h2>
+          <ul className="space-y-2">
+            <li><Link href={boardGuide} className="text-link underline">Class {halfYearly?.cls} half-yearly paper codes and PDFs</Link></li>
+            {subjectGuide && <li><Link href={subjectGuide} className="text-link underline">How to practise this subject</Link></li>}
+            <li><Link href={rbseCodeGuide} className="text-link underline">Find an RBSE paper by code</Link></li>
+          </ul>
+        </aside>
+      )}
 
       {p.other_years.length > 0 && (
         <section aria-labelledby="years-heading" className="space-y-6">

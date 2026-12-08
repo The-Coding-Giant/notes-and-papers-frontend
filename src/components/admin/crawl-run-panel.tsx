@@ -8,12 +8,14 @@ import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { bff } from "@/services/api-client";
 
+import { restrictedSourceIds } from "../../../config/upstream-paper-sources";
+
 const SITES = [
   { id: "all", label: "All (UNIRAJ, RTU, Rajasthan Board)" },
-  { id: "uoronline", label: "UNIRAJ only" },
-  { id: "rtuonline", label: "RTU only" },
+  { id: restrictedSourceIds.university, label: "UNIRAJ only" },
+  { id: restrictedSourceIds.technicalUniversity, label: "RTU only" },
   { id: "rajasthanboard", label: "Rajasthan Board only" },
-  { id: "pyqonline", label: "PYQ Online only" },
+  { id: restrictedSourceIds.archive, label: "External archive only" },
 ];
 const LIMITS = [
   { value: 0, label: "Find new papers only" },

@@ -66,7 +66,7 @@ export default async function RunsPage(props: PageProps<"/admin/runs">) {
       />
 
       <div className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label="Crawl Target" value="3 Sites" hint="uoronline, rtuonline, pyqonline" />
+        <StatCard label="Crawl Target" value="3 Sites" hint="Configured archive sources" />
         <StatCard label="Pipeline Schedule" value="Nightly" hint="02:00 UTC via GitHub Actions" />
         <StatCard label="Catalog Size" value="12,250+" hint="Previous year question papers" />
         <StatCard label="Status" value="Active" hint="Automated scrape & metadata index" />
