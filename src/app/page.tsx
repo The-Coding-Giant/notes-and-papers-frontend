@@ -13,7 +13,7 @@ import {
   ExamsSection,
   LatestPapersSection,
 } from "@/components/shared/home-sections";
-import { HomeHero, type HeroVariant } from "@/components/shared/home-hero";
+import { HomeHero } from "@/components/shared/home-hero";
 import { NoteCards } from "@/components/shared/note-cards";
 import { buttonVariants } from "@/components/ui/button";
 import { getExams, getLatestPapers, getUniversities, listNotes } from "@/lib/api/public";
@@ -102,10 +102,7 @@ async function load() {
   };
 }
 
-export default async function HomePage(props: PageProps<"/">) {
-  // Only in development: lets the owner compare the hero designs without changing the production page (which stays static).
-  const picked = process.env.NODE_ENV === "production" ? undefined : [(await props.searchParams).hero].flat()[0];
-  const variant: HeroVariant = picked === "dark" || picked === "app" ? picked : "poster";
+export default async function HomePage() {
   const { university, latest, exams, notes } = await load();
   const flags = await getNavFlags();
 
@@ -123,15 +120,7 @@ export default async function HomePage(props: PageProps<"/">) {
 
   return (
     <div className="space-y-8 sm:space-y-12 lg:space-y-16">
-      {/* HERO: three designs while the owner chooses; in development ?hero=poster | dark | app switches them. */}
-      <HomeHero
-        variant={variant}
-        papers={rbseCount + unirajCount + rtuCount + examTotalCount}
-        rbse={rbseCount}
-        uniraj={unirajCount}
-        rtu={rtuCount}
-        exams={examTotalCount}
-      />
+      <HomeHero />
 
       {/* RAJASTHAN 3 CORE CARDS */}
       <section
