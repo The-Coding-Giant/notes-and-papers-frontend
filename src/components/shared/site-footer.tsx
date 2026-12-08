@@ -156,7 +156,7 @@ export async function SiteFooter() {
                 >
                   {CONTACT_EMAIL || "thecodinggiant@gmail.com"}
                 </a>
-                . We will remove the content within 48 to 72 hours.
+                . We review removal requests and follow up when we need more information.
               </p>
             </div>
           </div>

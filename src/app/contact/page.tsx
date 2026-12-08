@@ -1,5 +1,7 @@
 import Link from "@/components/shared/link";
 import { Mail, Send } from "lucide-react";
+import { JsonLdScript } from "@/components/shared/json-ld";
+import { publisherContactLd, publicOwnerValue, SUPPORT_RESPONSE_TIME } from "@/content/site-owner";
 import { ProsePage } from "@/components/shared/prose-page";
 import { SupportChatTrigger } from "@/components/shared/support-chat";
 import { CONTACT_EMAIL, INSTAGRAM_URL, TELEGRAM_URL } from "@/lib/env";
@@ -8,35 +10,33 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Contact & Support | Notes & Papers",
   description:
-    "Get instant student support, request missing question papers, report broken links, or reach out to our team.",
+    "Request a missing question paper, report a broken PDF or contact the Notes & Papers editorial team.",
   path: "/contact",
 });
 
 export default function ContactPage() {
+  const responseTime = publicOwnerValue(SUPPORT_RESPONSE_TIME);
   return (
     <ProsePage
       title="Contact & Support"
       path="/contact"
-      intro="Missing a paper? Found a mistake? Chat directly with our team for the fastest response."
+      intro="Contact the Notes & Papers team about a missing paper, a problem with a file or a correction to our study material."
     >
-      {/* Primary Hero: Live Support Chat Card */}
+      <JsonLdScript data={publisherContactLd()} />
+      {/* Support chat */}
       <div className="border-2 border-border bg-card p-5 sm:p-7 shadow-hard-lg space-y-5">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b-2 border-border pb-5">
           <div className="space-y-1">
-            <span className="eyebrow inline-flex items-center gap-1.5 border border-border bg-primary px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-primary-foreground shadow-hard-xs">
-              <span className="size-2 rounded-full bg-foreground inline-block" />
-              Live Assistance
-            </span>
             <h2 className="text-xl sm:text-2xl font-display font-black uppercase tracking-wide text-foreground mt-2">
-              Instant Support Chat
+              Support chat
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-lg">
-              Log in to talk directly with our support team. Request missing exam papers, report broken links, or ask any question—replies appear right inside your chat.
+              Log in to send the support team a message. Include the paper page or the course and term you were browsing so we can pick up where you left off. Return to the chat to read replies.
             </p>
           </div>
 
           <SupportChatTrigger
-            label="Open Support Chat 💬"
+            label="Open support chat"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border-2 border-border bg-primary px-5 py-3 text-sm font-black uppercase tracking-wider text-primary-foreground shadow-hard hover:shadow-hard-lg active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer shrink-0"
           />
         </div>
@@ -68,9 +68,9 @@ export default function ContactPage() {
 
       {/* Alternative Direct Channels */}
       <div className="space-y-3 pt-3">
-        <h3 className="text-xs font-black uppercase tracking-wider text-muted-foreground">
-          Other Ways to Reach Us
-        </h3>
+        <h2 className="text-xs font-black uppercase tracking-wider text-muted-foreground">
+          Other ways to reach us
+        </h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {CONTACT_EMAIL && (
             <a
@@ -123,19 +123,18 @@ export default function ContactPage() {
         </div>
       </div>
 
-      {/* Notice info */}
-      <div className="border-t-2 border-border pt-4 text-xs text-muted-foreground space-y-1">
-        <p>
-          To report a problem with a specific paper, use <em>Report a problem</em> on that paper&apos;s page.
-        </p>
-        <p>
-          For copyright or DMCA concerns, visit our{" "}
-          <Link href="/takedown" className="font-bold underline text-foreground hover:text-primary">
-            Takedown Request
-          </Link>{" "}
-          form.
-        </p>
-      </div>
+      {responseTime && <p>Typical support response time: {responseTime}</p>}
+      <p>If you prefer email, put the subject and exam year in the subject line. The social channels above carry updates from the site. For a request that needs a link, a screenshot or a reply about a particular PDF, use email or the support chat so the details stay together.</p>
+
+      <h2>Request a missing paper</h2>
+      <p>Tell us the university, board or exam name. For university papers, include the course and semester, year or annual part. For school papers, include the class and whether you need a half-yearly, pre-board, model or final paper. Add the subject and year or school session. If a timetable or cover shows a paper code, include it as well. This is especially useful when two subjects have similar names or a course has several terms.</p>
+      <p>If you already searched the archive, send the class or course page you tried. We can use it to see where the request belongs and distinguish a missing file from one already listed under a different title.</p>
+
+      <h2>Report a broken PDF or a wrong detail</h2>
+      <p>Use the report option on the paper page or paste that page link in your message. Say what happens when you try to open the PDF. If the paper opens but the subject, date or code is wrong, tell us what is shown in the listing and what the paper actually says. For a correction to a study guide or note, give the heading and a short description of the passage to check.</p>
+
+      <h2>Report a copyright issue</h2>
+      <p>Use the <Link href="/takedown">takedown request page</Link> for a rights claim. It explains which links, ownership details and contact information help us locate and review the material. Keep personal details out of a public reply or social post and use the form or email instead.</p>
     </ProsePage>
   );
 }
