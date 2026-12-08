@@ -67,7 +67,7 @@ export function PdfPreview({
         </div>
 
         {/* CONTROLS */}
-        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <div className="flex w-full flex-wrap items-center gap-1.5 sm:w-auto sm:gap-2">
           {open && (
             <>
               <Button
@@ -119,7 +119,7 @@ export function PdfPreview({
             size="sm"
             onClick={() => setUserToggled(!open)}
             aria-expanded={open}
-            className="h-8 gap-1.5 px-3 text-xs font-bold uppercase tracking-wider shadow-hard-sm hover:shadow-hard"
+            className="h-10 w-full justify-center gap-1.5 px-3 text-xs font-bold uppercase tracking-wider shadow-hard-sm hover:shadow-hard sm:h-8 sm:w-auto"
           >
             {open ? (
               <>

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "@/components/shared/link";
-import { ArrowLeft, FileCheck, Loader2, RefreshCw, Share2, Sparkles } from "lucide-react";
+import { ArrowLeft, Bot, FileCheck, Loader2, RefreshCw, Share2 } from "lucide-react";
 import { toast } from "sonner";
 import { PdfPreview } from "@/components/shared/pdf-preview";
 import { PaperList } from "@/components/shared/paper-list";
@@ -249,7 +249,7 @@ export function DownloadManager({
             <div className="space-y-4 border-2 border-border bg-primary p-6 text-primary-foreground shadow-hard sm:p-8">
               <div className="flex items-start gap-4">
                 <div className="grid size-12 shrink-0 place-items-center border-2 border-border bg-card text-foreground shadow-hard-sm">
-                  <Sparkles className="size-7 text-primary" aria-hidden="true" />
+                  <Bot className="size-7 text-primary" aria-hidden="true" />
                 </div>
                 <div className="space-y-1">
                   <h2 className="text-2xl font-black uppercase tracking-wide sm:text-3xl">
