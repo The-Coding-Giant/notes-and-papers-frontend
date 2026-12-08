@@ -31,7 +31,6 @@ interface ChapterContent {
   title: string;
   description: string;
   language: string;
-  sourceUrl: string;
   datePublished: string;
   dateModified: string;
   sections: { id: string; heading: string; html: string }[];
