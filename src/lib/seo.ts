@@ -170,13 +170,19 @@ export function paperMeta(p: PaperDetail) {
   const board = boardPaperInfo(p);
   if (board) {
     const kind = /pre[- ]?board/i.test(board.type) ? "Pre-Board" : /half/i.test(board.type) ? "Half Yearly" : board.type;
-    const core = `RBSE Class ${board.cls} ${board.subject} ${kind}`;
+    // Students search for "Sanskrit", not the board's "Sanskritam"; the page keeps both words (the description and the H1 below).
+    const subject = board.subject.replace(/Sanskritam/i, "Sanskrit");
+    const core = `RBSE Class ${board.cls} ${subject} ${kind}`;
+    const when = board.session ? ` ${board.session}` : "";
+    const long = `${core} Question Paper${when} PDF`;
     return {
-      title: `${core} Paper${board.session ? ` ${board.session}` : ""} PDF`,
+      // The words people type ("question paper", "half yearly", the session) first; the longer wording only when it fits.
+      title: long.length <= 60 ? long : `${core} Paper${when} PDF`,
       description:
-        `Download RBSE Rajasthan Board Class ${board.cls} ${board.subject} ${kind} question paper${board.session ? ` ${board.session}` : ""} as a PDF` +
-        `${board.code ? ` (paper code ${board.code})` : ""}${p.pages ? `, ${p.pages} pages` : ""}. Free previous year paper for exam practice.`,
-      h1: `${core} Question Paper${board.session ? ` ${board.session}` : ""}`,
+        `Download RBSE Class ${board.cls} ${subject} ${kind.toLowerCase()} exam question paper${when} PDF free` +
+        `${board.code ? ` (paper code ${board.code})` : ""}. Class ${board.cls}th ${board.subject} paper of the Rajasthan Board` +
+        `${p.pages ? `, ${p.pages} pages` : ""}, for exam practice.`,
+      h1: `${core} Question Paper${when}`,
       label: `RBSE Class ${board.cls}`,
     };
   }

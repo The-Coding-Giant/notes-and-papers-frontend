@@ -13,12 +13,11 @@ import {
   ExamsSection,
   LatestPapersSection,
 } from "@/components/shared/home-sections";
-import { SearchBar } from "@/components/shared/search-bar";
+import { HomeHero, type HeroVariant } from "@/components/shared/home-hero";
 import { NoteCards } from "@/components/shared/note-cards";
 import { buttonVariants } from "@/components/ui/button";
 import { getExams, getLatestPapers, getUniversities, listNotes } from "@/lib/api/public";
 import { getNavFlags } from "@/lib/api/nav-flags";
-import { schoolClasses } from "@/content/school-notes";
 import { routes } from "@/lib/routes";
 import { buildMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
@@ -83,17 +82,6 @@ export const metadata = buildMetadata({
   ],
 });
 
-const QUICK = [
-  { label: "Class 10 Notes", href: "/notes/class-10" },
-  { label: "Class 12 Notes", href: "/notes/class-12" },
-  { label: "RBSE 10th", href: "/rajasthanboard/class-10" },
-  { label: "RBSE 12th", href: "/rajasthanboard/class-12" },
-  { label: "UNIRAJ B.Com", href: "/universities/rajasthan-university/bcom" },
-  { label: "UNIRAJ BCA", href: "/universities/rajasthan-university/bca" },
-  { label: "RTU B.Tech", href: "/universities/rajasthan-technical-university" },
-  { label: "Other Exams", href: "/exams" },
-];
-
 /**
  * Server-render the first copy (real links and content for search engines and no-JS visitors), then the
  * sections below refresh themselves from the JSON API once the page loads.
@@ -114,7 +102,10 @@ async function load() {
   };
 }
 
-export default async function HomePage() {
+export default async function HomePage(props: PageProps<"/">) {
+  // Only in development: lets the owner compare the hero designs without changing the production page (which stays static).
+  const picked = process.env.NODE_ENV === "production" ? undefined : [(await props.searchParams).hero].flat()[0];
+  const variant: HeroVariant = picked === "dark" || picked === "app" ? picked : "poster";
   const { university, latest, exams, notes } = await load();
   const flags = await getNavFlags();
 
@@ -132,58 +123,20 @@ export default async function HomePage() {
 
   return (
     <div className="space-y-8 sm:space-y-12 lg:space-y-16">
-      {/* HERO: big type, one short line, the search and a few popular shortcuts. */}
-      <section
-        aria-labelledby="hero-heading"
-        className="mx-auto max-w-3xl text-left sm:py-8 sm:text-center lg:py-10"
-      >
-        <div className="space-y-4 sm:space-y-5">
-          <p className="inline-flex items-center gap-2 border-2 border-border bg-card px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider shadow-hard-xs sm:text-xs">
-            <span className="size-2 bg-accent" aria-hidden="true" />
-            Notes · PYQs · Class 9–12 · University
-          </p>
-
-          <h1
-            id="hero-heading"
-            className="font-display text-[2.9rem] uppercase leading-[0.95] tracking-tight sm:text-6xl sm:leading-none lg:text-7xl"
-          >
-            Notes <span className="text-accent">&amp;</span>
-            <br className="sm:hidden" /> PYQs Papers
-          </h1>
-
-          <p className="max-w-xl text-[15px] leading-relaxed text-muted-foreground sm:mx-auto sm:text-base">
-            Free chapter notes for Class 9, 10, 11 &amp; 12 and previous year question papers (PYQs) for RBSE, CBSE,
-            UNIRAJ, RTU Kota &amp; competitive exams.
-          </p>
-
-          <div className="space-y-3.5 pt-1 sm:mx-auto sm:max-w-2xl">
-            <SearchBar size="lg" stacked />
-            <div className="flex flex-wrap items-center gap-2 sm:justify-center">
-              <span className="w-full text-[11px] font-bold uppercase tracking-wider text-muted-foreground sm:w-auto sm:text-xs">
-                Popular
-              </span>
-              {QUICK.map((q) => (
-                <Link
-                  key={q.label}
-                  href={q.href}
-                  className="inline-flex min-h-9 items-center border-2 border-border bg-card px-3 text-xs font-bold shadow-hard-xs transition-all hover:bg-primary active:translate-x-0.5 active:translate-y-0.5"
-                >
-                  {q.label}
-                </Link>
-              ))}
-            </div>
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground sm:text-xs">
-              {(Math.floor((rbseCount + unirajCount + rtuCount + examTotalCount) / 100) * 100).toLocaleString("en-IN")}+ papers ·{" "}
-              {schoolClasses.reduce((n, c) => n + c.chapters.length, 0)} chapter notes · 100% free
-            </p>
-          </div>
-        </div>
-      </section>
+      {/* HERO: three designs while the owner chooses; in development ?hero=poster | dark | app switches them. */}
+      <HomeHero
+        variant={variant}
+        papers={rbseCount + unirajCount + rtuCount + examTotalCount}
+        rbse={rbseCount}
+        uniraj={unirajCount}
+        rtu={rtuCount}
+        exams={examTotalCount}
+      />
 
       {/* RAJASTHAN 3 CORE CARDS */}
       <section
         aria-label="Rajasthan Core Portals"
-        className="home-portals grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 max-w-6xl mx-auto w-full"
+        className="home-portals hidden gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-4 max-w-6xl mx-auto w-full"
       >
         <Link
           href={routes.rbse}

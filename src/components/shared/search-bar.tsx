@@ -42,6 +42,8 @@ interface SearchBarProps {
   className?: string;
   /** Phones: the "Find papers" button goes under the field, full width (instead of a small icon button beside it). */
   stacked?: boolean;
+  /** Extra classes for the "Find papers" button (for example a dark button on a yellow panel). */
+  buttonClassName?: string;
 }
 
 /**
@@ -57,6 +59,7 @@ export function SearchBar({
   autoFocus,
   className,
   stacked = false,
+  buttonClassName,
 }: SearchBarProps) {
   const router = useRouter();
   const listId = useId();
@@ -355,6 +358,7 @@ export function SearchBar({
           className={cn(
             "h-12 w-12 shrink-0 px-0 font-bold uppercase tracking-wider shadow-hard-sm hover:shadow-hard sm:h-14 sm:w-auto sm:px-8",
             stacked && "w-full sm:w-auto",
+            buttonClassName,
           )}
         >
           <Search className={cn("size-5 sm:hidden", stacked && "mr-2 inline")} aria-hidden="true" />

@@ -19,7 +19,7 @@ export function PaperCard({ paper, index, totalInGroup }: PaperCardProps) {
       href={paperHref(paper)}
       className="brutal brutal-hover group flex w-full min-w-0 max-w-full items-center gap-3.5 p-3.5 sm:gap-4 sm:p-4 bg-card transition-all"
     >
-      <span className="hidden size-12 shrink-0 place-items-center border-2 border-border bg-primary shadow-hard-sm transition-colors group-hover:bg-accent group-hover:text-accent-foreground sm:grid">
+      <span className="grid size-10 shrink-0 place-items-center border-2 border-border bg-primary shadow-hard-sm transition-colors group-hover:bg-accent group-hover:text-accent-foreground sm:size-12">
         <FileText className="size-5 sm:size-6" aria-hidden="true" />
       </span>
       <span className="min-w-0 flex-1 space-y-1.5 overflow-hidden">
