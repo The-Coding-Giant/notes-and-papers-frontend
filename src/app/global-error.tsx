@@ -22,7 +22,7 @@ export default function GlobalError({
           <p className="inline-block border-2 border-border bg-accent px-2.5 py-1 text-xs font-bold uppercase tracking-widest text-accent-foreground">
             Something went wrong
           </p>
-          <h1 className="text-4xl font-black uppercase leading-tight sm:text-5xl">
+          <h1 className="text-3xl font-black uppercase leading-tight sm:text-5xl">
             Notes &amp; Papers is having a moment
           </h1>
           <p className="text-muted-foreground">
