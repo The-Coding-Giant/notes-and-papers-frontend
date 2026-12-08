@@ -40,6 +40,8 @@ interface SearchBarProps {
   size?: "md" | "lg";
   autoFocus?: boolean;
   className?: string;
+  /** Phones: the "Find papers" button goes under the field, full width (instead of a small icon button beside it). */
+  stacked?: boolean;
 }
 
 /**
@@ -54,6 +56,7 @@ export function SearchBar({
   size = "md",
   autoFocus,
   className,
+  stacked = false,
 }: SearchBarProps) {
   const router = useRouter();
   const listId = useId();
@@ -155,7 +158,7 @@ export function SearchBar({
       <label htmlFor={`${listId}-input`} className="sr-only">
         Search question papers
       </label>
-      <div className="flex gap-2 sm:gap-3">
+      <div className={cn("flex gap-2 sm:gap-3", stacked && "flex-col sm:flex-row")}>
         {/* Input Wrapper: Dropdown is relative to THIS box, never displaced by button on mobile */}
         <div ref={wrapperRef} className="relative min-w-0 flex-1">
           <div
@@ -349,10 +352,13 @@ export function SearchBar({
           type="submit"
           aria-label="Find papers"
           size={size === "lg" ? "lg" : "md"}
-          className="h-12 w-12 shrink-0 px-0 font-bold uppercase tracking-wider shadow-hard-sm hover:shadow-hard sm:h-14 sm:w-auto sm:px-8"
+          className={cn(
+            "h-12 w-12 shrink-0 px-0 font-bold uppercase tracking-wider shadow-hard-sm hover:shadow-hard sm:h-14 sm:w-auto sm:px-8",
+            stacked && "w-full sm:w-auto",
+          )}
         >
-          <Search className="size-5 sm:hidden" aria-hidden="true" />
-          <span className="hidden sm:inline">Find papers</span>
+          <Search className={cn("size-5 sm:hidden", stacked && "mr-2 inline")} aria-hidden="true" />
+          <span className={stacked ? "" : "hidden sm:inline"}>Find papers</span>
         </Button>
       </div>
     </form>

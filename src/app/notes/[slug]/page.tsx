@@ -4,7 +4,6 @@ import { Download, FileText } from "lucide-react";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { JsonLdScript } from "@/components/shared/json-ld";
 import Link from "@/components/shared/link";
-import { MobileDownloadPill } from "@/components/shared/mobile-download-pill";
 import { PdfPreview } from "@/components/shared/pdf-preview";
 import { NotesDirectory } from "@/components/shared/notes-directory";
 import { RbseCardGrid } from "@/components/shared/rbse-simple";
@@ -171,7 +170,6 @@ export default async function NotePage(props: PageProps<"/notes/[slug]">) {
     return (
       <article className="min-w-0 space-y-8 sm:space-y-12">
         <Breadcrumbs items={crumbs} />
-        <MobileDownloadPill />
         <JsonLdScript
           data={{
             ...article,

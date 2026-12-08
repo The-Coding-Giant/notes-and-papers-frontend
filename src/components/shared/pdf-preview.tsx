@@ -149,12 +149,12 @@ export function PdfPreview({
       {open && (
         <div
           className={`overflow-hidden border-2 border-border bg-muted shadow-hard-lg ${
-            isFullscreen ? "flex-1 w-full" : "h-[75vh] min-h-[520px] w-full"
+            isFullscreen ? "flex-1 w-full" : "h-[70vh] min-h-[420px] w-full sm:h-[75vh] sm:min-h-[520px]"
           }`}
         >
           <iframe
             ref={iframeRef}
-            src={activeSrc}
+            src={`${activeSrc}#view=FitH&toolbar=0&navpanes=0`}
             title={`${title} (PDF Document Viewer)`}
             loading="lazy"
             className="h-full w-full border-none bg-muted"
