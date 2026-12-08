@@ -6,6 +6,7 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { InteractiveCardLink } from "@/components/shared/interactive-card";
 import { FaqAccordion } from "@/components/shared/faq-accordion";
 import { JsonLdScript } from "@/components/shared/json-ld";
+import { termIntro } from "@/lib/catalog-intros";
 import { getTerm } from "@/lib/api/public";
 import { routes, yearRange } from "@/lib/routes";
 import { buildMetadata, collectionPageLd, faqLd, itemListLd, termMeta } from "@/lib/seo";
@@ -83,12 +84,7 @@ export default async function TermPage(
       />
       <header className="space-y-4">
         <h1 className="text-3xl sm:text-5xl lg:text-6xl break-words leading-tight">{m.h1}</h1>
-        <p className="max-w-3xl text-muted-foreground">
-          {t.paper_count} previous year question papers across {t.subjects.length} subjects for{" "}
-          {t.course.name} {m.label}
-          {t.year_min ? `, from ${yearRange(t.year_min, t.year_max)}` : ""}. Select a subject to see
-          every available year.
-        </p>
+        <p className="max-w-3xl text-muted-foreground" data-catalog-intro>{termIntro(t)}</p>
       </header>
 
       {t.subjects.length === 0 ? (

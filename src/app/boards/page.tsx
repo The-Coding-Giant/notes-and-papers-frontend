@@ -2,10 +2,11 @@ import Link from "@/components/shared/link";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { EmptyState } from "@/components/shared/empty-state";
 import { ExamsCatalogView } from "@/components/shared/exams-catalog-view";
+import { rbseCodeGuide } from "@/content/guides/rbse-guide-paths";
+import { boardsIntro } from "@/lib/catalog-intros";
 import { getExams } from "@/lib/api/public";
 import { getExamDomain } from "@/lib/exam-categories";
 import { buildMetadata } from "@/lib/seo";
-import { plural } from "@/lib/utils";
 
 export const revalidate = 604800;
 
@@ -65,10 +66,8 @@ export default async function BoardsPage() {
             School board question papers
           </h1>
         </div>
-        <p className="max-w-3xl text-muted-foreground text-base sm:text-lg">
-          Explore {plural(totalPaperCount, "paper")} across {plural(boards.length, "school board")}. Download
-          authentic past exam papers, model test papers, and blueprint solutions for Class 9, 10, 11, and 12.
-        </p>
+        <p className="max-w-3xl text-muted-foreground" data-catalog-intro>{boardsIntro(boards.length, totalPaperCount, rbse?.paper_count)}</p>
+        {rbse && <Link href={rbseCodeGuide} className="inline-block font-semibold text-link underline">RBSE half-yearly paper codes</Link>}
       </header>
 
       {/* FEATURED: RAJASTHAN BOARD (RBSE) HERO SHOWCASE */}

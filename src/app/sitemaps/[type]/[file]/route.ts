@@ -1,3 +1,4 @@
+import subjectSnapshot from "@/content/single-paper-subjects.json";
 import { guides } from "@/content/guides";
 import { schoolChapters } from "@/content/school-notes";
 import { getSitemapPage } from "@/lib/api/public";
@@ -54,7 +55,12 @@ export async function GET(_req: Request, ctx: RouteContext<"/sitemaps/[type]/[fi
   try {
     const data = await getSitemapPage(type, page);
     // Never return an empty <urlset></urlset> because Google Search Console flags it as "1 error: Empty sitemap"
-    const items = data.items;
+    // Use the count snapshot only for the same catalog revision. A changed entry
+    // is eligible again so a second published paper can restore sitemap coverage.
+    const singlePaper = subjectSnapshot as Record<string, string | undefined>;
+    const items = type === "subjects"
+      ? data.items.filter(({ path, lastmod }) => singlePaper[path] !== lastmod)
+      : data.items;
     if (items.length === 0) return new Response("Not found", { status: 404 });
     return xmlResponse(urlsetXml(items, baseUrl));
   } catch {

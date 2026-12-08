@@ -1,3 +1,8 @@
+import Link from "@/components/shared/link";
+import { rbseCodeGuide } from "@/content/guides/rbse-guide-paths";
+import { rbseIntro } from "@/lib/catalog-intros";
+import { cleanSubtypeName } from "@/lib/rbse-channels";
+import { yearRange } from "@/lib/routes";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { FaqAccordion } from "@/components/shared/faq-accordion";
@@ -57,7 +62,15 @@ export default async function RajasthanBoardPage() {
         <h1 className="text-3xl sm:text-5xl font-display uppercase tracking-tight leading-tight">
           RBSE Rajasthan Board Question Papers
         </h1>
-        <p className="text-muted-foreground">{exam.paper_count ?? total} papers. Pick your class.</p>
+        <p className="max-w-3xl text-muted-foreground" data-catalog-intro>
+          {rbseIntro({
+            label: "Rajasthan Board",
+            papers: exam.paper_count ?? total,
+            range: yearRange(exam.year_min, exam.year_max),
+            groups: exam.sections.map(({ name, paper_count }) => ({ label: cleanSubtypeName(name), count: paper_count })),
+          })}
+        </p>
+        <Link href={rbseCodeGuide} className="inline-block font-semibold text-link underline">Find an RBSE half-yearly paper by code</Link>
       </header>
 
       <RbseCardGrid

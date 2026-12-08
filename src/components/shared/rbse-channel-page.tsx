@@ -5,6 +5,8 @@ import { JsonLdScript } from "@/components/shared/json-ld";
 import { RbseCardGrid, subjectCards } from "@/components/shared/rbse-simple";
 import Link from "@/components/shared/link";
 import { rbseClassGuide } from "@/content/guides/rbse-guide-paths";
+import { rbseIntro } from "@/lib/catalog-intros";
+import { yearRange } from "@/lib/routes";
 import { getExam } from "@/lib/api/public";
 import { RBSE_CHANNELS, getRbseChannelData } from "@/lib/rbse-channels";
 import { buildMetadata, collectionPageLd, faqLd } from "@/lib/seo";
@@ -100,9 +102,21 @@ export async function RbseChannelPageComponent({ channelSlug }: { channelSlug: s
         <h1 className="text-3xl sm:text-5xl font-display uppercase tracking-tight leading-tight">
           {channelData.meta.title}
         </h1>
-        <p className="text-muted-foreground">
-          {channelData.totalPapers} papers, {channelData.years.length} years. Pick a subject.
-        </p>
+        {guide ? (
+          <p className="max-w-3xl text-muted-foreground" data-catalog-intro>
+            {rbseIntro({
+              label: channelData.meta.shortTitle,
+              papers: channelData.totalPapers,
+              subjects: channelData.subjects.length,
+              range: yearRange(channelData.years.at(-1), channelData.years[0]),
+              groups: channelData.subtypeGroups,
+            })}
+          </p>
+        ) : (
+          <p className="text-muted-foreground">
+            {channelData.totalPapers} papers, {channelData.years.length} years. Pick a subject.
+          </p>
+        )}
         {guide && (
           <Link href={guide} className="inline-block font-semibold text-link underline">
             Half-yearly paper codes for Class {grade}

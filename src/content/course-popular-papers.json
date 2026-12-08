@@ -1,0 +1,394 @@
+{
+  "rajasthan-technical-university/barch": [
+    {
+      "slug": "barch-1-sem-ar-mathematics-1e1111-may-2022",
+      "title": "AR Mathematics (1E1111) - B.Arch Semester 1, May 2022"
+    }
+  ],
+  "rajasthan-technical-university/bca": [
+    {
+      "slug": "bca-1-sem-computer-fundamentals-and-c-programming-1bc2401-2026",
+      "title": "Computer Fundamentals and C Programming (1BC2401) - BCA Semester 1, 2026"
+    },
+    {
+      "slug": "bca-1-sem-web-application-development-1bc2402-2026",
+      "title": "Web Application Development (1BC2402) - BCA Semester 1, 2026"
+    },
+    {
+      "slug": "bca-4-sem-software-engineering-4bc1101-2026",
+      "title": "Software Engineering (4BC1101) - BCA Semester 4, 2026"
+    }
+  ],
+  "rajasthan-technical-university/bhmct": [
+    {
+      "slug": "bhmct-5-sem-advance-food-production-1-nov-2011",
+      "title": "Advance Food Production (1) - BHMCT Semester 5, Nov 2011"
+    }
+  ],
+  "rajasthan-technical-university/btech-ae": [
+    {
+      "slug": "btech-ae-3-sem-aero-engineering-thermodynamics-31n0001-may-2023",
+      "title": "Aero Engineering Thermodynamics (31N0001) - B.Tech AE Semester 3, May 2023"
+    },
+    {
+      "slug": "btech-ae-me-5-sem-principles-of-management-5e1722-dec-2025",
+      "title": "Principles of Management (5E1722) - B.Tech AE / B.Tech ME Semester 5, Dec 2025"
+    },
+    {
+      "slug": "btech-ae-me-5-sem-manufacturing-technology-5e1720-dec-2025",
+      "title": "Manufacturing Technology (5E1720) - B.Tech AE / B.Tech ME Semester 5, Dec 2025"
+    }
+  ],
+  "rajasthan-technical-university/btech-ag": [
+    {
+      "slug": "btech-ag-7-sem-environmental-engineering-and-disaster-management-m-7e1711-mar-2022",
+      "title": "Environmental Engineering and Disaster Management M (7E1711) - B.Tech AG Semester 7, Mar 2022"
+    },
+    {
+      "slug": "btech-ag-ce-mi-4-sem-advance-engineering-mathematics-2-4e1313-may-2022",
+      "title": "Advance Engineering Mathematics (2-4E1313) - B.Tech AG / B.Tech All Others / B.Tech CE Semester 4, May 2022"
+    },
+    {
+      "slug": "btech-ag-7-sem-environmental-engineering-and-disaster-management-710103-feb-2023",
+      "title": "Environmental Engineering and Disaster Management (710103) - B.Tech AG Semester 7, Feb 2023"
+    }
+  ],
+  "rajasthan-technical-university/btech-bm": [
+    {
+      "slug": "btech-bm-4-sem-digital-electronics-4e2149-may-2017",
+      "title": "Digital Electronics (4E2149) - B.Tech BM Semester 4, May 2017"
+    },
+    {
+      "slug": "btech-ec-ai-ei-bm-3-sem-electronics-devices-and-circuits-3e1492-feb-2011",
+      "title": "Electronics Devices and Circuits (3E1492) - B.Tech All Others / B.Tech BM / B.Tech E-All (EE EX EI EC) Semester 3, Feb 2011"
+    },
+    {
+      "slug": "btech-bm-ex-ec-ei-4-sem-digital-electronics-4e2149-2012",
+      "title": "Digital Electronics (4E2149) - B.Tech BM / B.Tech E-All (EE EX EI EC) Semester 4, 2012"
+    }
+  ],
+  "rajasthan-technical-university/btech-ce": [
+    {
+      "slug": "btech-ce-5-sem-water-resource-engineering-5e1744-feb-2024",
+      "title": "Water Resource Engineering (5E1744) - B.Tech CE Semester 5, Feb 2024"
+    },
+    {
+      "slug": "btech-ce-5-sem-structural-analysis-1-5e1741-dec-2026",
+      "title": "Structural Analysis (1-5E1741) - B.Tech CE Semester 5, Dec 2026"
+    },
+    {
+      "slug": "btech-ce-5-sem-water-resource-engineering-5e1744-dec-2025",
+      "title": "Water Resource Engineering (5E1744) - B.Tech CE Semester 5, Dec 2025"
+    }
+  ],
+  "rajasthan-technical-university/btech-ch": [
+    {
+      "slug": "btech-ch-8-sem-industrial-management-8e4006-apr-2015",
+      "title": "Industrial Management (8E4006) - B.Tech CH Semester 8, Apr 2015"
+    },
+    {
+      "slug": "btech-ch-5-sem-process-instrumentation-5e3201-dec-2014",
+      "title": "Process Instrumentation (5E3201) - B.Tech CH Semester 5, Dec 2014"
+    },
+    {
+      "slug": "btech-ch-7-sem-chemical-reaction-engineering-2-7e4181-2014",
+      "title": "Chemical Reaction Engineering (2-7E4181) - B.Tech CH Semester 7, 2014"
+    }
+  ],
+  "rajasthan-technical-university/btech-cs": [
+    {
+      "slug": "btech-cs-5-sem-wireless-communication-5e1756-dec-2025",
+      "title": "Wireless Communication (5E1756) - B.Tech CS Related (AI AIDS AIML IT) Semester 5, Dec 2025"
+    },
+    {
+      "slug": "btech-cs-5-sem-compiler-design-5e1752-dec-2025",
+      "title": "Compiler Design (5E1752) - B.Tech CS Related (AI AIDS AIML IT) Semester 5, Dec 2025"
+    },
+    {
+      "slug": "btech-cs-it-5-sem-compiler-design-5e1352-jan-2022",
+      "title": "Compiler Design (5E1352) - B.Tech CS Related (AI AIDS AIML IT) Semester 5, Jan 2022"
+    }
+  ],
+  "rajasthan-technical-university/btech-e-all": [
+    {
+      "slug": "btech-ee-ex-6-sem-modern-control-theory-6e6071-may-2018",
+      "title": "Modern Control Theory (6E6071) - B.Tech E-All (EE EX EI EC) Semester 6, May 2018"
+    },
+    {
+      "slug": "btech-ee-ex-6-sem-modern-control-theory-6e6071-apr-2019",
+      "title": "Modern Control Theory (6E6071) - B.Tech E-All (EE EX EI EC) Semester 6, Apr 2019"
+    },
+    {
+      "slug": "btech-ee-ex-6-sem-modern-control-theory-6e6071-jun-2017",
+      "title": "Modern Control Theory (6E6071) - B.Tech E-All (EE EX EI EC) Semester 6, Jun 2017"
+    }
+  ],
+  "rajasthan-technical-university/btech-me": [
+    {
+      "slug": "btech-ae-me-pt-pi-4-sem-data-analytics-4e1308-may-2026",
+      "title": "Data Analytics (4E1308) - B.Tech ME / B.Tech PE-PI-PC Semester 4, May 2026"
+    },
+    {
+      "slug": "btech-me-5-sem-automobile-engineering-5e6207-2014",
+      "title": "Automobile Engineering (5E6207) - B.Tech ME Semester 5, 2014"
+    },
+    {
+      "slug": "btech-me-6-sem-non-conventional-machining-methods-6e7117-may-2026",
+      "title": "Non Conventional Machining Methods (6E7117) - B.Tech ME Semester 6, May 2026"
+    }
+  ],
+  "rajasthan-technical-university/btech-other": [
+    {
+      "slug": "btech-ae-ar-me-mx-3-sem-engineering-mechanics-31n0006-may-2023",
+      "title": "Engineering Mechanics (31N0006) - B.Tech All Others Semester 3, May 2023"
+    },
+    {
+      "slug": "btech-aid-cai-6-sem-natural-language-processing-6e7108-2025",
+      "title": "Natural Language Processing (6E7108) - B.Tech All Others Semester 6, 2025"
+    },
+    {
+      "slug": "btech-cr-7-sem-electro-ceramics-2-7e7093-nov-2019",
+      "title": "Electro Ceramics (2-7E7093) - B.Tech All Others Semester 7, Nov 2019"
+    }
+  ],
+  "rajasthan-technical-university/btech-pi": [
+    {
+      "slug": "btech-pi-4-sem-design-of-machines-elements-1-4e4143-may-2017",
+      "title": "Design of Machines Elements (1-4E4143) - B.Tech PE-PI-PC Semester 4, May 2017"
+    }
+  ],
+  "rajasthan-technical-university/btech-tc-te-tt": [
+    {
+      "slug": "btech-tc-te-tt-3-sem-object-oriented-programming-3e1243-jan-2026",
+      "title": "Object Oriented Programming (3E1243) - B.Tech TC TE TT Semester 3, Jan 2026"
+    },
+    {
+      "slug": "btech-tc-te-tt-3-sem-textile-fibers-3e1245-jan-2026",
+      "title": "Textile Fibers (3E1245) - B.Tech TC TE TT Semester 3, Jan 2026"
+    },
+    {
+      "slug": "btech-tc-te-tt-3-sem-advanced-engineering-mathematics-1-3e1241-jan-2026",
+      "title": "Advanced Engineering Mathematics (1-3E1241) - B.Tech TC TE TT Semester 3, Jan 2026"
+    }
+  ],
+  "rajasthan-technical-university/mba": [
+    {
+      "slug": "mba-1-sem-fundamentals-of-management-1m201-2025",
+      "title": "Fundamentals of Management (1M201) - MBA Semester 1, 2025"
+    },
+    {
+      "slug": "mba-3-sem-security-analysis-and-portfolio-management-3m1101-jan-2026",
+      "title": "Security Analysis and Portfolio Management (3M1101) - MBA Semester 3, Jan 2026"
+    },
+    {
+      "slug": "mba-1-sem-information-technology-for-managers-1m205-2025",
+      "title": "Information Technology for Managers (1M205) - MBA Semester 1, 2025"
+    }
+  ],
+  "rajasthan-technical-university/mca": [
+    {
+      "slug": "mca-3-sem-data-mining-and-data-warehousing-3c3006-jan-2026",
+      "title": "Data Mining and Data Warehousing (3C3006) - MCA Semester 3, Jan 2026"
+    },
+    {
+      "slug": "mca-3-sem-information-security-3c3004-jan-2026",
+      "title": "Information Security (3C3004) - MCA Semester 3, Jan 2026"
+    },
+    {
+      "slug": "mca-3-sem-cloud-computing-3c3001-2023",
+      "title": "Cloud Computing (3C3001) - MCA Semester 3, 2023"
+    }
+  ],
+  "rajasthan-technical-university/mtech": [
+    {
+      "slug": "mtech-ec-3-sem-telecommunication-switching-and-networks-feb-2012",
+      "title": "Telecommunication Switching and Networks - M.Tech Semester 3, Feb 2012"
+    },
+    {
+      "slug": "mtech-cs-3-sem-advanced-real-time-system-design-dec-2009",
+      "title": "Advanced Real Time System Design - M.Tech Semester 3, Dec 2009"
+    },
+    {
+      "slug": "mtech-cs-2-sem-advanced-real-time-system-design-jun-2017",
+      "title": "Advanced Real Time System Design - M.Tech Semester 2, Jun 2017"
+    }
+  ],
+  "rajasthan-university/b-ed": [
+    {
+      "slug": "b-ed-part-1-language-across-the-curriculum-9404-jun-2025",
+      "title": "Language Across the Curriculum (9404) - B.Ed Year 1, Jun 2025"
+    },
+    {
+      "slug": "b-ed-part-1-childhood-and-growing-up-9401-2025",
+      "title": "Childhood and Growing UP (9401) - B.Ed Year 1, 2025"
+    },
+    {
+      "slug": "b-ed-part-2-understanding-the-self-9572-2025",
+      "title": "Understanding the Self (9572) - B.Ed Year 2, 2025"
+    }
+  ],
+  "rajasthan-university/ba": [
+    {
+      "slug": "ba-bsc-1-sem-geography-physical-geography-1-geo-51t-101-n-dec-2025",
+      "title": "Geography Physical Geography 1 Geo (51T-101) - BA / BSc Semester 1, Dec 2025"
+    },
+    {
+      "slug": "ba-1-sem-history-history-of-india-from-the-beginning-up-to-1200-ce-his-51t-101-dec-2025",
+      "title": "History History of India from the Beginning UP to 1200 CE His (51T-101) - BA Semester 1, Dec 2025"
+    },
+    {
+      "slug": "ba-bsc-bcom-1-sem-computer-fundamentals-sec-51t-101-feb-2026",
+      "title": "Computer Fundamentals (SEC-51T-101) - BA / BCom / BSc Semester 1, Feb 2026"
+    }
+  ],
+  "rajasthan-university/babed": [
+    {
+      "slug": "babed-bscbed-part-3-elementary-computer-application-301-351-2026",
+      "title": "Elementary Computer Application (301-351) - BA B.Ed / BSc B.Ed Year 3, 2026"
+    },
+    {
+      "slug": "babed-part-2-english-literature-1-p1-poetry-and-drama-207-1-2026",
+      "title": "English Literature 1 P1 Poetry and Drama (207-1) - BA B.Ed Year 2, 2026"
+    },
+    {
+      "slug": "babed-bscbed-part-2-learning-and-teaching-203-253-2026",
+      "title": "Learning and Teaching (203-253) - BA B.Ed / BSc B.Ed Year 2, 2026"
+    }
+  ],
+  "rajasthan-university/bba": [
+    {
+      "slug": "bba-1-sem-fundamental-of-accounting-bba-51t-103-n-dec-2025",
+      "title": "Fundamental of Accounting (BBA-51T-103) - BBA Semester 1, Dec 2025"
+    },
+    {
+      "slug": "bba-1-sem-legal-aspects-of-business-bba-51t-101-n-dec-2025",
+      "title": "Legal Aspects of Business (BBA-51T-101) - BBA Semester 1, Dec 2025"
+    },
+    {
+      "slug": "bba-1-sem-business-communication-skills-bba-51t-102-n-dec-2025",
+      "title": "Business Communication Skills (BBA-51T-102) - BBA Semester 1, Dec 2025"
+    }
+  ],
+  "rajasthan-university/bca": [
+    {
+      "slug": "bca-1-sem-programming-in-c-5026-dec-2023",
+      "title": "Programming in C (5026) - BCA Semester 1, Dec 2023"
+    },
+    {
+      "slug": "bca-1-sem-programming-in-c-bca-51t-101-dec-2024",
+      "title": "Programming in C (BCA-51T-101) - BCA Semester 1, Dec 2024"
+    },
+    {
+      "slug": "bca-1-sem-computer-fundamentals-and-office-management-tools-bca-51t-105-dec-2024",
+      "title": "Computer Fundamentals and Office Management Tools (BCA-51T-105) - BCA Semester 1, Dec 2024"
+    }
+  ],
+  "rajasthan-university/bcom": [
+    {
+      "slug": "bcom-1-sem-abst-financial-accounting-abs-51t-101-dec-2025",
+      "title": "Abst Financial Accounting Abs (51T-101) - BCom Semester 1, Dec 2025"
+    },
+    {
+      "slug": "bcom-1-sem-abst-financial-accounting-abs-51t-101-dec-2024",
+      "title": "Abst Financial Accounting Abs (51T-101) - BCom Semester 1, Dec 2024"
+    },
+    {
+      "slug": "bsc-bcom-1-sem-samanya-hindi-vyakaran-aec-51t-102-a-dec-2025",
+      "title": "Samanya Hindi Vyakaran (AEC-51T-102-A) - BCom / BSc Semester 1, Dec 2025"
+    }
+  ],
+  "rajasthan-university/bped": [
+    {
+      "slug": "bped-4-sem-sports-management-ec-402-2020",
+      "title": "Sports Management EC (402) - B.P.Ed Semester 4, 2020"
+    },
+    {
+      "slug": "bped-4-sem-research-and-statistics-in-physical-education-cc-403-2020",
+      "title": "Research and Statistics in Physical Education (CC-403) - B.P.Ed Semester 4, 2020"
+    },
+    {
+      "slug": "bped-3-sem-sports-psychology-and-sports-sociology-cc-303-dec-2019",
+      "title": "Sports Psychology and Sports Sociology (CC-303) - B.P.Ed Semester 3, Dec 2019"
+    }
+  ],
+  "rajasthan-university/bsc": [
+    {
+      "slug": "bsc-3-sem-botany-microbiology-and-plant-pathology-bot-63t-201-dec-2025",
+      "title": "Botany Microbiology and Plant Pathology Bot (63T-201) - BSc Semester 3, Dec 2025"
+    },
+    {
+      "slug": "bsc-1-sem-chemistry-chm-51t-101-dec-2025",
+      "title": "Chemistry Chm (51T-101) - BSc Semester 1, Dec 2025"
+    },
+    {
+      "slug": "bsc-1-sem-botany-cell-biology-and-diversity-of-plant-kingdom-1-bot-51t-101-dec-2025",
+      "title": "Botany Cell Biology and Diversity of Plant Kingdom 1 Bot (51T-101) - BSc Semester 1, Dec 2025"
+    }
+  ],
+  "rajasthan-university/bscbed": [
+    {
+      "slug": "bscbed-part-2-botany-3-pteridophytes-gymnosperms-and-palaeobotany-256-3-2025",
+      "title": "Botany 3 Pteridophytes Gymnosperms and Palaeobotany (256-3) - BSc B.Ed Year 2, 2025"
+    },
+    {
+      "slug": "bscbed-part-3-chemistry-2-organic-chemistry-355-2-2026",
+      "title": "Chemistry 2 Organic Chemistry (355-2) - BSc B.Ed Year 3, 2026"
+    },
+    {
+      "slug": "bscbed-part-3-mathematics-2-complex-analysis-359-2-2026",
+      "title": "Mathematics 2 Complex Analysis (359-2) - BSc B.Ed Year 3, 2026"
+    }
+  ],
+  "rajasthan-university/ma": [
+    {
+      "slug": "ma-2-sem-political-science-western-political-thought-moder-pol-202-ccc-may-2026",
+      "title": "Political Science Western Political Thought Moder Pol 202 Ccc - MA Semester 2, May 2026"
+    },
+    {
+      "slug": "ma-1-sem-hindi-bhasha-vigyan-evam-hindi-bhasha-hin-103-dec-2025",
+      "title": "Hindi Bhasha Vigyan Evam Hindi Bhasha Hin (103) - MA Semester 1, Dec 2025"
+    },
+    {
+      "slug": "ma-msc-1-sem-geography-evolution-of-geographical-thoughts-upto-1800-ad-geo-101n-dec-2025",
+      "title": "Geography Evolution of Geographical Thoughts Upto 1800 AD Geo (101N) - MA / MSc Semester 1, Dec 2025"
+    }
+  ],
+  "rajasthan-university/mca": [
+    {
+      "slug": "mca-2-sem-programming-in-python-mca-201n-may-2026",
+      "title": "Programming in Python (MCA-201N) - MCA Semester 2, May 2026"
+    },
+    {
+      "slug": "mca-2-sem-software-engineering-mca-205n-may-2026",
+      "title": "Software Engineering (MCA-205N) - MCA Semester 2, May 2026"
+    }
+  ],
+  "rajasthan-university/mcom": [
+    {
+      "slug": "mcom-part-1-public-finance-6220-2025",
+      "title": "Public Finance (6220) - MCom Year 1, 2025"
+    },
+    {
+      "slug": "mcom-part-2-indian-banking-system-9117-2024",
+      "title": "Indian Banking System (9117) - MCom Year 2, 2024"
+    },
+    {
+      "slug": "mcom-1-sem-financial-reporting-abs-a02-2022",
+      "title": "Financial Reporting Abs (A02) - MCom Semester 1, 2022"
+    }
+  ],
+  "rajasthan-university/msc": [
+    {
+      "slug": "msc-1-sem-mathematics-real-analysis-mat-702n-dec-2025",
+      "title": "Mathematics Real Analysis Mat (702N) - MSc Semester 1, Dec 2025"
+    },
+    {
+      "slug": "msc-1-sem-mathematics-calculus-of-variation-and-special-functions-1-mat-706n-dec-2025",
+      "title": "Mathematics Calculus of Variation and Special Functions 1 Mat (706N) - MSc Semester 1, Dec 2025"
+    },
+    {
+      "slug": "msc-1-sem-mathematics-algebra-1-mat-701n-dec-2025",
+      "title": "Mathematics Algebra 1 Mat (701N) - MSc Semester 1, Dec 2025"
+    }
+  ]
+}

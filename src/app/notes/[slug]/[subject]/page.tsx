@@ -5,6 +5,7 @@ import { JsonLdScript } from "@/components/shared/json-ld";
 import { NotesDirectory } from "@/components/shared/notes-directory";
 import { Card } from "@/components/ui/card";
 import { getSchoolClass, schoolClasses, schoolClassCrumbs } from "@/content/school-notes";
+import { notesSubjectIntro } from "@/lib/catalog-intros";
 import { routes } from "@/lib/routes";
 import { buildMetadata, collectionPageLd, itemListLd } from "@/lib/seo";
 
@@ -51,7 +52,7 @@ export default async function SubjectNotesPage({ params }: Props) {
       title={title}
       path={path}
       parents={schoolClassCrumbs(grade)}
-      intro={`${chapters.length} chapter notes with a PDF for each chapter. Open a chapter to read it.`}
+      intro={notesSubjectIntro(title, chapters)}
     >
       <JsonLdScript
         data={[
