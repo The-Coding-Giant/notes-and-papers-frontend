@@ -8,7 +8,7 @@ import { routes } from "@/lib/routes";
 import { buildMetadata, collectionPageLd, itemListLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: GUIDES_TITLE,
+  title: "Study Guides for RBSE, PYQs and Exam Revision",
   description: GUIDES_DESCRIPTION,
   path: routes.guides,
 });

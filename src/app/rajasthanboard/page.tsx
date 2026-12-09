@@ -15,9 +15,9 @@ import { buildMetadata, collectionPageLd, faqLd } from "@/lib/seo";
 export const revalidate = 604800;
 
 export const metadata = buildMetadata({
-  title: "RBSE Rajasthan Board Question Papers PDF (Class 9, 10, 11, 12)",
+  title: "RBSE Class 9-12 Previous Year Question Papers PDF",
   description:
-    "Download RBSE Rajasthan Board previous year question papers, model papers and half-yearly papers for Class 9, 10, 11 and 12. Free PDFs by class, subject and year.",
+    "Find RBSE Class 9-12 question papers by class and subject. Compare half-yearly, pre-board, final and model papers by year.",
   path: "/rajasthanboard",
   keywords: [
     "rbse question papers",

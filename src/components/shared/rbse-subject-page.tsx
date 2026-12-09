@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { FaqAccordion } from "@/components/shared/faq-accordion";
@@ -5,57 +6,43 @@ import { JsonLdScript } from "@/components/shared/json-ld";
 import { RbseYearList } from "@/components/shared/rbse-simple";
 import { getExam } from "@/lib/api/public";
 import {
-  RBSE_CHANNELS,
-  getRbseSubjectBySlug,
   getRbseSubjectData,
 } from "@/lib/rbse-channels";
-import { breadcrumbLd, buildMetadata, collectionPageLd, faqLd } from "@/lib/seo";
+import { routes, yearRange } from "@/lib/routes";
+import { buildMetadata, collectionPageLd, faqLd, searchTitle } from "@/lib/seo";
 
-export function generateRbseSubjectMetadata(classSlug: string, subjectSlug: string) {
-  const classMeta = RBSE_CHANNELS[classSlug] ?? RBSE_CHANNELS["class-10"];
-  const subjectMeta = getRbseSubjectBySlug(subjectSlug);
+const loadSubject = cache(async (classSlug: string, subjectSlug: string) => {
+  const exam = await getExam("uni-rajasthanboard");
+  if (!exam) return null;
+  const data = getRbseSubjectData(exam, classSlug, subjectSlug);
+  const grade = /^class-(\d+)$/.exec(classSlug)?.[1];
+  const subject = subjectSlug === "sanskrit" ? "Sanskrit" : data.subjectMeta.name;
+  const heading = [grade ? `RBSE Class ${grade}` : "RBSE", subject].join(" ");
+  const range = yearRange(data.years.at(-1), data.years[0]);
+  const formats = [...new Set(data.subtypeGroups.map(({ label }) => label.toLowerCase()))];
+  const halfYearly = data.subtypeGroups
+    .flatMap(({ yearGroups }) => yearGroups.flatMap(({ papers }) => papers))
+    .filter(({ title }) => /\bhalf[- ]?yearly\b/i.test(title)).length;
+  const title = !grade
+    ? searchTitle(heading, "Model Papers PDF", "Model Papers")
+    : halfYearly >= 2 && halfYearly * 2 >= data.totalPapers
+      ? searchTitle(heading, "Half Yearly Question Papers", "Half Yearly Papers")
+      : searchTitle(heading, "Question Papers PDF", "Papers PDF");
+  const description = data.totalPapers
+    ? `Browse ${data.totalPapers} ${heading} ${data.totalPapers === 1 ? "paper" : "papers"}${range ? ` (${range})` : ""}.${formats.length ? ` Available types: ${formats.join(", ")}.` : ""}`
+    : `Browse the ${heading} paper archive for available exam PDFs.`;
+  return { data, range, formats, title, description };
+});
 
-  const title = `RBSE ${classMeta.shortTitle} ${subjectMeta.name} Question Papers PDF | Model Papers & Blueprints`;
-  const description = `Download free RBSE ${classMeta.shortTitle} ${subjectMeta.name} (${subjectMeta.hindiName}) past year question papers PDF (2010-2026), official BSER Ajmer model papers, blueprints & half-yearly papers.`;
-  const path = `/rajasthanboard/${classSlug}/${subjectSlug}`;
-
-  const keywords = [
-    `rbse ${classSlug} ${subjectSlug} question papers`,
-    `rbse ${subjectMeta.name.toLowerCase()} previous paper pdf`,
-    `rajasthan board ${subjectMeta.name.toLowerCase()} question paper`,
-    `rbse ${classMeta.badge.toLowerCase()} ${subjectMeta.name.toLowerCase()} blueprint`,
-    `bser ajmer ${subjectMeta.name.toLowerCase()} model paper`,
-    `rbse class 10 ${subjectSlug}`,
-    `rbse class 12 ${subjectSlug}`,
-  ];
-
+export async function generateRbseSubjectMetadata(classSlug: string, subjectSlug: string) {
+  const result = await loadSubject(classSlug, subjectSlug);
+  if (!result) return { title: "Papers unavailable", robots: { index: false } };
   return buildMetadata({
-    title,
-    description,
-    path,
-    keywords,
+    title: result.title,
+    description: result.description,
+    path: `${routes.rbseChannel(classSlug)}/${subjectSlug}`,
+    noindex: result.data.totalPapers <= 1,
   });
-}
-
-function buildSubjectFaqs(classTitle: string, subjectName: string, hindiName: string) {
-  return [
-    {
-      q: `How many years of RBSE ${classTitle} ${subjectName} papers are available?`,
-      a: `Our archive covers authentic RBSE ${classTitle} ${subjectName} (${hindiName}) examination papers spanning 2011 to 2026, including annual board finals, official model papers, blueprints, and half-yearly tests.`,
-    },
-    {
-      q: `Are official BSER Ajmer model papers and blueprints included for ${subjectName}?`,
-      a: `Yes! Official Board of Secondary Education Rajasthan (BSER Ajmer) model test papers and chapter-wise blueprint distributions for ${subjectName} are included with marking schemes.`,
-    },
-    {
-      q: `How should I practice ${subjectName} past papers for maximum board exam marks?`,
-      a: `Solve previous 5 to 10 years' ${subjectName} question papers in timed 3-hour exam sessions. Compare your steps against the official blueprint to master answer presentation and time management.`,
-    },
-    {
-      q: `Are the ${subjectName} PDF papers free and watermark-free?`,
-      a: `Yes, all papers on Notes & Papers are completely free to view and download, featuring clean, high-resolution pages without disruptive diagonal watermarks.`,
-    },
-  ];
 }
 
 export async function RbseSubjectPageComponent({
@@ -65,10 +52,9 @@ export async function RbseSubjectPageComponent({
   classSlug: string;
   subjectSlug: string;
 }) {
-  const exam = await getExam("uni-rajasthanboard");
-  if (!exam) notFound();
-
-  const data = getRbseSubjectData(exam, classSlug, subjectSlug);
+  const result = await loadSubject(classSlug, subjectSlug);
+  if (!result) notFound();
+  const { data, range, formats, description } = result;
 
   // If no papers match and subject doesn't exist in definitions
   if (data.totalPapers === 0 && data.subjectMeta.category === "other" && data.subjectMeta.slug !== "other") {
@@ -76,12 +62,24 @@ export async function RbseSubjectPageComponent({
   }
 
   const path = `/rajasthanboard/${classSlug}/${subjectSlug}`;
-  const faqs = buildSubjectFaqs(
-    data.classMeta.shortTitle,
-    data.subjectMeta.name,
-    data.subjectMeta.hindiName,
-  ).slice(0, 3);
-
+  const faqs = [
+    {
+      q: "Which years are available?",
+      a: range
+        ? `The dated ${data.subjectMeta.name} papers in this collection cover ${range}. Check the individual listings for the available years.`
+        : "Check the date or session on each paper's page.",
+    },
+    {
+      q: "What types of papers can I find here?",
+      a: formats.length
+        ? `This collection includes ${formats.join(", ")}. Each paper is listed under its recorded type.`
+        : "No papers are listed for this subject yet. Try the class directory for other subjects.",
+    },
+    {
+      q: "How can I practise with a paper?",
+      a: "Choose a paper that matches your syllabus, then read the instructions on that copy before attempting it.",
+    },
+  ];
   const crumbs = [
     { name: "Home", path: "/" },
     { name: "Rajasthan Board", path: "/rajasthanboard" },
@@ -97,7 +95,7 @@ export async function RbseSubjectPageComponent({
         <h1 className="text-2xl sm:text-4xl font-display uppercase tracking-tight leading-tight">
           RBSE {data.classMeta.shortTitle} {data.subjectMeta.name} Papers
         </h1>
-        <p className="text-muted-foreground">{data.totalPapers} papers, newest first.</p>
+        <p className="text-muted-foreground">{description}</p>
       </header>
 
       <RbseYearList groups={data.subtypeGroups} />
@@ -114,9 +112,8 @@ export async function RbseSubjectPageComponent({
           collectionPageLd(
             `RBSE ${data.classMeta.shortTitle} ${data.subjectMeta.name} Papers`,
             path,
-            data.subjectMeta.desc,
+            description,
           ),
-          breadcrumbLd(crumbs),
           faqLd(faqs),
         ]}
       />

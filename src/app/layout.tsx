@@ -9,7 +9,8 @@ import { OfflineBanner } from "@/components/shared/offline-banner";
 import { SocialCommunityPopup } from "@/components/shared/social-popup";
 import { SupportChat } from "@/components/shared/support-chat";
 import { JsonLdScript } from "@/components/shared/json-ld";
-import { CONTACT_EMAIL, INSTAGRAM_URL, SITE_NAME, SITE_URL, TELEGRAM_URL } from "@/lib/env";
+import { publisherLd } from "@/content/site-owner";
+import { SITE_NAME, SITE_URL } from "@/lib/env";
 
 const display = Anton({
   variable: "--font-display",
@@ -143,25 +144,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 ],
                 description:
                   "Free previous year question papers for Rajasthan University (UNIRAJ), RTU, school boards & competitive exams. Download authentic PYQ PDFs free.",
-                publisher: {
-                  "@type": "Organization",
-                  "@id": `${SITE_URL}/#organization`,
-                  name: SITE_NAME,
-                  legalName: SITE_NAME,
-                  url: `${SITE_URL}/`,
-                  // The brand's own channels, so search and AI systems can tie them to this site.
-                  sameAs: [TELEGRAM_URL, INSTAGRAM_URL],
-                  contactPoint: {
-                    "@type": "ContactPoint",
-                    contactType: "customer support",
-                    email: CONTACT_EMAIL,
-                    availableLanguage: ["English", "Hindi"],
-                  },
-                  logo: {
-                    "@type": "ImageObject",
-                    url: `${SITE_URL}/icon-192.png`,
-                  },
-                },
+                publisher: publisherLd(),
                 potentialAction: {
                   "@type": "SearchAction",
                   target: `${SITE_URL}/search?q={search_term_string}`,

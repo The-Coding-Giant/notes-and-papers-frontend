@@ -1,8 +1,9 @@
 import subjectSnapshot from "@/content/single-paper-subjects.json";
 import { guides } from "@/content/guides";
 import { schoolChapters } from "@/content/school-notes";
-import { getSitemapPage } from "@/lib/api/public";
+import { getExam, getSitemapPage } from "@/lib/api/public";
 import { SITE_URL } from "@/lib/env";
+import { getRbseClassSubjects, RBSE_CHANNELS } from "@/lib/rbse-channels";
 import { routes } from "@/lib/routes";
 import { STATIC_PATHS, isSitemapType, urlsetXml, xmlResponse } from "@/lib/sitemap";
 
@@ -20,10 +21,19 @@ export async function GET(_req: Request, ctx: RouteContext<"/sitemaps/[type]/[fi
 
   if (type === "static") {
     const lastmod = new Date().toISOString().split("T")[0];
+    const exam = await getExam("uni-rajasthanboard").catch(() => null);
+    const boardSubjects = exam
+      ? Object.keys(RBSE_CHANNELS).flatMap((channel) =>
+          getRbseClassSubjects(exam, channel)
+            .filter(({ paperCount }) => paperCount > 1)
+            .map(({ href, lastModified }) => ({ path: href, lastmod: lastModified || lastmod })),
+        )
+      : [];
     return xmlResponse(
       urlsetXml(
         [
           ...STATIC_PATHS.map((path) => ({ path, lastmod })),
+          ...boardSubjects,
           {
             path: routes.guides,
             lastmod:

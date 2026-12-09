@@ -89,7 +89,7 @@ export async function PaperPage({
     visibleCode && !halfYearly ? `Paper code: ${visibleCode}.` : "",
     p.language ? `Language: ${p.language}.` : "",
     p.pages ? `The PDF has ${p.pages} pages.` : "",
-    "It is free to download with a free account.",
+    ready ? "It is free to download with a free account." : "A downloadable PDF is currently unavailable.",
   ]
     .filter(Boolean)
     .join(" ");
@@ -101,10 +101,9 @@ export async function PaperPage({
     },
     {
       q: `Where can I download the ${m.h1}?`,
-      a: `Log in and use the download button on this page to get the ${topic} ${p.year ?? ""} PDF.`.replace(
-        /\s+/g,
-        " ",
-      ),
+      a: ready
+        ? `Log in and use the download button on this page to get the ${topic} ${p.year ?? ""} PDF.`.replace(/\s+/g, " ")
+        : "A downloadable PDF is currently unavailable on this page.",
     },
     {
       q: `Which exam is this paper from?`,
@@ -123,7 +122,7 @@ export async function PaperPage({
       : []),
     {
       q: `Is this paper free?`,
-      a: `Yes. Reading this page is free, and downloading the PDF needs only a free account.`,
+      a: ready ? "Reading this page is free, and downloading the PDF needs a free account." : "Reading this listing is free.",
     },
   ];
   if (p.article?.faqs?.length) faqs.unshift(...p.article.faqs);
@@ -387,7 +386,7 @@ export async function PaperPage({
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2.5">
                 <h2 className="font-display text-2xl uppercase leading-none tracking-wider sm:text-3xl text-foreground">
-                  {ready ? "Instant PDF Download" : "PDF In Preparation"}
+                  {ready ? "Instant PDF Download" : "PDF Unavailable"}
                 </h2>
                 {p.pages && (
                   <span className="border-2 border-border bg-accent px-2 py-0.5 text-xs font-bold uppercase text-accent-foreground shadow-hard-sm">
@@ -398,7 +397,7 @@ export async function PaperPage({
               <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
                 {ready
                   ? "Complete official question paper. Cleaned, formatted and optimized for fast mobile reading or high-quality printing."
-                  : "We are currently formatting this official question paper with our clean cover pages. It will be ready shortly."}
+                  : "This listing contains paper details. A downloadable PDF is currently unavailable."}
               </p>
             </div>
 

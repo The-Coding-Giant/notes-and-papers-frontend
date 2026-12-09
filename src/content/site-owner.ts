@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/env";
+import { CONTACT_EMAIL, INSTAGRAM_URL, SITE_NAME, SITE_URL, TELEGRAM_URL } from "@/lib/env";
 
 const TODO = "TODO_OWNER_FILL_IN";
 
@@ -14,7 +14,7 @@ export function publicOwnerValue(value: string) {
   return text && text !== TODO ? text : undefined;
 }
 
-export function publisherContactLd() {
+export function publisherLd() {
   const legalName = publicOwnerValue(PUBLISHER_LEGAL_NAME);
   const address = publicOwnerValue(PUBLISHER_ADDRESS);
   const contactPoint = [
@@ -22,13 +22,18 @@ export function publisherContactLd() {
     ...(publicOwnerValue(OWNER_EMAIL) ? [{ "@type": "ContactPoint", contactType: "publisher enquiries", email: OWNER_EMAIL }] : []),
   ];
   return {
-    "@context": "https://schema.org",
     "@type": "Organization",
-    "@id": `${SITE_URL}/#publisher`,
+    "@id": `${SITE_URL}/#organization`,
     name: SITE_NAME,
     url: SITE_URL,
+    sameAs: [TELEGRAM_URL, INSTAGRAM_URL].filter(Boolean),
+    logo: { "@type": "ImageObject", url: `${SITE_URL}/icon-192.png` },
     ...(legalName ? { legalName } : {}),
     ...(address ? { address } : {}),
     ...(contactPoint.length ? { contactPoint } : {}),
   };
+}
+
+export function publisherContactLd() {
+  return { "@context": "https://schema.org", ...publisherLd() };
 }

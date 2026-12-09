@@ -11,9 +11,9 @@ import { buildMetadata } from "@/lib/seo";
 export const revalidate = 604800;
 
 export const metadata = buildMetadata({
-  title: "School Board Question Papers: RBSE, CBSE, ICSE & State Boards PDF",
+  title: "School Board Question Papers PDF | RBSE, CBSE & ICSE",
   description:
-    "Download free previous year question papers and model test papers for RBSE Rajasthan Board (Class 9-12), CBSE, ICSE, and state education boards across India.",
+    "Find previous year question papers and model papers from RBSE, CBSE, ICSE and other school boards. Browse the archive by board, class and subject.",
   path: "/boards",
   keywords: [
     "rajasthan board question papers",
