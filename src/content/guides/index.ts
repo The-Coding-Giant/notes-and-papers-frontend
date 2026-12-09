@@ -29,6 +29,28 @@ import { guide as coordinatePractice } from "./class-9-coordinate-geometry-pract
 import { guide as electricityPractice } from "./class-10-electricity-numericals";
 import { guide as economicsPractice } from "./class-11-economics-statistics-practice";
 import { guide as inheritancePractice } from "./class-12-biology-inheritance-practice";
+import { guide as class9MixturesSeparation } from "./class-9-mixtures-separation";
+import { guide as class9ClimateGraphs } from "./class-9-climate-graphs";
+import { guide as class9EnglishCharacterEvidence } from "./class-9-english-character-evidence";
+import { guide as class9AlgebraicIdentities } from "./class-9-algebraic-identities";
+import { guide as class9ProbabilityPractice } from "./class-9-probability-practice";
+import { guide as class10LinearEquationsPractice } from "./class-10-linear-equations-practice";
+import { guide as class10ArithmeticProgressions } from "./class-10-arithmetic-progressions";
+import { guide as class10SimilarTrianglesPractice } from "./class-10-similar-triangles-practice";
+import { guide as class10AcidsBasesSaltsPractice } from "./class-10-acids-bases-salts-practice";
+import { guide as class10LightRayDiagrams } from "./class-10-light-ray-diagrams";
+import { guide as class10MoneyCreditCaseQuestions } from "./class-10-money-credit-case-questions";
+import { guide as class11SetsFunctionsPractice } from "./class-11-sets-functions-practice";
+import { guide as class11TrigonometryPractice } from "./class-11-trigonometry-practice";
+import { guide as class11DemandCurvePractice } from "./class-11-demand-curve-practice";
+import { guide as class11BusinessOrganisationCases } from "./class-11-business-organisation-cases";
+import { guide as class11GeographyRiversLandforms } from "./class-11-geography-rivers-landforms";
+import { guide as class12MatrixEquations } from "./class-12-matrix-equations";
+import { guide as class12DerivativeApplications } from "./class-12-derivative-applications";
+import { guide as class12NationalIncomePractice } from "./class-12-national-income-practice";
+import { guide as class12ManagementCaseAnswers } from "./class-12-management-case-answers";
+import { guide as class12EnglishComparativeAnswers } from "./class-12-english-comparative-answers";
+import { guide as class12AccountingRatios } from "./class-12-accounting-ratios";
 
 export const GUIDE_AUTHOR = "Notes & Papers Editorial Team";
 export const GUIDES_TITLE = "Study Guides";
@@ -255,6 +277,28 @@ const entries = [
 ] satisfies readonly (GuideContent & Pick<Guide, "papers" | "relatedSlugs">)[];
 
 export const guides: readonly Guide[] = [
+  class9MixturesSeparation,
+  class9ClimateGraphs,
+  class9EnglishCharacterEvidence,
+  class9AlgebraicIdentities,
+  class9ProbabilityPractice,
+  class10LinearEquationsPractice,
+  class10ArithmeticProgressions,
+  class10SimilarTrianglesPractice,
+  class10AcidsBasesSaltsPractice,
+  class10LightRayDiagrams,
+  class10MoneyCreditCaseQuestions,
+  class11SetsFunctionsPractice,
+  class11TrigonometryPractice,
+  class11DemandCurvePractice,
+  class11BusinessOrganisationCases,
+  class11GeographyRiversLandforms,
+  class12MatrixEquations,
+  class12DerivativeApplications,
+  class12NationalIncomePractice,
+  class12ManagementCaseAnswers,
+  class12EnglishComparativeAnswers,
+  class12AccountingRatios,
   coordinatePractice,
   electricityPractice,
   economicsPractice,
