@@ -25,6 +25,10 @@ import { guide as sciencePractice } from "./class-9-science-practice";
 import { guide as englishPractice } from "./class-10-english-practice";
 import { guide as chemistryPractice } from "./class-11-chemistry-practice";
 import { guide as accountancyPractice } from "./class-12-accountancy-practice";
+import { guide as coordinatePractice } from "./class-9-coordinate-geometry-practice";
+import { guide as electricityPractice } from "./class-10-electricity-numericals";
+import { guide as economicsPractice } from "./class-11-economics-statistics-practice";
+import { guide as inheritancePractice } from "./class-12-biology-inheritance-practice";
 
 export const GUIDE_AUTHOR = "Notes & Papers Editorial Team";
 export const GUIDES_TITLE = "Study Guides";
@@ -251,6 +255,10 @@ const entries = [
 ] satisfies readonly (GuideContent & Pick<Guide, "papers" | "relatedSlugs">)[];
 
 export const guides: readonly Guide[] = [
+  coordinatePractice,
+  electricityPractice,
+  economicsPractice,
+  inheritancePractice,
   sciencePractice,
   englishPractice,
   chemistryPractice,
