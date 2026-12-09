@@ -21,6 +21,10 @@ import { guide as codesGuide } from "./rbse-half-yearly-paper-codes";
 import { guide as sanskritGuide } from "./rbse-class-9-sanskrit-half-yearly-paper";
 import { guide as mathsGuide } from "./rbse-class-9-10-maths-half-yearly-papers";
 import { guide as physicsGuide } from "./rbse-class-11-12-physics-half-yearly-papers";
+import { guide as sciencePractice } from "./class-9-science-practice";
+import { guide as englishPractice } from "./class-10-english-practice";
+import { guide as chemistryPractice } from "./class-11-chemistry-practice";
+import { guide as accountancyPractice } from "./class-12-accountancy-practice";
 
 export const GUIDE_AUTHOR = "Notes & Papers Editorial Team";
 export const GUIDES_TITLE = "Study Guides";
@@ -247,6 +251,10 @@ const entries = [
 ] satisfies readonly (GuideContent & Pick<Guide, "papers" | "relatedSlugs">)[];
 
 export const guides: readonly Guide[] = [
+  sciencePractice,
+  englishPractice,
+  chemistryPractice,
+  accountancyPractice,
   class9Guide,
   class10Guide,
   class11Guide,

@@ -180,6 +180,7 @@ export default async function GuidePage({ params }: Props) {
       </article>
       <aside aria-label="More study resources" className="mt-8 border-t-2 border-border">
         <GuideLinks title="Related papers" links={guide.papers} />
+        {guide.notes?.length ? <GuideLinks title="Related chapter notes" links={guide.notes} /> : null}
         <GuideLinks title="Related guides" links={relatedGuides(guide)} />
       </aside>
     </ProsePage>
