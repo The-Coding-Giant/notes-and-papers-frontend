@@ -35,5 +35,6 @@ export interface Guide extends GuideContent {
   datePublished: string;
   dateModified: string;
   papers: readonly GuideLink[];
+  notes?: readonly GuideLink[];
   relatedSlugs: readonly string[];
 }
