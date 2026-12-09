@@ -278,3 +278,23 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Public page headings on phones. Keep the home hero's own type scale. */
+@media (width < 40rem) {
+  #main :where(h1:not(#hero-heading, .text-xl, .text-2xl)) {
+    font-size: 1.875rem;
+    line-height: 1.12;
+    letter-spacing: 0.025em;
+  }
+
+  #main :where(h2:is(.text-2xl, .text-3xl, .text-4xl, .text-5xl, .text-6xl)) {
+    font-size: 1.375rem;
+    line-height: 1.2;
+    letter-spacing: 0.025em;
+  }
+
+  #main :where(h3:is(.text-2xl, .text-3xl, .text-4xl)) {
+    font-size: 1.125rem;
+    line-height: 1.25;
+  }
+}

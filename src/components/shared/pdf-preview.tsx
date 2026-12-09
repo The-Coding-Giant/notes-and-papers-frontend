@@ -13,6 +13,8 @@ interface PdfPreviewProps {
   defaultOpen?: boolean;
   autoOpenBlob?: boolean;
   pages?: number | null;
+  /** No card around the toolbar and no "Official Reader" label: for pages that already show the viewer inside a card (notes). */
+  plain?: boolean;
 }
 
 /**
@@ -28,6 +30,7 @@ export function PdfPreview({
   defaultOpen = false,
   autoOpenBlob = true,
   pages,
+  plain = false,
 }: PdfPreviewProps) {
   const [userToggled, setUserToggled] = useState<boolean | null>(null);
   const open = userToggled ?? (defaultOpen || (autoOpenBlob && Boolean(blobUrl)));
@@ -53,9 +56,15 @@ export function PdfPreview({
       }`}
     >
       {/* TOOLBAR & HEADER */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-2 border-border bg-card p-3.5 shadow-hard-sm">
+      <div
+        className={
+          plain
+            ? "flex flex-wrap items-center justify-between gap-3"
+            : "flex flex-wrap items-center justify-between gap-3 border-2 border-border bg-card p-3.5 shadow-hard-sm"
+        }
+      >
         <div className="flex flex-wrap items-center gap-2">
-          <span id={`preview-heading-${slug}`} className="eyebrow flex items-center gap-1.5 border border-border bg-primary px-2.5 py-1 font-bold text-primary-foreground shadow-hard-sm">
+          <span id={`preview-heading-${slug}`} className={plain ? "sr-only" : "eyebrow flex items-center gap-1.5 border border-border bg-primary px-2.5 py-1 font-bold text-primary-foreground shadow-hard-sm"}>
             <Sparkles className="size-3.5" aria-hidden="true" />
             Official Reader
           </span>
@@ -140,12 +149,12 @@ export function PdfPreview({
       {open && (
         <div
           className={`overflow-hidden border-2 border-border bg-muted shadow-hard-lg ${
-            isFullscreen ? "flex-1 w-full" : "h-[75vh] min-h-[520px] w-full"
+            isFullscreen ? "flex-1 w-full" : "h-[70vh] min-h-[420px] w-full sm:h-[75vh] sm:min-h-[520px]"
           }`}
         >
           <iframe
             ref={iframeRef}
-            src={activeSrc}
+            src={`${activeSrc}#view=FitH&toolbar=0&navpanes=0`}
             title={`${title} (PDF Document Viewer)`}
             loading="lazy"
             className="h-full w-full border-none bg-muted"

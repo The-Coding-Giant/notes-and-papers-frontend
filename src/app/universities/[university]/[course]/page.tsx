@@ -6,6 +6,8 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { InteractiveCardLink } from "@/components/shared/interactive-card";
 import { FaqAccordion } from "@/components/shared/faq-accordion";
 import { JsonLdScript } from "@/components/shared/json-ld";
+import { courseIntro } from "@/lib/catalog-intros";
+import popularSnapshot from "@/content/course-popular-papers.json";
 import { getCourse } from "@/lib/api/public";
 import { routes, termLabel } from "@/lib/routes";
 import { buildMetadata, collectionPageLd, courseMeta, faqLd } from "@/lib/seo";
@@ -104,6 +106,7 @@ export default async function CoursePage(props: PageProps<"/universities/[univer
   const m = courseMeta(c);
   const path = routes.course(university, course);
   const termGroups = groupTermsBySystem(c.terms, c.scheme);
+  const popular = (popularSnapshot as Record<string, { slug: string; title: string }[]>)[`${university}/${course}`] ?? [];
 
   const parts = c.scheme === "semester" ? "semesters" : "parts";
   const faqs = [
@@ -147,10 +150,17 @@ export default async function CoursePage(props: PageProps<"/universities/[univer
         </div>
 
         <h1 className="text-3xl sm:text-5xl lg:text-6xl break-words leading-tight">{m.h1}</h1>
-        <p className="max-w-3xl text-muted-foreground">
-          {c.description ??
-            `${c.name} is a ${c.scheme === "semester" ? "semester" : "annual"}-scheme programme of ${c.university_name}. We have ${c.paper_count} previous year question papers across ${c.terms.length} ${c.scheme === "semester" ? "semesters" : "parts"}. Choose yours below.`}
-        </p>
+        <p className="max-w-3xl text-muted-foreground" data-catalog-intro>{courseIntro(c)}</p>
+        {popular.length > 0 && (
+          <div className="max-w-3xl text-sm">
+            <p className="font-semibold">Popular downloads in the archive</p>
+            <ul className="list-disc space-y-1 pl-5">
+              {popular.map(({ slug, title }) => (
+                <li key={slug}><Link href={routes.paper(slug)} className="text-link underline">{title}</Link></li>
+              ))}
+            </ul>
+          </div>
+        )}
       </header>
 
       {c.terms.length === 0 ? (

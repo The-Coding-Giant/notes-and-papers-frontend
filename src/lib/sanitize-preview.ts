@@ -1,14 +1,14 @@
 /**
  * Sanitizes question paper preview excerpts to remove third-party scraper watermarks,
- * competitor website URLs (e.g., a2zsubjects.com, uoronline.com, rtuonline.com, pyqonline.com),
+ * third-party URLs,
  * promotional headers, and scanner stamps.
  */
 
+import { previewWatermarkNames } from "../../config/upstream-paper-sources";
+
 const COMPETITOR_DOMAINS = [
+  ...previewWatermarkNames,
   "a2zsubjects",
-  "uoronline",
-  "rtuonline",
-  "pyqonline",
   "onlinebu",
   "rgpvonline",
   "csvtuonline",

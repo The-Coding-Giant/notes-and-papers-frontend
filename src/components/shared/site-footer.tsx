@@ -3,6 +3,7 @@ import Link from "@/components/shared/link";
 import { getNavFlags } from "@/lib/api/nav-flags";
 import { ContactDetails } from "./contact-details";
 import { CONTACT_EMAIL, SITE_NAME } from "@/lib/env";
+import { rbseClassGuide, rbseCodeGuide } from "@/content/guides/rbse-guide-paths";
 import { routes } from "@/lib/routes";
 
 export async function SiteFooter() {
@@ -18,7 +19,6 @@ export async function SiteFooter() {
         { href: routes.universities, label: "All Universities" },
         { href: routes.boards, label: "All School Boards" },
         { href: routes.exams, label: "Competitive Exams" },
-        { href: routes.guides, label: "Guides" },
         { href: "/search", label: "Search papers" },
       ],
     },
@@ -31,6 +31,17 @@ export async function SiteFooter() {
         { href: "/universities/rajasthan-university/b-ed", label: "UNIRAJ B.Ed" },
         { href: "/universities/rajasthan-university/ba", label: "UNIRAJ B.A" },
         { href: "/universities/rajasthan-technical-university", label: "RTU Kota B.Tech" },
+      ],
+    },
+    {
+      title: "Guides",
+      links: [
+        { href: routes.guides, label: "All study guides" },
+        { href: rbseCodeGuide, label: "Find an RBSE paper by code" },
+        ...["9", "10", "11", "12"].flatMap((grade) => {
+          const href = rbseClassGuide(grade);
+          return href ? [{ href, label: `Class ${grade} half-yearly papers` }] : [];
+        }),
       ],
     },
     {
@@ -69,7 +80,7 @@ export async function SiteFooter() {
         ))}
       </nav>
       <div className="mx-auto hidden max-w-7xl px-4 py-10 sm:block sm:px-6 lg:px-8">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
           <div className="space-y-4">
             <Link
               href="/"
@@ -145,7 +156,7 @@ export async function SiteFooter() {
                 >
                   {CONTACT_EMAIL || "thecodinggiant@gmail.com"}
                 </a>
-                . We will remove the content within 48 to 72 hours.
+                . We review removal requests and follow up when we need more information.
               </p>
             </div>
           </div>

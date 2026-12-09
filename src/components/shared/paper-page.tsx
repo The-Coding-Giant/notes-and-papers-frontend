@@ -12,6 +12,7 @@ import { getFallbackLatestPapers, getPaper, getPaperRedirect } from "@/lib/api/p
 import type { PaperSummary } from "@/lib/api/types";
 import { kindLabel, paperContext, paperHref, routes, subjectHref } from "@/lib/routes";
 import { cleanPreviewExcerpt } from "@/lib/sanitize-preview";
+import { rbseClassGuide, rbseCodeGuide, rbseSubjectGuide } from "@/content/guides/rbse-guide-paths";
 import { boardPaperInfo, buildMetadata, faqLd, learningResourceLd, paperMeta } from "@/lib/seo";
 import { getRbseSubjectBySlug, matchRbseSubject } from "@/lib/rbse-channels";
 
@@ -54,6 +55,10 @@ export async function PaperPage({
   const selfPath = paperHref(p);
   const m = paperMeta(p);
   const board = boardPaperInfo(p);
+  const halfYearly = board && /half[- ]?yearly/i.test(board.type) ? board : null;
+  const boardGuide = halfYearly ? rbseClassGuide(halfYearly.cls) : undefined;
+  const subjectGuide = halfYearly ? rbseSubjectGuide(halfYearly.cls, halfYearly.subject) : undefined;
+  const visibleCode = halfYearly ? halfYearly.code : p.paper_code;
   const ready = p.file_available;
 
   const isCourse = Boolean(p.course_slug && p.term_slug);
@@ -81,10 +86,10 @@ export async function PaperPage({
       : "";
   const quickAnswer = [
     `${m.h1} is a ${kindLabel(p.kind).toLowerCase()}${where}${p.year ? `, ${p.year}` : ""}${p.session ? ` (${p.session})` : ""}.`,
-    p.paper_code ? `Paper code: ${p.paper_code}.` : "",
+    visibleCode && !halfYearly ? `Paper code: ${visibleCode}.` : "",
     p.language ? `Language: ${p.language}.` : "",
     p.pages ? `The PDF has ${p.pages} pages.` : "",
-    "It is free to download with a free account.",
+    ready ? "It is free to download with a free account." : "A downloadable PDF is currently unavailable.",
   ]
     .filter(Boolean)
     .join(" ");
@@ -96,10 +101,9 @@ export async function PaperPage({
     },
     {
       q: `Where can I download the ${m.h1}?`,
-      a: `Log in and use the download button on this page to get the ${topic} ${p.year ?? ""} PDF.`.replace(
-        /\s+/g,
-        " ",
-      ),
+      a: ready
+        ? `Log in and use the download button on this page to get the ${topic} ${p.year ?? ""} PDF.`.replace(/\s+/g, " ")
+        : "A downloadable PDF is currently unavailable on this page.",
     },
     {
       q: `Which exam is this paper from?`,
@@ -107,8 +111,8 @@ export async function PaperPage({
         ? `It is a ${kindLabel(p.kind).toLowerCase()} for ${p.course_name} ${m.label} of ${uniName}${p.session ? `, ${p.session} session` : ""}.`
         : `It is a ${kindLabel(p.kind).toLowerCase()} listed under ${p.exam_name ?? "its exam"}${p.year ? `, ${p.year}` : ""}.`,
     },
-    ...(p.paper_code
-      ? [{ q: `What is the paper code of the ${m.h1}?`, a: `The paper code is ${p.paper_code}.` }]
+    ...(visibleCode
+      ? [{ q: `What is the paper code of the ${m.h1}?`, a: `The paper code is ${visibleCode}.` }]
       : []),
     ...(p.pages
       ? [{ q: `How many pages is the ${m.h1} PDF?`, a: `The PDF has ${p.pages} pages.` }]
@@ -118,7 +122,7 @@ export async function PaperPage({
       : []),
     {
       q: `Is this paper free?`,
-      a: `Yes. Reading this page is free, and downloading the PDF needs only a free account.`,
+      a: ready ? "Reading this page is free, and downloading the PDF needs a free account." : "Reading this listing is free.",
     },
   ];
   if (p.article?.faqs?.length) faqs.unshift(...p.article.faqs);
@@ -182,7 +186,7 @@ export async function PaperPage({
       {[
         ["Year", p.year ? String(p.year) : null],
         ["Session", p.session],
-        ["Paper code", p.paper_code],
+        ["Paper code", halfYearly?.code ? null : p.paper_code],
         ["Language", p.language],
         ["Type", kindLabel(p.kind)],
         ["Pages", p.pages ? String(p.pages) : null],
@@ -217,6 +221,11 @@ export async function PaperPage({
             {paperContext(p)}
             {isCourse && uniName ? ` · ${uniName}` : ""}
           </p>
+          {halfYearly?.code && (
+            <p className="text-sm font-semibold sm:text-base">
+              Paper code: {halfYearly.code} (Class {halfYearly.cls}{halfYearly.subject ? ` ${halfYearly.subject}` : ""})
+            </p>
+          )}
           {ready && (
             <a href="#download" className="inline-block text-sm font-bold underline underline-offset-4 hover:no-underline">
               Jump to the PDF download ↓
@@ -260,11 +269,8 @@ export async function PaperPage({
               {p.pages ? "." : ""}
             </p>
             <p>
-              {/pre[- ]?board/i.test(board.type)
-                ? "Pre-board papers are set as a rehearsal for the board examination, so they follow the full syllabus and the board's question pattern."
-                : "Half-yearly papers test the syllabus taught in the first half of the session and follow the same question pattern as the annual examination."}{" "}
-              Solve it in the time given, then check your answers against your textbook and notes. Papers of the other
-              subjects of Class {board.cls} are listed below under related papers.{" "}
+              Read the printed instructions for the questions, choices and timing of this paper. Compare its topics
+              with your own revision list before attempting a full paper.{" "}
               <Link href={subjectHref(p)} className="text-link underline">
                 More {p.exam_name ?? "exam"} papers
               </Link>
@@ -380,7 +386,7 @@ export async function PaperPage({
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2.5">
                 <h2 className="font-display text-2xl uppercase leading-none tracking-wider sm:text-3xl text-foreground">
-                  {ready ? "Instant PDF Download" : "PDF In Preparation"}
+                  {ready ? "Instant PDF Download" : "PDF Unavailable"}
                 </h2>
                 {p.pages && (
                   <span className="border-2 border-border bg-accent px-2 py-0.5 text-xs font-bold uppercase text-accent-foreground shadow-hard-sm">
@@ -391,7 +397,7 @@ export async function PaperPage({
               <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
                 {ready
                   ? "Complete official question paper. Cleaned, formatted and optimized for fast mobile reading or high-quality printing."
-                  : "We are currently formatting this official question paper with our clean cover pages. It will be ready shortly."}
+                  : "This listing contains paper details. A downloadable PDF is currently unavailable."}
               </p>
             </div>
 
@@ -436,6 +442,17 @@ export async function PaperPage({
           </div>
         </div>
       </section>
+
+      {boardGuide && (
+        <aside aria-labelledby="paper-study-guides" className="max-w-4xl space-y-3 border-2 border-border bg-card p-4">
+          <h2 id="paper-study-guides" className="text-xl">Half-yearly study guides</h2>
+          <ul className="space-y-2">
+            <li><Link href={boardGuide} className="text-link underline">Class {halfYearly?.cls} half-yearly paper codes and PDFs</Link></li>
+            {subjectGuide && <li><Link href={subjectGuide} className="text-link underline">How to practise this subject</Link></li>}
+            <li><Link href={rbseCodeGuide} className="text-link underline">Find an RBSE paper by code</Link></li>
+          </ul>
+        </aside>
+      )}
 
       {p.other_years.length > 0 && (
         <section aria-labelledby="years-heading" className="space-y-6">

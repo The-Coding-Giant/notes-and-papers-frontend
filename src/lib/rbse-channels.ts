@@ -502,6 +502,7 @@ export interface RbseClassSubjectSummary {
   streams: StreamKey[];
   paperCount: number;
   yearsSpan: string;
+  lastModified: string;
   subtypes: Array<{ label: string; count: number }>;
   href: string;
 }
@@ -565,6 +566,7 @@ export function getRbseClassSubjects(exam: ExamDetail, classSlug: string): RbseC
       streams: def.streams,
       paperCount: data.papers.length,
       yearsSpan,
+      lastModified: data.papers.reduce((latest, paper) => paper.updated_at > latest ? paper.updated_at : latest, ""),
       subtypes,
       href: `/rajasthanboard/${classSlug}/${def.slug}`,
     });

@@ -4,7 +4,7 @@ import class10 from "./class-10.json";
 import class11 from "./class-11.json";
 import class12 from "./class-12.json";
 import { routes } from "@/lib/routes";
-import { clip } from "@/lib/seo";
+import { clip, searchTitle } from "@/lib/seo";
 
 const subjectNames: Record<string, string> = {
   accountancy: "Accountancy",
@@ -82,7 +82,11 @@ export function schoolChapterTitle(chapter: SchoolNote) {
     /^(?:introduction|overview)$/i.test(chapter.title) && chapter.book
       ? `${chapter.title} to ${chapter.book}`
       : chapter.title;
-  return `${topic} | Class ${chapter.grade} ${schoolSubjectName(chapter.subject)} Notes`;
+  const context = `Class ${chapter.grade} ${schoolSubjectName(chapter.subject)} Notes`;
+  const focus = topic.length + context.length + 3 > 60 && topic.includes(": ")
+    ? topic.slice(topic.indexOf(": ") + 2)
+    : topic;
+  return searchTitle(focus, context, `Class ${chapter.grade} Notes`);
 }
 
 export const notesCrumbs = [{ name: "Notes", path: routes.notes }];

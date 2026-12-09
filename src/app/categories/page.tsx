@@ -10,7 +10,7 @@ import { plural } from "@/lib/utils";
 export const revalidate = 604800;
 
 export const metadata = buildMetadata({
-  title: "Exam & Board Categories: Engineering, Medical, Civil Services, School Boards",
+  title: "Exam Categories | Previous Year Question Papers",
   description:
     "Explore previous year question papers categorized by educational domain: School Boards, Engineering, Medical, Civil Services, Banking, SSC, Police, Teaching, and Defence.",
   path: "/categories",

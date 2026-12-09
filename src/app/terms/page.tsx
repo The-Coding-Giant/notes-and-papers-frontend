@@ -6,7 +6,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Terms of Use | Notes & Papers",
   description:
-    "Terms and conditions for using Notes & Papers, including educational fair use, user uploads, and copyright takedown procedures.",
+    "Terms and conditions for using Notes & Papers, including personal study, user uploads, and copyright takedown procedures.",
   path: "/terms",
 });
 

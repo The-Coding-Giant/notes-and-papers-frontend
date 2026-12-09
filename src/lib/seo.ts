@@ -79,20 +79,23 @@ export function buildMetadata({
 
 /* ---------- Title / description templates (docs/projectflow.md section 10) ---------- */
 
-export function courseMeta(c: CourseDetail) {
-  const range = yearRange(c.year_min, c.year_max);
-  const terms = c.terms.map((t) => termLabel(t.kind, t.number)).join(", ");
-  const isRU = /rajasthan\s+university/i.test(c.university_name);
-  const isRTU = /rajasthan\s+technical/i.test(c.university_name);
-  const uniTag = isRU ? "UNIRAJ (Rajasthan University)" : isRTU ? "RTU Kota" : c.university_name;
-  return {
-    title: `${c.name} Question Papers${range ? ` ${range}` : ""} - ${uniTag}`,
-    description: `Download authentic ${c.name} previous year question papers of ${c.university_name} (${isRU ? "UNIRAJ / UOR Jaipur" : isRTU ? "RTU Kota" : c.university_name})${terms ? ` across all terms (${terms})` : ""}. Free PDF download, subject-wise.`,
-    h1: `${c.name} Previous Year Papers - ${uniTag}`,
-  };
+/** Keep the distinguishing context and shorten the topic only when necessary. */
+export function searchTitle(topic: string, ...contexts: string[]) {
+  const clean = topic.replace(/\s+/g, " ").trim();
+  const choices = contexts.map((context) => [clean, context].filter(Boolean).join(" | "));
+  const fitting = choices.find((title) => title.length <= 60);
+  if (fitting) return fitting;
+  const context = contexts.at(-1);
+  if (!context || context.length > 42) return clip(choices[0] ?? clean, 60);
+  const budget = 57 - context.length;
+  const tail = clean.split(" ").at(-1) ?? "";
+  const compact = tail && tail.length <= budget - 7
+    ? `${clip(clean, budget - tail.length - 1)} ${tail}`
+    : clip(clean, budget);
+  return `${compact} | ${context}`;
 }
 
-/** "UNIRAJ" or "RTU Kota" for the two Rajasthan universities, otherwise the university's own name. */
+/** The short, recognisable university name used in search titles. */
 function universityTag(name: string) {
   return /rajasthan\s+university/i.test(name)
     ? "UNIRAJ"
@@ -101,13 +104,27 @@ function universityTag(name: string) {
       : name;
 }
 
+const shortCourse = (name: string) => name.replace(/\s+\([^()]+\)$/, "");
+
+export function courseMeta(c: CourseDetail) {
+  const range = yearRange(c.year_min, c.year_max);
+  const uni = universityTag(c.university_name);
+  const visibleUniversity = uni === "UNIRAJ" ? "UNIRAJ (Rajasthan University)" : uni;
+  const terms = c.terms.length;
+  return {
+    title: searchTitle(`${uni} ${c.name}`, "Previous Year Question Papers", "Question Papers PDF"),
+    description: `Browse ${c.name} question papers from ${c.university_name}${range ? ` (${range})` : ""}. Find ${c.paper_count} papers across ${terms} ${terms === 1 ? "term" : "terms"}, organised by subject.`,
+    h1: `${c.name} Previous Year Papers - ${visibleUniversity}`,
+  };
+}
+
 export function termMeta(t: TermDetail) {
   const label = termLabel(t.term.kind, t.term.number);
   const range = yearRange(t.year_min, t.year_max);
   const uni = universityTag(t.university.name);
   return {
-    title: `${t.course.name} ${label} Previous Year Papers - ${uni}`,
-    description: `Download ${t.paper_count} previous year question papers for ${t.course.name} ${label} of ${t.university.name} (${uni}), across ${t.subjects.length} subjects${range ? `, ${range}` : ""}. Free PDFs, subject-wise.`,
+    title: searchTitle(`${shortCourse(t.course.name)} ${label}`, `Question Papers | ${uni}`, `PYQs | ${uni}`),
+    description: `${t.course.name} ${label} question papers from ${t.university.name}${range ? ` (${range})` : ""}. Browse ${t.paper_count} papers grouped by subject.`,
     h1: `${t.course.name} ${label} Question Papers`,
     label,
   };
@@ -118,9 +135,12 @@ export function subjectMeta(s: SubjectDetail) {
   const range = yearRange(s.subject.year_min, s.subject.year_max);
   const years = new Set(s.papers.map((p) => p.year).filter(Boolean)).size;
   const uni = universityTag(s.university.name);
+  const shortLabel = label.replace(/^Semester /, "Sem ");
   return {
-    title: `${s.subject.name} ${s.course.name} ${label} Question Papers${range ? ` ${range}` : ""}`,
-    description: `Download ${s.subject.name} previous year question papers (PDF) for ${s.course.name} ${label}, ${uni}: ${years} year${years === 1 ? "" : "s"} available${range ? `, ${range}` : ""}. Free and clean.`,
+    title: searchTitle(s.subject.name,
+      `${shortCourse(s.course.name)} ${shortLabel} PYQs | ${uni}`,
+      `${shortCourse(s.course.name)} ${shortLabel} | ${uni}`),
+    description: `${s.papers.length} ${s.subject.name} ${s.papers.length === 1 ? "question paper" : "question papers"} for ${s.course.name} ${label} at ${s.university.name}${range ? ` (${range})` : ""}.${s.subject.paper_code ? ` Code ${s.subject.paper_code}.` : ""}`,
     h1: `${s.subject.name} Question Papers`,
     label,
     years,
@@ -141,28 +161,47 @@ export interface BoardPaperInfo {
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-export function boardPaperInfo(p: Pick<PaperDetail, "title" | "year" | "exam_slug">): BoardPaperInfo | null {
+function trailingBoardDate(value: string) {
+  const match = /\s\(?(\d{2})(\d{2})(\d{2})\)?$/.exec(value);
+  if (!match) return null;
+  const [, day, month, year] = match;
+  const date = new Date(Date.UTC(2000 + Number(year), Number(month) - 1, Number(day)));
+  if (date.getUTCDate() !== Number(day) || date.getUTCMonth() !== Number(month) - 1) return null;
+  return { text: `${Number(day)} ${MONTHS[Number(month) - 1]} 20${year}`, start: match.index };
+}
+
+export function boardPaperInfo(p: Pick<PaperDetail, "title" | "year" | "exam_slug" | "paper_code" | "session">): BoardPaperInfo | null {
   if (p.exam_slug !== "uni-rajasthanboard") return null;
-  const m = /^(.+?)\s+-\s+RBSE\s+Class\s+(\d{1,2})\s+(.+?),?\s*(\d{4})?\s*$/i.exec(p.title.trim());
+  const m = /^(.+?)\s+-\s+RBSE\s+Class\s+(\d{1,2})\s+([^,]+?)(?:,\s*(\d{4}))?\s*$/i.exec(p.title.trim());
   if (!m) return null;
   let left = m[1].replace(/\s+/g, " ").trim();
   const type = m[3].replace(/\s+/g, " ").trim();
   let date: string | null = null;
-  let code: string | null = null;
-  const d = /\s\(?(\d{2})(\d{2})(\d{2})\)?$/.exec(left);
-  if (d && +d[1] >= 1 && +d[1] <= 31 && +d[2] >= 1 && +d[2] <= 12) {
-    date = `${+d[1]} ${MONTHS[+d[2] - 1]} 20${d[3]}`;
-    left = left.slice(0, d.index).trim();
+  let code: string | null = p.paper_code?.trim() || null;
+  const datedSuffix = trailingBoardDate(left);
+  if (datedSuffix) {
+    date = datedSuffix.text;
+    left = left.slice(0, datedSuffix.start).trim();
   }
   const c = /\s\(?(\d{3,4})\)?$/.exec(left);
   if (c) {
-    code = c[1];
+    code = code && code !== c[1] ? null : c[1];
     left = left.slice(0, c.index).trim();
+    const dateBeforeCode = date ? null : trailingBoardDate(left);
+    if (dateBeforeCode) {
+      date = dateBeforeCode.text;
+      left = left.slice(0, dateBeforeCode.start).trim();
+    }
   }
-  const subject = left.replace(/^(half[- ]?yearly|pre[- ]?board|model paper|annual|quarterly)\s+/i, "").trim();
-  if (!subject) return null;
+  let subject = left.replace(/^(half[- ]?yearly|pre[- ]?board|model paper|annual|quarterly)\s+/i, "").trim();
+  if (/^\d{3,4}$/.test(subject) && /half[- ]?yearly/i.test(type)) {
+    code = code && code !== subject ? null : subject;
+    subject = "";
+  }
+  if (!subject && !code) return null;
   const year = p.year ?? (m[4] ? Number(m[4]) : null);
-  const session = year ? `${year - 1}-${String(year).slice(2)}` : null;
+  const explicitSession = p.session?.match(/^(\d{4})[-\u2013](?:\d{2})?(\d{2})$/);
+  const session = explicitSession ? `${explicitSession[1]}-${explicitSession[2]}` : year ? `${year - 1}-${String(year).slice(2)}` : null;
   return { cls: m[2], subject, type, session, code, examDate: date };
 }
 
@@ -170,56 +209,69 @@ export function paperMeta(p: PaperDetail) {
   const board = boardPaperInfo(p);
   if (board) {
     const kind = /pre[- ]?board/i.test(board.type) ? "Pre-Board" : /half/i.test(board.type) ? "Half Yearly" : board.type;
-    const core = `RBSE Class ${board.cls} ${board.subject} ${kind}`;
+    const subject = board.subject.replace(/\bSanskritam\b/i, "Sanskrit");
+    const prefix = `RBSE Class ${board.cls}`;
+    const when = board.session ? ` ${board.session}` : "";
+    const core = [prefix, subject, kind].filter(Boolean).join(" ");
+    const pdf = p.file_available ? " PDF" : "";
+    const suffixes = [...new Set([
+      ` ${kind} Question Paper${when}${pdf}`,
+      ` ${kind} Question Paper${when}`,
+      ` ${kind} Paper${when}${pdf}`,
+      ` ${kind} Paper${when}`,
+    ])];
+    const shortSubject = subject
+      .replace(/\bMathematics\b/i, "Maths")
+      .replace(/\bConcept of Information Technology\b/i, "Information Technology")
+      .replace(/\bHealth and Physical Education\b/i, "Physical Education");
+    const titles = [...new Set([subject, shortSubject])].flatMap((name) =>
+      suffixes.map((suffix) => [prefix, name].filter(Boolean).join(" ") + suffix),
+    );
+    const shortSuffix = suffixes[suffixes.length - 1];
+    const limit = 60 - prefix.length - shortSuffix.length - 1;
     return {
-      title: `${core} Paper${board.session ? ` ${board.session}` : ""} PDF`,
-      description:
-        `Download RBSE Rajasthan Board Class ${board.cls} ${board.subject} ${kind} question paper${board.session ? ` ${board.session}` : ""} as a PDF` +
-        `${board.code ? ` (paper code ${board.code})` : ""}${p.pages ? `, ${p.pages} pages` : ""}. Free previous year paper for exam practice.`,
-      h1: `${core} Question Paper${board.session ? ` ${board.session}` : ""}`,
-      label: `RBSE Class ${board.cls}`,
+      title: titles.find((title) => title.length <= 60) ??
+        (limit > 0 && shortSubject ? `${prefix} ${clip(shortSubject, limit)}${shortSuffix}` : clip(prefix + shortSuffix, 60)),
+      description: clip(
+        `${p.file_available ? "View" : "Find"} the ${core} question paper${when}${pdf}` +
+        `${board.code ? ` (code ${board.code})` : ""}.` +
+        (board.subject !== subject ? ` Listed as ${board.subject} on the archive.` : "") +
+        (p.pages ? ` ${p.pages} pages for exam practice.` : " Use the printed instructions for practice."),
+        155,
+      ),
+      h1: `${core} Question Paper${when}`,
+      label: prefix,
     };
   }
   const label = termLabel(p.term_kind, p.term_number);
-  const year = p.year ? `${p.year} ` : "";
-  if (!p.course_name) {
-    // Exam / board papers: the title already names the paper.
-    const where = p.exam_name ?? "";
-    const bits = [p.year ? String(p.year) : "", p.session ?? "", p.language ?? ""]
-      .filter(Boolean)
-      .join(", ");
-    const hasPaper = /question paper|paper|model paper/i.test(p.title);
-    const candidateTitle = hasPaper
-      ? `${p.title} PDF Download`
-      : `${p.title} Question Paper PDF Download`;
-    const title =
-      p.meta_title && !p.meta_title.endsWith("…") && p.meta_title.length >= p.title.length * 0.8
-        ? p.meta_title
-        : candidateTitle;
+  const shortLabel = label.replace(/^Semester /, "Sem ");
+  const context = [p.course_name ? shortCourse(p.course_name) : "", shortLabel].filter(Boolean).join(" ");
+  const university = p.university_name ? universityTag(p.university_name) : "";
+  const topic = p.subject_name?.trim() || p.title;
+  const year = p.year ? String(p.year) : "";
+  const format = p.file_available ? "PDF" : "";
+  const providedTitle = p.meta_title?.trim();
+  const conciseTitle = providedTitle && providedTitle.length <= 60 && !providedTitle.endsWith("\u2026");
+  const where = p.course_name ? [p.course_name, label, p.university_name].filter(Boolean).join(" ") : p.exam_name;
+  const summaryTitle = p.course_name ? `${topic} question paper` : p.title;
+  const identity = [...new Set([
+    year && !summaryTitle.includes(year) ? year : "",
+    p.session,
+    p.paper_code ? `code ${p.paper_code}` : "",
+  ].filter(Boolean))];
+  const paperTitle = p.course_name
+    ? searchTitle(topic, [context, year, "Question Paper", format, university].filter(Boolean).join(" "),
+      [context, year, "Paper", university].filter(Boolean).join(" "))
+    : searchTitle(p.title, [year && !p.title.includes(year) ? year : "", format].filter(Boolean).join(" "));
 
-    const description =
-      p.meta_description && !p.meta_description.endsWith("…")
-        ? p.meta_description
-        : `Download free PDF of ${p.title}${where && !p.title.includes(where) ? ` (${where})` : ""} previous year question paper${bits ? ` [${bits}]` : ""}. Authentic question paper for exam preparation.`;
-
-    return {
-      title,
-      description,
-      h1: p.title,
-      label: where,
-    };
-  }
   return {
-    title:
-      p.meta_title && !p.meta_title.endsWith("…")
-        ? p.meta_title
-        : `${p.subject_name} ${year}Question Paper - ${p.course_name} ${label}${p.university_name ? ` ${p.university_name}` : ""}`,
-    description:
-      p.meta_description && !p.meta_description.endsWith("…")
-        ? p.meta_description
-        : `${p.subject_name} ${p.course_name} ${label} ${year}question paper PDF.${p.paper_code ? ` Paper code ${p.paper_code}.` : ""} View online or download free.`,
-    h1: `${p.subject_name} ${year}Question Paper`.replace(/\s+/g, " ").trim(),
-    label,
+    title: conciseTitle ? providedTitle : paperTitle,
+    description: clip([
+      `${p.file_available ? "View" : "Find"} ${summaryTitle}${where && !summaryTitle.includes(where) ? ` for ${where}` : ""}${identity.length ? ` (${identity.join(", ")})` : ""}.`,
+      p.file_available ? "Preview the PDF and see download options." : "Check the listing for available paper details.",
+    ].join(" "), 155),
+    h1: p.course_name ? `${topic} ${year} Question Paper`.replace(/\s+/g, " ").trim() : p.title,
+    label: p.course_name ? label : p.exam_name ?? "",
   };
 }
 
@@ -234,6 +286,7 @@ export function articleLd({
   author,
   datePublished,
   dateModified,
+  language = "en-IN",
 }: {
   title: string;
   summary: string;
@@ -241,6 +294,7 @@ export function articleLd({
   author: string;
   datePublished: string;
   dateModified: string;
+  language?: string;
 }): JsonLd {
   return {
     "@context": "https://schema.org",
@@ -251,6 +305,7 @@ export function articleLd({
     author: { "@type": "Organization", name: author },
     publisher: {
       "@type": "Organization",
+      "@id": absoluteUrl("/#organization"),
       name: SITE_NAME,
       url: SITE_URL,
       logo: {
@@ -260,7 +315,7 @@ export function articleLd({
     },
     datePublished,
     dateModified,
-    inLanguage: "en-IN",
+    inLanguage: language,
   };
 }
 

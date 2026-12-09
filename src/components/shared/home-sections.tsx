@@ -255,7 +255,7 @@ export function UniversitiesSection({ initial }: { initial: UniversityListItem[]
                   className="brutal brutal-hover group flex h-full w-full min-w-0 flex-col justify-between gap-3 p-3 sm:gap-5 sm:p-5 bg-card"
                 >
                   <span className="block space-y-3 min-w-0">
-                    <span className="hidden size-11 place-items-center sm:grid border-2 border-border bg-primary transition-colors group-hover:bg-accent shadow-hard-sm">
+                    <span className="grid size-9 place-items-center sm:size-11 border-2 border-border bg-primary transition-colors group-hover:bg-accent shadow-hard-sm">
                       <GraduationCap className="size-5" aria-hidden="true" />
                     </span>
                     <span className="block text-sm font-bold leading-snug break-words sm:font-display sm:text-3xl sm:font-normal sm:uppercase group-hover:text-link transition-colors">
@@ -285,7 +285,7 @@ export function UniversitiesSection({ initial }: { initial: UniversityListItem[]
                   className="brutal brutal-hover group flex h-full w-full min-w-0 flex-col justify-between gap-3 p-3 sm:gap-5 sm:p-5 bg-card"
                 >
                   <span className="block space-y-3 min-w-0">
-                    <span className="hidden size-11 place-items-center sm:grid border-2 border-border bg-accent text-accent-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground shadow-hard-sm">
+                    <span className="grid size-9 place-items-center sm:size-11 border-2 border-border bg-accent text-accent-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground shadow-hard-sm">
                       {b.slug === "other-exams" ? (
                         <Award className="size-5" aria-hidden="true" />
                       ) : (
@@ -387,7 +387,7 @@ export function ExamsSection({ initial }: { initial: ExamSummary[] | null }) {
                 >
                   <span className="flex items-start justify-between">
                     <span
-                      className={`hidden size-11 place-items-center sm:grid border-2 border-border ${i % 2 ? "bg-accent" : "bg-primary"}`}
+                      className={`grid size-9 place-items-center sm:size-11 border-2 border-border ${i % 2 ? "bg-accent" : "bg-primary"}`}
                     >
                       <DomainIcon className="size-5" aria-hidden="true" />
                     </span>

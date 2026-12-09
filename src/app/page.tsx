@@ -13,7 +13,7 @@ import {
   ExamsSection,
   LatestPapersSection,
 } from "@/components/shared/home-sections";
-import { SearchBar } from "@/components/shared/search-bar";
+import { HomeHero } from "@/components/shared/home-hero";
 import { NoteCards } from "@/components/shared/note-cards";
 import { buttonVariants } from "@/components/ui/button";
 import { getExams, getLatestPapers, getUniversities, listNotes } from "@/lib/api/public";
@@ -82,20 +82,6 @@ export const metadata = buildMetadata({
   ],
 });
 
-const QUICK = [
-  { label: "Class 9 Notes", href: "/notes/class-9" },
-  { label: "Class 10 Notes", href: "/notes/class-10" },
-  { label: "Class 11 Notes", href: "/notes/class-11" },
-  { label: "Class 12 Notes", href: "/notes/class-12" },
-  { label: "RBSE 10th", href: "/rajasthanboard/class-10" },
-  { label: "RBSE 12th", href: "/rajasthanboard/class-12" },
-  { label: "UNIRAJ B.Com", href: "/universities/rajasthan-university/bcom" },
-  { label: "UNIRAJ B.Sc", href: "/universities/rajasthan-university/bsc" },
-  { label: "UNIRAJ BCA", href: "/universities/rajasthan-university/bca" },
-  { label: "RTU B.Tech", href: "/universities/rajasthan-technical-university" },
-  { label: "Other Exams", href: "/exams" },
-];
-
 /**
  * Server-render the first copy (real links and content for search engines and no-JS visitors), then the
  * sections below refresh themselves from the JSON API once the page loads.
@@ -134,78 +120,18 @@ export default async function HomePage() {
 
   return (
     <div className="space-y-8 sm:space-y-12 lg:space-y-16">
-      {/* HERO: simple and centred. The search is the one thing on it. */}
-      <section
-        aria-labelledby="hero-heading"
-        className="mx-auto max-w-3xl text-center sm:py-8 lg:py-10"
-      >
-        <div className="space-y-4">
-          <div className="hidden items-center gap-2 border-2 border-border bg-card px-3 py-1 text-xs font-bold uppercase tracking-wider shadow-hard-sm sm:inline-flex">
-            <span className="size-2 bg-accent" aria-hidden="true" />
-            Notes · PYQs · Previous Year Papers
-          </div>
-
-          <h1
-            id="hero-heading"
-            className="font-display text-3xl uppercase leading-tight tracking-tight sm:text-6xl sm:leading-none lg:text-7xl"
-          >
-            Notes <span className="text-accent">&amp;</span> PYQs Papers
-          </h1>
-
-          <p className="mx-auto max-w-2xl text-sm text-muted-foreground sm:text-base">
-            Free chapter notes for Class 9, 10, 11 &amp; 12 and previous year question papers (PYQs)
-            for RBSE, CBSE and other school boards, UNIRAJ, RTU Kota &amp; competitive exams.
-          </p>
-
-          <div className="mx-auto grid w-full max-w-md grid-cols-2 gap-2.5 pt-1 sm:flex sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center sm:gap-3">
-            <Link
-              href={routes.notes}
-              aria-label="Notes for Class 9 to 12"
-              className="inline-flex h-12 w-full items-center justify-center gap-2 border-2 border-border bg-primary px-2 text-xs font-bold uppercase tracking-wide text-primary-foreground shadow-hard-sm transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-hard sm:w-auto sm:px-6 sm:text-sm sm:tracking-wider sm:shadow-hard"
-            >
-              <span className="sm:hidden">Notes 9–12</span>
-              <span className="hidden sm:inline">Notes · Class 9–12</span>
-            </Link>
-            <Link
-              href="/exams"
-              aria-label="Previous year papers"
-              className="inline-flex h-12 w-full items-center justify-center gap-2 border-2 border-border bg-card px-2 text-xs font-bold uppercase tracking-wide text-foreground shadow-hard-sm transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-hard sm:w-auto sm:px-6 sm:text-sm sm:tracking-wider sm:shadow-hard"
-            >
-              <span className="sm:hidden">Past Papers</span>
-              <span className="hidden sm:inline">Previous Year Papers</span>
-            </Link>
-          </div>
-
-          <div className="mx-auto max-w-2xl space-y-3 pt-1">
-            <SearchBar size="lg" />
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center sm:gap-1.5 sm:pt-1">
-              <span className="hidden text-xs font-bold uppercase text-muted-foreground sm:inline">
-                Popular:
-              </span>
-              {QUICK.map((q) => (
-                <Link
-                  key={q.label}
-                  href={q.href}
-                  className="inline-flex min-h-10 shrink-0 items-center border border-border bg-card px-3 text-xs font-bold sm:min-h-0 sm:border-2 sm:px-2.5 sm:py-0.5 sm:uppercase sm:tracking-wide sm:shadow-hard-sm transition-all hover:bg-primary"
-                >
-                  {q.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      <HomeHero />
 
       {/* RAJASTHAN 3 CORE CARDS */}
       <section
         aria-label="Rajasthan Core Portals"
-        className="home-portals grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 max-w-6xl mx-auto w-full"
+        className="home-portals hidden gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-4 max-w-6xl mx-auto w-full"
       >
         <Link
           href={routes.rbse}
-          className="brutal brutal-hover flex flex-col justify-between gap-3 p-4 sm:p-5 bg-card border-2 border-border group shadow-none sm:shadow-hard"
+          className="brutal brutal-hover flex flex-row items-center gap-3.5 p-3.5 sm:flex-col sm:items-stretch sm:justify-between sm:gap-3 sm:p-5 bg-card border-2 border-border group shadow-none sm:shadow-hard"
         >
-          <div className="flex items-center justify-between">
+          <div className="flex shrink-0 items-center justify-between">
             <span className="grid size-11 place-items-center border-2 border-border bg-accent text-accent-foreground shadow-hard-sm">
               <School className="size-5" aria-hidden="true" />
             </span>
@@ -213,24 +139,25 @@ export default async function HomePage() {
               {rbseCount.toLocaleString("en-IN")} Papers
             </span>
           </div>
-          <div className="space-y-1 sm:mt-4">
-            <h2 className="text-base font-bold leading-tight sm:font-display sm:text-2xl sm:font-normal sm:uppercase group-hover:text-link transition-colors">
+          <div className="min-w-0 flex-1 space-y-0.5 sm:mt-4 sm:space-y-1">
+            <h2 className="text-lg font-bold leading-tight sm:font-display sm:text-2xl sm:font-normal sm:uppercase group-hover:text-link transition-colors">
               RBSE Board
             </h2>
-            <p className="hidden text-xs text-muted-foreground sm:block">
+            <p className="text-xs text-muted-foreground">
               Classes 9th to 12th · Model Papers
             </p>
           </div>
           <span className="hidden sm:inline-flex eyebrow mt-4 items-center gap-1 text-xs font-bold text-foreground">
             Browse Papers <ArrowRight className="size-3.5" aria-hidden="true" />
           </span>
+          <ArrowRight className="size-5 shrink-0 text-muted-foreground sm:hidden" aria-hidden="true" />
         </Link>
 
         <Link
           href={routes.uniraj}
-          className="brutal brutal-hover flex flex-col justify-between gap-3 p-4 sm:p-5 bg-card border-2 border-border group shadow-none sm:shadow-hard"
+          className="brutal brutal-hover flex flex-row items-center gap-3.5 p-3.5 sm:flex-col sm:items-stretch sm:justify-between sm:gap-3 sm:p-5 bg-card border-2 border-border group shadow-none sm:shadow-hard"
         >
-          <div className="flex items-center justify-between">
+          <div className="flex shrink-0 items-center justify-between">
             <span className="grid size-11 place-items-center border-2 border-border bg-primary text-primary-foreground shadow-hard-sm">
               <Building2 className="size-5" aria-hidden="true" />
             </span>
@@ -238,24 +165,25 @@ export default async function HomePage() {
               {unirajCount.toLocaleString("en-IN")} Papers
             </span>
           </div>
-          <div className="space-y-1 sm:mt-4">
-            <h2 className="text-base font-bold leading-tight sm:font-display sm:text-2xl sm:font-normal sm:uppercase group-hover:text-link transition-colors">
+          <div className="min-w-0 flex-1 space-y-0.5 sm:mt-4 sm:space-y-1">
+            <h2 className="text-lg font-bold leading-tight sm:font-display sm:text-2xl sm:font-normal sm:uppercase group-hover:text-link transition-colors">
               UNIRAJ Jaipur
             </h2>
-            <p className="hidden text-xs text-muted-foreground sm:block">
+            <p className="text-xs text-muted-foreground">
               B.Com, B.Sc, BCA, B.A, B.Ed &amp; PG
             </p>
           </div>
           <span className="hidden sm:inline-flex eyebrow mt-4 items-center gap-1 text-xs font-bold text-foreground">
             Browse Papers <ArrowRight className="size-3.5" aria-hidden="true" />
           </span>
+          <ArrowRight className="size-5 shrink-0 text-muted-foreground sm:hidden" aria-hidden="true" />
         </Link>
 
         <Link
           href={routes.rtu}
-          className="brutal brutal-hover flex flex-col justify-between gap-3 p-4 sm:p-5 bg-card border-2 border-border group shadow-none sm:shadow-hard"
+          className="brutal brutal-hover flex flex-row items-center gap-3.5 p-3.5 sm:flex-col sm:items-stretch sm:justify-between sm:gap-3 sm:p-5 bg-card border-2 border-border group shadow-none sm:shadow-hard"
         >
-          <div className="flex items-center justify-between">
+          <div className="flex shrink-0 items-center justify-between">
             <span className="grid size-11 place-items-center border-2 border-border bg-accent text-accent-foreground shadow-hard-sm">
               <GraduationCap className="size-5" aria-hidden="true" />
             </span>
@@ -263,25 +191,26 @@ export default async function HomePage() {
               {rtuCount.toLocaleString("en-IN")} Papers
             </span>
           </div>
-          <div className="space-y-1 sm:mt-4">
-            <h2 className="text-base font-bold leading-tight sm:font-display sm:text-2xl sm:font-normal sm:uppercase group-hover:text-link transition-colors">
+          <div className="min-w-0 flex-1 space-y-0.5 sm:mt-4 sm:space-y-1">
+            <h2 className="text-lg font-bold leading-tight sm:font-display sm:text-2xl sm:font-normal sm:uppercase group-hover:text-link transition-colors">
               RTU Kota
             </h2>
-            <p className="hidden text-xs text-muted-foreground sm:block">
+            <p className="text-xs text-muted-foreground">
               B.Tech Engineering Semesters 1 to 8
             </p>
           </div>
           <span className="hidden sm:inline-flex eyebrow mt-4 items-center gap-1 text-xs font-bold text-foreground">
             Browse Papers <ArrowRight className="size-3.5" aria-hidden="true" />
           </span>
+          <ArrowRight className="size-5 shrink-0 text-muted-foreground sm:hidden" aria-hidden="true" />
         </Link>
 
         {flags.notes ? (
           <Link
             href="/notes"
-            className="brutal brutal-hover flex flex-col justify-between gap-3 p-4 sm:p-5 bg-card border-2 border-border group shadow-none sm:shadow-hard"
+            className="brutal brutal-hover flex flex-row items-center gap-3.5 p-3.5 sm:flex-col sm:items-stretch sm:justify-between sm:gap-3 sm:p-5 bg-card border-2 border-border group shadow-none sm:shadow-hard"
           >
-            <div className="flex items-center justify-between">
+            <div className="flex shrink-0 items-center justify-between">
               <span className="grid size-11 place-items-center border-2 border-border bg-primary text-primary-foreground shadow-hard-sm">
                 <BookOpen className="size-5" aria-hidden="true" />
               </span>
@@ -289,24 +218,25 @@ export default async function HomePage() {
                 Free
               </span>
             </div>
-            <div className="space-y-1 sm:mt-4">
-              <h2 className="text-base font-bold leading-tight sm:font-display sm:text-2xl sm:font-normal sm:uppercase group-hover:text-link transition-colors">
+            <div className="min-w-0 flex-1 space-y-0.5 sm:mt-4 sm:space-y-1">
+              <h2 className="text-lg font-bold leading-tight sm:font-display sm:text-2xl sm:font-normal sm:uppercase group-hover:text-link transition-colors">
                 Notes
               </h2>
-              <p className="hidden text-xs text-muted-foreground sm:block">
+              <p className="text-xs text-muted-foreground">
                 Chapter notes &amp; study material
               </p>
             </div>
             <span className="hidden sm:inline-flex eyebrow mt-4 items-center gap-1 text-xs font-bold text-foreground">
               Browse Notes <ArrowRight className="size-3.5" aria-hidden="true" />
             </span>
-          </Link>
+            <ArrowRight className="size-5 shrink-0 text-muted-foreground sm:hidden" aria-hidden="true" />
+        </Link>
         ) : (
           <Link
             href={routes.exams}
-            className="brutal brutal-hover flex flex-col justify-between gap-3 p-4 sm:p-5 bg-card border-2 border-border group shadow-none sm:shadow-hard"
+            className="brutal brutal-hover flex flex-row items-center gap-3.5 p-3.5 sm:flex-col sm:items-stretch sm:justify-between sm:gap-3 sm:p-5 bg-card border-2 border-border group shadow-none sm:shadow-hard"
           >
-            <div className="flex items-center justify-between">
+            <div className="flex shrink-0 items-center justify-between">
               <span className="grid size-11 place-items-center border-2 border-border bg-primary text-primary-foreground shadow-hard-sm">
                 <BookOpen className="size-5" aria-hidden="true" />
               </span>
@@ -314,18 +244,19 @@ export default async function HomePage() {
                 {examTotalCount > 0 ? `${examTotalCount.toLocaleString("en-IN")} Papers` : "Free"}
               </span>
             </div>
-            <div className="space-y-1 sm:mt-4">
-              <h2 className="text-base font-bold leading-tight sm:font-display sm:text-2xl sm:font-normal sm:uppercase group-hover:text-link transition-colors">
+            <div className="min-w-0 flex-1 space-y-0.5 sm:mt-4 sm:space-y-1">
+              <h2 className="text-lg font-bold leading-tight sm:font-display sm:text-2xl sm:font-normal sm:uppercase group-hover:text-link transition-colors">
                 Competitive Exams
               </h2>
-              <p className="hidden text-xs text-muted-foreground sm:block">
+              <p className="text-xs text-muted-foreground">
                 UPSC, SSC, GATE, NEET &amp; State Exams
               </p>
             </div>
             <span className="hidden sm:inline-flex eyebrow mt-4 items-center gap-1 text-xs font-bold text-foreground">
               Browse Exams <ArrowRight className="size-3.5" aria-hidden="true" />
             </span>
-          </Link>
+            <ArrowRight className="size-5 shrink-0 text-muted-foreground sm:hidden" aria-hidden="true" />
+        </Link>
         )}
       </section>
 

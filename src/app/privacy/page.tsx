@@ -46,10 +46,12 @@ export default function PrivacyPage() {
       <h2>Cookies, Analytics &amp; Advertising</h2>
       <ul>
         <li>
-          <strong>Google AdSense:</strong> We use Google AdSense to display advertisements. Third-party vendors,
+          <strong>Google AdSense:</strong> We use Google AdSense, which may display advertisements on the site. Third-party vendors,
           including Google, use cookies to serve ads based on your prior visits to this website or other websites.
           Google&apos;s use of advertising cookies enables it and its partners to serve ads based on your visit to
-          Notes &amp; Papers and/or other sites on the Internet.
+          Notes &amp; Papers and/or other sites on the Internet. Google may receive your IP address, cookie identifiers,
+          and information about the pages you visit when its services load. Read{" "}
+          <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites that use its services</a>.
         </li>
         <li>
           <strong>Managing Ad Preferences:</strong> You may opt out of personalized advertising by visiting{" "}
@@ -72,8 +74,7 @@ export default function PrivacyPage() {
 
       <h2>How We Use &amp; Protect Data</h2>
       <p>
-        We use collected data strictly to operate the library, prevent abuse, respond to support messages, and expand
-        available question papers. We do not sell or rent your personal information to third parties.
+        We use account and activity data to operate the library, prevent abuse, respond to support messages, and improve the archive. Our advertising and analytics providers use information as described above. We do not sell or rent your personal information to third parties.
       </p>
 
       <h2>Your Rights &amp; Contact</h2>

@@ -1,10 +1,12 @@
+import Link from "@/components/shared/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { EmptyState } from "@/components/shared/empty-state";
 import { FaqAccordion } from "@/components/shared/faq-accordion";
 import { JsonLdScript } from "@/components/shared/json-ld";
 import { PaperList } from "@/components/shared/paper-list";
-import { getSubject } from "@/lib/api/public";
+import { subjectIntro } from "@/lib/catalog-intros";
+import { getSubject, getTerm } from "@/lib/api/public";
 import type { PaperSummary } from "@/lib/api/types";
 import { paperHref, routes, yearRange } from "@/lib/routes";
 import { buildMetadata, collectionPageLd, faqLd, itemListLd, subjectMeta } from "@/lib/seo";
@@ -32,8 +34,7 @@ export async function generateMetadata(props: Props) {
     title: m.title,
     description: m.description,
     path: routes.subject(university, course, term, subject),
-    // Keep empty subject pages out of search; subjects with 1 or more published papers are indexable.
-    noindex: s.papers.length === 0,
+    noindex: s.papers.length <= 1,
     keywords: [
       `${s.subject.name} question papers`,
       `${s.subject.name} pyq pdf`,
@@ -61,6 +62,13 @@ export default async function SubjectPage(props: Props) {
   if (!s) notFound();
   const m = subjectMeta(s);
   const path = routes.subject(university, course, term, subject);
+  const intro = subjectIntro(s);
+  const siblings = s.term.subject_count > 1
+    ? (await getTerm(university, course, term).catch(() => null))?.subjects ?? []
+    : [];
+  const related = siblings
+    .filter(({ slug, paper_count }) => slug !== subject && paper_count > 0)
+    .slice(0, 3);
   const range = yearRange(s.subject.year_min, s.subject.year_max);
 
   const faqs = [
@@ -92,12 +100,23 @@ export default async function SubjectPage(props: Props) {
       />
       <header className="space-y-4">
         <h1 className="text-3xl sm:text-5xl lg:text-6xl break-words leading-tight">{m.h1}</h1>
-        <p className="max-w-3xl text-muted-foreground">
-          Previous year {s.subject.name} question papers for {s.course.name} {m.label},{" "}
-          {s.university.name}. {m.years} year{m.years === 1 ? "" : "s"} available
-          {range ? ` (${range})` : ""}
-          {s.subject.paper_code ? `. Paper code ${s.subject.paper_code}` : ""}. Newest first.
-        </p>
+        <p className="max-w-3xl text-muted-foreground" data-catalog-intro>{intro.text}</p>
+        {intro.newest && (
+          <p className="max-w-3xl text-sm">
+            Most recent listing: <Link className="text-link underline" href={paperHref(intro.newest)}>{intro.newest.title}</Link>
+          </p>
+        )}
+        {related.length > 0 && (
+          <p className="max-w-3xl text-sm">
+            Related subjects:{" "}
+            {related.map(({ slug, name }, index) => (
+              <span key={slug}>
+                {index > 0 && " · "}
+                <Link className="text-link underline" href={routes.subject(university, course, term, slug)}>{name}</Link>
+              </span>
+            ))}
+          </p>
+        )}
       </header>
 
       {s.papers.length === 0 ? (
