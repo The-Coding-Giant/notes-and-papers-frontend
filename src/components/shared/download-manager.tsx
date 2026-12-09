@@ -10,7 +10,6 @@ import { Button } from "@/components/ui/button";
 import type { PaperDetail, PaperSummary } from "@/lib/api/types";
 import { rememberDownload } from "@/lib/local-downloads";
 import { paperContext, paperHref, routes } from "@/lib/routes";
-import { track } from "@/lib/track";
 
 export function DownloadManager({
   paper,
@@ -39,7 +38,6 @@ export function DownloadManager({
   const triggerFileDownload = useCallback(async () => {
     setIsDownloading(true);
     setDownloadError(null);
-    track("download_attempt", { paper_slug: paper.slug });
 
     try {
       const res = await fetch(`/api/download/${paper.slug}?mode=url`, {
@@ -48,7 +46,6 @@ export function DownloadManager({
       });
 
       if (res.redirected && new URL(res.url).pathname.startsWith("/login")) {
-        track("login_required", { paper_slug: paper.slug });
         window.location.assign(res.url);
         return;
       }
@@ -65,8 +62,8 @@ export function DownloadManager({
       // the browser to save the file, so the download starts without leaving this page.
       if (res.ok && (res.headers.get("content-type") ?? "").includes("json")) {
         const { url, freeLeft } = (await res.json()) as { url: string; freeLeft: number | null };
-        window.location.assign(url);
         rememberDownload({ slug: paper.slug, title: paper.title, href: paperHref(paper) });
+        window.location.assign(url);
         setDownloaded(true);
         setProgress(100);
         setStatusMessage("Your download has started!");

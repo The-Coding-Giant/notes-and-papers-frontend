@@ -5,7 +5,7 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { authedFetch, getMe } from "@/lib/api/server";
 import { enumParam } from "@/lib/search-params";
 import { ActivityRankings } from "@/components/admin/activity-rankings";
-import type { AdminTopDownload, AdminTopSearch } from "@/lib/api/types";
+import type { AdminTopSearch } from "@/lib/api/types";
 
 interface Analytics {
   days: number;
@@ -17,8 +17,6 @@ interface Analytics {
   top_sources?: { src: string; n: number }[];
   archive?: { days: number; missing: string[]; updated: string | null; error: string | null } | null;
   top_searches: AdminTopSearch[];
-  top_papers: AdminTopDownload[];
-  funnel: { step: string; n: number }[];
 }
 
 function series(a: Analytics, type: string) {
@@ -79,13 +77,12 @@ export default async function AnalyticsPage(props: PageProps<"/admin/analytics">
     { query: { days } },
     "/admin/analytics",
   );
-  const top = Math.max(1, ...a.funnel.map((f) => f.n));
 
   return (
     <>
       <PageHeader
         title="Analytics"
-        description="Page views, searches, resource views and the download funnel, from the site's own event log."
+        description="Page views, searches and resource views from the site's own event log."
         actions={
           <nav aria-label="Period" className="flex gap-1 text-sm">
             {[1, 7, 30, 90].map((d) => (
@@ -118,49 +115,25 @@ export default async function AnalyticsPage(props: PageProps<"/admin/analytics">
           value={a.totals.search ?? 0}
           hint={`${a.totals.result_click ?? 0} result clicks`}
         />
-        <StatCard
-          label="Downloads"
-          value={a.totals.download_success ?? 0}
-          hint={`${a.totals.download_attempt ?? 0} clicks`}
-        />
+        <StatCard label="Resource views" value={a.totals.resource_view ?? 0} />
       </div>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-3">
+      <div className="mt-4 grid gap-4 lg:grid-cols-2">
         {days === 1 ? (
           <>
             <BarChart title="Page views" unit="hours" data={hourlySeries(a, "page_view")} />
             <BarChart title="Searches" unit="hours" data={hourlySeries(a, "search")} />
-            <BarChart title="Downloads" unit="hours" data={hourlySeries(a, "download_success")} />
           </>
         ) : (
           <>
             <BarChart title="Page views" data={series(a, "page_view")} />
             <BarChart title="Searches" data={series(a, "search")} />
-            <BarChart title="Downloads" data={series(a, "download_success")} />
           </>
         )}
       </div>
 
-      <section className="mt-4 border-2 border-border bg-card p-4">
-        <h2 className=" mb-4 text-2xl">Download funnel</h2>
-        <ul className="space-y-2 text-sm">
-          {a.funnel.map((f) => (
-            <li key={f.step} className="grid grid-cols-[10rem_1fr_4rem] items-center gap-3">
-              <span>{f.step}</span>
-              <span className="h-3 rounded bg-muted">
-                <span
-                  className="block h-3 rounded bg-primary"
-                  style={{ width: `${(f.n / top) * 100}%` }}
-                />
-              </span>
-              <span className="text-right tabular-nums">{f.n.toLocaleString("en-IN")}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
       <div className="mt-4">
-        <ActivityRankings downloads={a.top_papers} searches={a.top_searches} days={days} />
+        <ActivityRankings searches={a.top_searches} days={days} />
       </div>
       <div className="mt-4">
         <List

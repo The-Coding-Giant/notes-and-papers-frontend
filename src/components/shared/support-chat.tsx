@@ -142,7 +142,7 @@ function SupportChatWidget({ user, isPending }: { user: Me | null; isPending: bo
       title: "Clean Watermark-Free PDFs 📄",
       speech:
         "Preview every paper in your browser before downloading. High-resolution and exam-ready.",
-      tip: "Signed-in users can view past downloads in their profile.",
+      tip: "My Downloads shows files you started downloading in this browser.",
       action: { href: "/downloads", label: "My Downloads" },
     },
     {

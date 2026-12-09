@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Download, FileText } from "lucide-react";
+import { FileText } from "lucide-react";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { JsonLdScript } from "@/components/shared/json-ld";
 import Link from "@/components/shared/link";
+import { NoteDownloadLink } from "@/components/shared/note-download-link";
 import { PdfPreview } from "@/components/shared/pdf-preview";
 import { NotesDirectory } from "@/components/shared/notes-directory";
 import { RbseCardGrid } from "@/components/shared/rbse-simple";
@@ -127,12 +128,7 @@ function NotePdf({ slug, title }: { slug: string; title: string }) {
             Chapter PDF
           </h2>
         </div>
-        <a
-          href={noteDownloadUrl(slug)}
-          className="inline-flex min-h-12 items-center justify-center gap-2 border-2 border-border bg-primary px-6 text-sm font-bold uppercase tracking-wider text-primary-foreground shadow-hard-sm hover:shadow-hard"
-        >
-          <Download className="size-5 shrink-0" aria-hidden="true" /> Download PDF
-        </a>
+        <NoteDownloadLink slug={slug} title={title} />
       </div>
       <div className="p-3.5 sm:p-5">
         <PdfPreview slug={`note-${slug}`} title={title} src={noteDownloadUrl(slug, true)} plain />

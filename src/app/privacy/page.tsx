@@ -26,8 +26,9 @@ export default function PrivacyPage() {
           to manage your login, bookmarks, uploads, and download limits.
         </li>
         <li>
-          <strong>Activity &amp; downloads:</strong> Bookmarks, submitted papers, and download history linked to your
-          account, plus a browser cookie to track free guest downloads before sign-in.
+          <strong>Activity &amp; downloads:</strong> Bookmarks and submitted papers are linked to your account.
+          My downloads is saved in this browser and can be cleared on the <Link href="/downloads">My downloads page</Link>.
+          A browser cookie counts free guest downloads before sign-in.
         </li>
         <li>
           <strong>Support chat:</strong> Support conversations and messages are stored to answer your requests and are
@@ -38,7 +39,7 @@ export default function PrivacyPage() {
           personal profiles) to improve catalogue coverage and reliability.
         </li>
         <li>
-          <strong>Security &amp; rate limiting:</strong> A hashed form of your IP address is used temporarily to enforce
+          <strong>Security &amp; rate limiting:</strong> Your IP address is used temporarily to enforce
           fair download limits and prevent automated abuse.
         </li>
       </ul>

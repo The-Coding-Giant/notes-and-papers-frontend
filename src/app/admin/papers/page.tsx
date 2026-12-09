@@ -48,7 +48,6 @@ export default async function AdminPapersPage(props: PageProps<"/admin/papers">)
       cell: (p) => [p.course_name, p.subject_name].filter(Boolean).join(" · ") || "-",
     },
     { key: "year", header: "Year", className: "whitespace-nowrap font-medium", cell: (p) => p.year ?? "-" },
-    { key: "dl", header: "Downloads", className: "text-right tabular-nums whitespace-nowrap font-semibold", cell: (p) => p.download_count.toLocaleString("en-IN") },
     {
       key: "status",
       header: "Status",

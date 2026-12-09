@@ -4,11 +4,13 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { track, type TrackType } from "@/lib/track";
 
-/** Records a page view whenever the route changes. Admin pages are not tracked. */
+/** Records page views outside the admin and paper download pages. */
 export function PageViewTracker() {
   const path = usePathname();
   useEffect(() => {
-    if (!path.startsWith("/admin")) track("page_view", { path });
+    if (!path.startsWith("/admin") && !/^\/papers\/[^/]+\/download\/?$/.test(path)) {
+      track("page_view", { path });
+    }
   }, [path]);
   return null;
 }

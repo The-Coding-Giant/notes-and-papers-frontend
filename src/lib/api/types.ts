@@ -350,18 +350,8 @@ export interface AdminUserDetail extends AdminUser {
 export interface AdminOverview {
   kpis: Record<string, number>;
   last_run: AdminRun | null;
-  charts: Record<"new_papers" | "searches" | "downloads", { date: string; count: number }[]>;
-  top_downloads?: AdminTopDownload[];
+  charts: Record<"new_papers" | "searches", { date: string; count: number }[]>;
   top_searches?: AdminTopSearch[];
-}
-
-export interface AdminTopDownload {
-  slug: string;
-  title: string;
-  path: string;
-  downloads: number;
-  views: number;
-  attempts: number;
 }
 
 export interface AdminTopSearch {
