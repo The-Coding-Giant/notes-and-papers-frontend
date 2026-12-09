@@ -2,7 +2,7 @@
 
 /** Fire-and-forget analytics. Never throws and never blocks the UI; failures are silently dropped. */
 export type TrackType =
-  "page_view" | "search" | "result_click" | "resource_view" | "download_attempt" | "login_required";
+  "page_view" | "search" | "result_click" | "resource_view";
 
 const SID_KEY = "np_sid";
 

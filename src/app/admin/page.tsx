@@ -15,7 +15,6 @@ export default async function AdminOverviewPage(props: PageProps<"/admin">) {
   const o = await authedFetch<AdminOverview>("/admin/overview", { query: { days } }, "/admin");
   const k = o.kpis;
 
-  const totalDownloads = k.downloads_total ?? k.downloads_7d ?? 0;
   const totalSearches = k.searches_total ?? k.searches_7d ?? 0;
   const unreadChats = k.chats_unread ?? 0;
 
@@ -57,13 +56,6 @@ export default async function AdminOverviewPage(props: PageProps<"/admin">) {
         </div>
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <StatCard
-            label="Total Paper Downloads"
-            value={totalDownloads}
-            hint={`+${(k.downloads_7d ?? 0).toLocaleString("en-IN")} past 7 days · +${(k.downloads_today ?? 0).toLocaleString("en-IN")} today`}
-            tone="good"
-            href="/admin/analytics"
-          />
-          <StatCard
             label="Student Searches"
             value={totalSearches}
             hint={`+${(k.searches_7d ?? 0).toLocaleString("en-IN")} searches this week`}
@@ -97,7 +89,7 @@ export default async function AdminOverviewPage(props: PageProps<"/admin">) {
             ))}
           </nav>
         </div>
-        <ActivityRankings downloads={o.top_downloads ?? []} searches={o.top_searches ?? []} days={days} />
+        <ActivityRankings searches={o.top_searches ?? []} days={days} />
         <Link href={`/admin/insights?days=${days}`} className="inline-block text-xs font-bold text-link hover:underline">View search gaps and more rankings →</Link>
       </section>
 
@@ -194,10 +186,9 @@ export default async function AdminOverviewPage(props: PageProps<"/admin">) {
         </Link>
       </section>
 
-      <div className="mt-4 grid gap-3 lg:grid-cols-3">
+      <div className="mt-4 grid gap-3 lg:grid-cols-2">
         <BarChart title="New papers" data={o.charts.new_papers} />
         <BarChart title="Searches" data={o.charts.searches} />
-        <BarChart title="Downloads" data={o.charts.downloads} />
       </div>
     </>
   );

@@ -5,7 +5,7 @@ import { authedFetch, getMe } from "@/lib/api/server";
 import { enumParam } from "@/lib/search-params";
 import Link from "@/components/shared/link";
 import { ActivityRankings } from "@/components/admin/activity-rankings";
-import type { AdminTopDownload, AdminTopSearch } from "@/lib/api/types";
+import type { AdminTopSearch } from "@/lib/api/types";
 
 function List({
   title,
@@ -41,15 +41,10 @@ function List({
 export default async function InsightsPage(props: PageProps<"/admin/insights">) {
   if ((await getMe())?.role !== "admin") return <NoPermission />;
   const days = Number(enumParam((await props.searchParams).days, ["1", "7", "30", "90"] as const, "30"));
-  const [top, gaps, dl] = await Promise.all([
+  const [top, gaps] = await Promise.all([
     authedFetch<AdminTopSearch[]>("/admin/insights/searches", { query: { days, limit: 15 } }, "/admin/insights"),
     authedFetch<AdminTopSearch[]>(
       "/admin/insights/no-results",
-      { query: { days, limit: 15 } },
-      "/admin/insights",
-    ),
-    authedFetch<AdminTopDownload[]>(
-      "/admin/insights/downloads",
       { query: { days, limit: 15 } },
       "/admin/insights",
     ),
@@ -58,8 +53,8 @@ export default async function InsightsPage(props: PageProps<"/admin/insights">) 
   return (
     <>
       <PageHeader
-        title="Popular papers & searches"
-        description="See which papers students download and what they search for. Use searches with no results to decide what to add next."
+        title="Search insights"
+        description="See what students search for. Use searches with no results to decide what to add next."
         actions={
           <nav aria-label="Period" className="flex gap-1 text-sm">
             {[7, 30, 90].map((d) => (
@@ -75,7 +70,7 @@ export default async function InsightsPage(props: PageProps<"/admin/insights">) 
           </nav>
         }
       />
-      <ActivityRankings downloads={dl} searches={top} days={days} />
+      <ActivityRankings searches={top} days={days} />
       <div className="mt-4">
         <List
           title="No-result searches (content gaps)"

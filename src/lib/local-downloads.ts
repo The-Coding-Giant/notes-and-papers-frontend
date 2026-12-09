@@ -1,12 +1,12 @@
 /**
- * The visitor's own list of downloaded papers, kept in this browser only (nothing about downloads is stored on the server).
+ * The visitor's own list of paper and note downloads, kept in this browser.
  * It works without an account. Every storage call is wrapped, because storage can be blocked (private windows, site data off).
  */
 
 export interface LocalDownload {
   slug: string;
   title: string;
-  /** Where the paper page lives, so the saved entry is a normal link. */
+  /** The paper or note page to reopen. */
   href: string;
   /** Epoch milliseconds of the last download. */
   at: number;
@@ -39,7 +39,7 @@ function write(list: LocalDownload[]) {
   }
 }
 
-/** Newest first; downloading the same paper again moves it to the top instead of adding a copy. */
+/** Newest first, with one entry per paper or note. */
 export function rememberDownload(entry: Omit<LocalDownload, "at">) {
   const rest = readDownloads().filter((d) => d.slug !== entry.slug);
   write([{ ...entry, at: Date.now() }, ...rest]);

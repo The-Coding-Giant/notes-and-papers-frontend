@@ -32,7 +32,7 @@ function snapshot(): LocalDownload[] {
 }
 const EMPTY: LocalDownload[] = [];
 
-/** Papers downloaded on this device, newest first. Each one is a link back to its paper page. */
+/** Downloads started in this browser, newest first. */
 export function LocalDownloadsList() {
   const items = useSyncExternalStore(onDownloadsChange, snapshot, () => EMPTY);
 
@@ -40,22 +40,22 @@ export function LocalDownloadsList() {
     return (
       <EmptyState
         title="No downloads yet"
-        description="Papers you download on this device will be listed here. This list is kept in your browser."
+        description="Papers and notes you download in this browser will be listed here."
         action={{ href: routes.universities, label: "Browse papers" }}
       />
     );
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4" data-clarity-mask="true">
       <div className="flex items-center justify-between gap-3">
         <p className="text-sm text-muted-foreground">
-          {items.length} {items.length === 1 ? "paper" : "papers"}, saved in this browser only.
+          {items.length} {items.length === 1 ? "download" : "downloads"}, saved in this browser only.
         </p>
         <button
           type="button"
           onClick={() => {
-            if (window.confirm("Clear the list of downloaded papers on this device?")) clearDownloads();
+            if (window.confirm("Clear the download list in this browser?")) clearDownloads();
           }}
           className="text-xs font-bold uppercase tracking-wide text-link hover:underline"
         >
