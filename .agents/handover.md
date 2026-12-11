@@ -1,3 +1,8 @@
+# Handover (2026-12-11, mobile search)
+
+- The mobile bottom navigation has a Search tab that opens `/search`. Search has its own active state.
+- The homepage hero and page metadata share one description that covers notes, boards, universities, and competitive exams.
+
 # Handover (2026-12-07, School Notes)
 
 - `/notes` links to Classes 9, 10, 11 and 12. Each class has subject indexes and existing `/notes/[slug]` chapter URLs. Chapters render the full notes and use the shared paper PDF reader at the end.

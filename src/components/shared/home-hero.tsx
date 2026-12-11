@@ -29,6 +29,9 @@ const POPULAR = [
 /** Phones: only a few of the popular shortcuts. */
 const POPULAR_PHONE = ["Class 10 Notes", "Class 12 Notes", "RBSE 10th", "RBSE 12th", "UNIRAJ BCA", "RTU B.Tech"];
 
+export const homeDescription =
+  "Free chapter notes and previous year question papers (PYQs) for RBSE, CBSE and other school boards, UNIRAJ, RTU Kota & competitive exams.";
+
 /**
  * The home hero, with one heading for every screen size.
  * Phones: short and simple (headline, one line, search, four icon shortcuts).
@@ -52,12 +55,8 @@ export function HomeHero() {
         >
           Notes <span className="text-accent">&amp;</span> PYQs Papers
         </h1>
-        <p className="text-[15px] leading-relaxed text-muted-foreground sm:hidden">
-          Free notes for Class 9–12 and previous year papers for boards, universities &amp; exams.
-        </p>
-        <p className="mx-auto hidden max-w-2xl text-base text-muted-foreground sm:block">
-          Free chapter notes for Class 9, 10, 11 &amp; 12 and previous year question papers (PYQs) for RBSE, CBSE and
-          other school boards, UNIRAJ, RTU Kota &amp; competitive exams.
+        <p className="mx-auto max-w-2xl text-[15px] leading-relaxed text-muted-foreground sm:text-base">
+          {homeDescription}
         </p>
       </div>
 
@@ -66,7 +65,7 @@ export function HomeHero() {
           href={routes.notes}
           className="inline-flex h-12 items-center gap-2 border-2 border-border bg-primary px-6 text-sm font-bold uppercase tracking-wider text-primary-foreground shadow-hard transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-hard-lg"
         >
-          Notes · Class 9–12
+          Notes
         </Link>
         <Link
           href="/exams"

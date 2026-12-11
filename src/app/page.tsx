@@ -13,7 +13,7 @@ import {
   ExamsSection,
   LatestPapersSection,
 } from "@/components/shared/home-sections";
-import { HomeHero } from "@/components/shared/home-hero";
+import { HomeHero, homeDescription } from "@/components/shared/home-hero";
 import { NoteCards } from "@/components/shared/note-cards";
 import { buttonVariants } from "@/components/ui/button";
 import { getExams, getLatestPapers, getUniversities, listNotes } from "@/lib/api/public";
@@ -25,9 +25,8 @@ import { cn } from "@/lib/utils";
 export const revalidate = 604800;
 
 export const metadata = buildMetadata({
-  title: "Class 9-12 Notes & Previous Year Papers (PYQ) PDF",
-  description:
-    "Free chapter notes and previous year question papers (PYQs) for Class 9, 10, 11 & 12: RBSE, CBSE and other boards. Also UNIRAJ, RTU Kota & exams.",
+  title: "Chapter Notes & Previous Year Papers (PYQ) PDF",
+  description: homeDescription,
   path: "/",
   keywords: [
     "notes and pyqs",

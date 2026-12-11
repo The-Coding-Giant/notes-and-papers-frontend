@@ -1,12 +1,13 @@
 "use client";
 
-import { Compass, Download, Home, User } from "lucide-react";
+import { Compass, Download, Home, Search, User } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Link from "@/components/shared/link";
+import { routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
-/** Phones only (hidden from `sm` up): the four places a visitor goes most, always one tap away. */
-const EXPLORE_PREFIXES = ["/explore", "/exams", "/universities", "/rajasthanboard", "/notes", "/categories", "/boards", "/guides", "/papers", "/search"];
+/** Primary navigation for phones, hidden from `sm` up. */
+const EXPLORE_PREFIXES = ["/explore", "/exams", "/universities", "/rajasthanboard", "/notes", "/categories", "/boards", "/guides", "/papers"];
 const PROFILE_PREFIXES = ["/account", "/login", "/signup", "/bookmarks", "/upload", "/forgot-password"];
 
 const startsWith = (path: string, list: string[]) => list.some((p) => path === p || path.startsWith(`${p}/`));
@@ -15,19 +16,21 @@ export function MobileTabBar() {
   const path = usePathname() ?? "/";
   if (path.startsWith("/admin")) return null;
 
+  const search = routes.search();
   const tabs = [
     { href: "/", label: "Home", Icon: Home, active: path === "/" },
     { href: "/explore", label: "Explore", Icon: Compass, active: startsWith(path, EXPLORE_PREFIXES) },
+    { href: search, label: "Search", Icon: Search, active: path === search },
     { href: "/downloads", label: "Downloads", Icon: Download, active: path === "/downloads" },
     { href: "/account", label: "Profile", Icon: User, active: startsWith(path, PROFILE_PREFIXES) },
   ];
 
   return (
     <nav
-      aria-label="Main"
+      aria-label="Mobile tabs"
       className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-border bg-background pb-[env(safe-area-inset-bottom)] sm:hidden"
     >
-      <ul className="grid grid-cols-4">
+      <ul className="grid grid-cols-5">
         {tabs.map(({ href, label, Icon, active }) => (
           <li key={href}>
             <Link
