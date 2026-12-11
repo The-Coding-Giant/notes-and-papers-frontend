@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "@/components/shared/link";
-import { Flame, GraduationCap, History, Search, Trophy } from "lucide-react";
+import { BookOpen, Flame, GraduationCap, History, Landmark, Search, Trophy } from "lucide-react";
 
 const TRENDING_SEARCHES = [
   "BCA 1st Year",
@@ -17,6 +17,13 @@ const TRENDING_SEARCHES = [
   "B.Ed Exam",
   "Computer Fundamentals",
   "General English",
+];
+
+const MOBILE_BROWSE = [
+  { href: "/universities/rajasthan-technical-university", label: "RTU", hint: "B.Tech, MBA, M.Tech", Icon: GraduationCap },
+  { href: "/universities/rajasthan-university", label: "UNIRAJ", hint: "BA, B.Sc, B.Com, BCA", Icon: Landmark },
+  { href: "/rajasthanboard", label: "RBSE", hint: "Class 5 to 12 boards", Icon: BookOpen },
+  { href: "/exams", label: "Other exams", hint: "REET, SSC, UPSC, police", Icon: Trophy },
 ];
 
 const POPULAR_COURSES = [
@@ -83,7 +90,7 @@ export function SearchSuggestionsHub({ onSelectQuery }: { onSelectQuery: (q: str
   const [recentSearches] = useState<string[]>(() => {
     if (typeof window === "undefined") return [];
     try {
-      const stored = localStorage.getItem("notes_recent_searches");
+      const stored = localStorage.getItem("notespapers_recent_searches");
       if (stored) {
         const parsed = JSON.parse(stored);
         if (Array.isArray(parsed)) {
@@ -98,36 +105,80 @@ export function SearchSuggestionsHub({ onSelectQuery }: { onSelectQuery: (q: str
 
   return (
     <>
-      <section aria-label="Browse papers" className="space-y-5 sm:hidden">
-        <h2 className="text-xl">Browse</h2>
-        <nav className="grid grid-cols-2 gap-3" aria-label="Paper collections">
-          {[
-            { href: "/universities/rajasthan-technical-university", label: "RTU" },
-            { href: "/universities/rajasthan-university", label: "UNIRAJ" },
-            { href: "/rajasthanboard", label: "RBSE" },
-            { href: "/exams", label: "Other exams" },
-          ].map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="flex min-h-12 items-center border border-border bg-card px-3 text-sm font-bold"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-        <h3 className="text-sm font-bold">Try a search</h3>
-        <div className="flex flex-wrap gap-2">
-          {TRENDING_SEARCHES.slice(0, 4).map((query) => (
-            <button
-              key={query}
-              type="button"
-              onClick={() => onSelectQuery(query)}
-              className="min-h-11 border border-border bg-card px-3 text-sm hover:bg-primary"
-            >
-              {query}
-            </button>
-          ))}
+      <section aria-label="Browse papers" className="space-y-6 sm:hidden">
+        {recentSearches.length > 0 && (
+          <div className="space-y-2.5">
+            <h2 className="flex items-center gap-1.5 text-sm font-bold uppercase tracking-wider text-muted-foreground">
+              <History className="size-4" aria-hidden="true" /> Recent
+            </h2>
+            <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
+              {recentSearches.map((term) => (
+                <button
+                  key={term}
+                  type="button"
+                  onClick={() => onSelectQuery(term)}
+                  className="min-h-11 shrink-0 border-2 border-border bg-background px-3.5 text-sm font-bold"
+                >
+                  {term}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div className="space-y-2.5">
+          <h2 className="text-xl">Browse</h2>
+          <nav className="grid grid-cols-2 gap-3" aria-label="Paper collections">
+            {MOBILE_BROWSE.map(({ href, label, hint, Icon }) => (
+              <Link
+                key={href}
+                href={href}
+                className="flex min-h-[5.25rem] flex-col justify-between border-2 border-border bg-card p-3 shadow-hard-sm active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
+              >
+                <span className="grid size-8 place-items-center border-2 border-border bg-primary">
+                  <Icon className="size-4" aria-hidden="true" />
+                </span>
+                <span>
+                  <span className="block text-base font-extrabold leading-tight">{label}</span>
+                  <span className="block text-xs text-muted-foreground">{hint}</span>
+                </span>
+              </Link>
+            ))}
+          </nav>
+        </div>
+
+        <div className="space-y-2.5">
+          <h2 className="flex items-center gap-1.5 text-xl">
+            <Flame className="size-5 text-accent" aria-hidden="true" /> Popular searches
+          </h2>
+          <div className="flex flex-wrap gap-2">
+            {TRENDING_SEARCHES.slice(0, 8).map((query) => (
+              <button
+                key={query}
+                type="button"
+                onClick={() => onSelectQuery(query)}
+                className="min-h-11 border-2 border-border bg-card px-3.5 text-sm font-bold active:bg-primary"
+              >
+                {query}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="space-y-2.5">
+          <h2 className="text-xl">Popular courses</h2>
+          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
+            {POPULAR_COURSES.map((c) => (
+              <Link
+                key={c.name}
+                href={c.href}
+                className="w-28 shrink-0 border-2 border-border bg-card p-3 shadow-hard-sm"
+              >
+                <span className="block font-display text-xl uppercase tracking-wider">{c.name}</span>
+                <span className="block text-[11px] font-bold text-muted-foreground">{c.count}</span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
       <div className="hidden space-y-10 border-2 border-border bg-card p-6 shadow-hard sm:block sm:p-8">
