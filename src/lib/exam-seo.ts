@@ -166,8 +166,8 @@ export function examSeo(slug: string, exam: ExamDetail): ExamSeo {
           : `This list has question papers. Where an answer key exists it is listed as a separate paper marked "Answer key".`,
     },
     {
-      q: `Are these ${short} PDFs free and watermark-free?`,
-      a: `Yes. Every PDF is free and has been cleaned of other websites' watermarks, with a cover page from Notes & Papers.`,
+      q: `Are these ${short} PDFs free?`,
+      a: `Yes. Every PDF is free, with a cover page from Notes & Papers.`,
     },
   ];
 

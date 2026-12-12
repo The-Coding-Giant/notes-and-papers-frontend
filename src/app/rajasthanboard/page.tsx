@@ -39,7 +39,7 @@ const FAQS = [
   },
   {
     q: "Are the PDFs free?",
-    a: "Yes. Every PDF is free and has other websites' watermarks removed.",
+    a: "Yes. Every PDF is free to download.",
   },
 ];
 

@@ -139,7 +139,7 @@ function SupportChatWidget({ user, isPending }: { user: Me | null; isPending: bo
     {
       animation: "proud",
       badge: "Downloads",
-      title: "Clean Watermark-Free PDFs 📄",
+      title: "Free PDF Downloads 📄",
       speech:
         "Preview every paper in your browser before downloading. High-resolution and exam-ready.",
       tip: "My Downloads shows files you started downloading in this browser.",

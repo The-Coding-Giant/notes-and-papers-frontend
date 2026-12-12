@@ -126,7 +126,7 @@ export function DownloadManager({
     if (!downloaded) {
       timer1 = setTimeout(() => {
         setProgress(45);
-        setStatusMessage("Securing watermark-free academic copy...");
+        setStatusMessage("Preparing your PDF...");
       }, 700);
 
       timer2 = setTimeout(() => {

@@ -53,8 +53,8 @@ export default async function UniversitiesPage() {
           : "Rajasthan University (UNIRAJ) and Rajasthan Technical University (RTU Kota) at the moment.",
     },
     {
-      q: "Are the PDFs free and watermark-free?",
-      a: "Yes. Every PDF is free, cleaned of other websites' watermarks and carries a cover page from Notes & Papers.",
+      q: "Are the PDFs free?",
+      a: "Yes. Every PDF is free and carries a cover page from Notes & Papers.",
     },
   ];
 

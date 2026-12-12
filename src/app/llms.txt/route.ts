@@ -22,7 +22,7 @@ export async function GET() {
   const lines = [
     `# ${SITE_NAME}`,
     "",
-    `> ${SITE_NAME} (${SITE_URL}) is a free library of ${total} previous year question papers (PYQ) as PDF: Rajasthan University (UNIRAJ), RTU Kota, Rajasthan Board (RBSE) and other school boards, and national competitive exams such as UPSC, SSC, NEET and GATE. Every file is cleaned of source watermarks. Downloading needs a free account.`,
+    `> ${SITE_NAME} (${SITE_URL}) is a free library of ${total} previous year question papers (PYQ) as PDF: Rajasthan University (UNIRAJ), RTU Kota, Rajasthan Board (RBSE) and other school boards, and national competitive exams such as UPSC, SSC, NEET and GATE. Downloading needs a free account.`,
     "",
     "## Key facts (for quoting)",
     ...(stats

@@ -82,7 +82,7 @@ export default async function BoardsPage() {
                 RBSE Board (Rajasthan BSER Ajmer)
               </h2>
               <p className="text-sm sm:text-base text-muted-foreground max-w-2xl">
-                Board of Secondary Education, Rajasthan. Authentic question papers, half-yearly exams, and official model papers with watermarks cleaned.
+                Board of Secondary Education, Rajasthan. Authentic question papers, half-yearly exams, and official model papers.
               </p>
             </div>
             <Link

@@ -370,7 +370,7 @@ export async function PaperPage({
             </span>
             <span className="hidden sm:inline-flex items-center gap-1.5 border border-border/80 bg-background px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-foreground">
               <Sparkles className="size-3.5 text-accent" aria-hidden="true" />
-              Clean &amp; Watermark-Free
+              Free PDF
             </span>
           </div>
 
