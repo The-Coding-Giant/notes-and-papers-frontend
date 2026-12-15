@@ -9,7 +9,20 @@ import { PaperList } from "@/components/shared/paper-list";
 import { Button } from "@/components/ui/button";
 import type { PaperDetail, PaperSummary } from "@/lib/api/types";
 import { rememberDownload } from "@/lib/local-downloads";
+import { fetchPdfBlob, savePdf } from "@/lib/pdf-store";
 import { paperContext, paperHref, routes } from "@/lib/routes";
+
+/** Save a blob to the visitor's device through a temporary link. */
+function saveBlob(blob: Blob, name: string) {
+  const u = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = u;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 60_000);
+}
 
 export function DownloadManager({
   paper,
@@ -52,7 +65,10 @@ export function DownloadManager({
       }
 
       if (res.status === 429) {
-        throw new Error((await res.text()) || "You have reached the hourly download limit. Please try again later.");
+        throw new Error(
+          (await res.text()) ||
+            "You have reached the hourly download limit. Please try again later.",
+        );
       }
 
       if (res.status === 404) {
@@ -64,7 +80,15 @@ export function DownloadManager({
       if (res.ok && (res.headers.get("content-type") ?? "").includes("json")) {
         const { url, freeLeft } = (await res.json()) as { url: string; freeLeft: number | null };
         rememberDownload({ slug: paper.slug, title: paper.title, href: paperHref(paper) });
-        window.location.assign(url);
+        // Fetch the file here so a copy stays on this device (opened later from My downloads with no request). If the storage
+        // host does not allow that, the browser downloads the link as before.
+        const kept = await fetchPdfBlob(url);
+        if (kept) {
+          saveBlob(kept, `${paper.slug}.pdf`);
+          void savePdf(paper.slug, kept);
+        } else {
+          window.location.assign(url);
+        }
         setDownloaded(true);
         setProgress(100);
         setStatusMessage("Your download has started!");
@@ -95,6 +119,7 @@ export function DownloadManager({
       document.body.appendChild(a);
       a.click();
       a.remove();
+      void savePdf(paper.slug, blob);
 
       // Remember it in this browser (not on the server) so the visitor can find it again under "My downloads".
       rememberDownload({ slug: paper.slug, title: paper.title, href: paperHref(paper) });
