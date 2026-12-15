@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "@/components/shared/link";
-import { BookOpen, Flame, GraduationCap, History, Landmark, Search, Trophy } from "lucide-react";
+import { Atom, BookOpen, Briefcase, Calculator, ChevronRight, FlaskConical, Flame, Laptop, School, ScrollText, GraduationCap, History, Landmark, Search, Trophy } from "lucide-react";
 
 const TRENDING_SEARCHES = [
   "BCA 1st Year",
@@ -25,6 +25,17 @@ const MOBILE_BROWSE = [
   { href: "/rajasthanboard", label: "RBSE", hint: "Class 5 to 12 boards", Icon: BookOpen },
   { href: "/exams", label: "Other exams", hint: "REET, SSC, UPSC, police", Icon: Trophy },
 ];
+
+const COURSE_ICONS: Record<string, typeof Laptop> = {
+  BCA: Laptop,
+  "B.Sc": FlaskConical,
+  "B.Com": Calculator,
+  "B.A.": BookOpen,
+  "B.Ed": School,
+  "M.Com": Briefcase,
+  "M.Sc": Atom,
+  "M.A.": ScrollText,
+};
 
 const POPULAR_COURSES = [
   {
@@ -111,13 +122,13 @@ export function SearchSuggestionsHub({ onSelectQuery }: { onSelectQuery: (q: str
             <h2 className="flex items-center gap-1.5 text-sm font-bold uppercase tracking-wider text-muted-foreground">
               <History className="size-4" aria-hidden="true" /> Recent
             </h2>
-            <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
+            <div className="flex flex-wrap gap-2">
               {recentSearches.map((term) => (
                 <button
                   key={term}
                   type="button"
                   onClick={() => onSelectQuery(term)}
-                  className="min-h-11 shrink-0 border-2 border-border bg-background px-3.5 text-sm font-bold"
+                  className="min-h-11 min-w-0 max-w-full border-2 border-border bg-background px-3 py-1 text-start text-sm font-bold [overflow-wrap:anywhere]"
                 >
                   {term}
                 </button>
@@ -167,17 +178,28 @@ export function SearchSuggestionsHub({ onSelectQuery }: { onSelectQuery: (q: str
 
         <div className="space-y-2.5">
           <h2 className="text-xl">Popular courses</h2>
-          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
-            {POPULAR_COURSES.map((c) => (
-              <Link
-                key={c.name}
-                href={c.href}
-                className="w-28 shrink-0 border-2 border-border bg-card p-3 shadow-hard-sm"
-              >
-                <span className="block font-display text-xl uppercase tracking-wider">{c.name}</span>
-                <span className="block text-[11px] font-bold text-muted-foreground">{c.count}</span>
-              </Link>
-            ))}
+          <div className="space-y-2.5">
+            {POPULAR_COURSES.map((c) => {
+              const Icon = COURSE_ICONS[c.name] ?? GraduationCap;
+              return (
+                <Link
+                  key={c.name}
+                  href={c.href}
+                  className="flex min-h-16 items-center gap-3 border-2 border-border bg-card p-3 shadow-hard-sm active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
+                >
+                  <span className="grid size-10 shrink-0 place-items-center border-2 border-border bg-primary">
+                    <Icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-display text-xl uppercase leading-none tracking-wider">{c.name}</span>
+                    <span className="mt-1 block truncate text-xs text-muted-foreground">
+                      {c.label} · {c.count}
+                    </span>
+                  </span>
+                  <ChevronRight className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>

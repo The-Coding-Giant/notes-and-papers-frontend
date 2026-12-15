@@ -1,11 +1,13 @@
 import Link from "@/components/shared/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { CheckCircle2, Clock, Download, ShieldCheck, Sparkles } from "lucide-react";
+import { CheckCircle2, Clock, ShieldCheck, Sparkles } from "lucide-react";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { FaqAccordion } from "@/components/shared/faq-accordion";
 import { JsonLdScript } from "@/components/shared/json-ld";
 import { BookmarkButton } from "@/components/shared/bookmark-button";
 import { PaperList } from "@/components/shared/paper-list";
+import { PaperDownloadLink } from "@/components/shared/paper-download-link";
+import { PdfPreview } from "@/components/shared/pdf-preview";
 import { ReportDialog } from "@/components/shared/report-dialog";
 import { TrackOnMount } from "@/components/shared/tracker";
 import { getFallbackLatestPapers, getPaper, getPaperRedirect } from "@/lib/api/public";
@@ -89,7 +91,7 @@ export async function PaperPage({
     visibleCode && !halfYearly ? `Paper code: ${visibleCode}.` : "",
     p.language ? `Language: ${p.language}.` : "",
     p.pages ? `The PDF has ${p.pages} pages.` : "",
-    ready ? "It is free to download with a free account." : "A downloadable PDF is currently unavailable.",
+    ready ? "The PDF is free to download." : "A downloadable PDF is currently unavailable.",
   ]
     .filter(Boolean)
     .join(" ");
@@ -102,7 +104,7 @@ export async function PaperPage({
     {
       q: `Where can I download the ${m.h1}?`,
       a: ready
-        ? `Log in and use the download button on this page to get the ${topic} ${p.year ?? ""} PDF.`.replace(/\s+/g, " ")
+        ? `Use the download button on this page to get the ${topic} ${p.year ?? ""} PDF.`.replace(/\s+/g, " ")
         : "A downloadable PDF is currently unavailable on this page.",
     },
     {
@@ -122,7 +124,7 @@ export async function PaperPage({
       : []),
     {
       q: `Is this paper free?`,
-      a: ready ? "Reading this page is free, and downloading the PDF needs a free account." : "Reading this listing is free.",
+      a: ready ? "Reading this page and downloading the PDF are free. An account may be required to download." : "Reading this listing is free.",
     },
   ];
   if (p.article?.faqs?.length) faqs.unshift(...p.article.faqs);
@@ -227,11 +229,17 @@ export async function PaperPage({
             </p>
           )}
           {ready && (
-            <a href="#download" className="inline-block text-sm font-bold underline underline-offset-4 hover:no-underline">
-              Jump to the PDF download ↓
-            </a>
+            <div className="max-w-sm">
+              <PaperDownloadLink slug={slug} />
+            </div>
           )}
         </div>
+
+        {ready && (
+          <div className="hidden border-t border-border p-4 sm:block">
+            <PdfPreview slug={slug} title={m.h1} plain />
+          </div>
+        )}
 
         <div className="order-3 hidden sm:order-2 sm:block">{metadataDetails}</div>
         <details className="order-3 border border-border bg-card p-3 sm:hidden">
@@ -421,14 +429,7 @@ export async function PaperPage({
           {/* ACTION BUTTON GROUP */}
           <div className="flex flex-col gap-2.5 sm:min-w-[240px]">
             {ready ? (
-              <Link
-                href={routes.download(slug)}
-                prefetch={false}
-                className="inline-flex h-13 sm:h-14 w-full items-center justify-center gap-3 border-2 border-border bg-primary px-7 text-sm sm:text-base font-bold uppercase tracking-wider text-primary-foreground shadow-hard transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-hard-lg hover:bg-primary/95 active:translate-x-0.5 active:translate-y-0.5"
-              >
-                <Download className="size-5 shrink-0" aria-hidden="true" />
-                <span>Download PDF</span>
-              </Link>
+              <PaperDownloadLink slug={slug} />
             ) : (
               <div className="inline-flex h-13 sm:h-14 w-full items-center justify-center gap-2.5 border-2 border-border bg-muted px-7 text-xs sm:text-sm font-bold uppercase tracking-wide text-muted-foreground">
                 <Clock className="size-4.5 shrink-0" aria-hidden="true" />
@@ -436,9 +437,6 @@ export async function PaperPage({
               </div>
             )}
 
-            <p className="hidden text-center font-mono text-[11px] font-medium text-muted-foreground sm:block">
-              ⚡ Direct link · Free account
-            </p>
           </div>
         </div>
       </section>

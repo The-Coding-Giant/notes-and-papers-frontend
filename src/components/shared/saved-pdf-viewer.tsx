@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ExternalLink, X } from "lucide-react";
+import { PdfCanvasViewer } from "@/components/shared/pdf-canvas-viewer";
 import { getPdf } from "@/lib/pdf-store";
 
 /** A popup that shows a PDF saved on this device. The file comes from the browser's own storage: no request is made. */
@@ -15,6 +16,7 @@ export function SavedPdfViewer({
   onClose: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const [file, setFile] = useState<Blob | null>(null);
   const [url, setUrl] = useState<string | null>(null);
   const [missing, setMissing] = useState(false);
 
@@ -34,6 +36,7 @@ export function SavedPdfViewer({
         return;
       }
       made = URL.createObjectURL(blob);
+      setFile(blob);
       setUrl(made);
     });
     if (!d.open) d.showModal();
@@ -41,6 +44,7 @@ export function SavedPdfViewer({
       cancelled = true;
       if (made) URL.revokeObjectURL(made);
       setUrl(null);
+      setFile(null);
       setMissing(false);
     };
   }, [slug]);
@@ -78,12 +82,10 @@ export function SavedPdfViewer({
             <X className="size-4" aria-hidden="true" />
           </button>
         </div>
-        {url ? (
-          <iframe
-            title={title}
-            src={`${url}#view=FitH&navpanes=0`}
-            className="min-h-0 w-full flex-1 bg-white"
-          />
+        {file ? (
+          <div className="min-h-0 flex-1">
+            <PdfCanvasViewer blob={file} title={title} />
+          </div>
         ) : (
           <p className="p-6 text-sm text-muted-foreground">
             {missing ? "This file is no longer saved on this device." : "Opening…"}

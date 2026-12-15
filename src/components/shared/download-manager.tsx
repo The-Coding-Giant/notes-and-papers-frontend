@@ -5,6 +5,7 @@ import Link from "@/components/shared/link";
 import { ArrowLeft, Bot, FileCheck, Loader2, RefreshCw, Share2 } from "lucide-react";
 import { toast } from "sonner";
 import { LastDownloadPopup } from "@/components/shared/last-download-popup";
+import { SavedPdfViewer } from "@/components/shared/saved-pdf-viewer";
 import { PaperList } from "@/components/shared/paper-list";
 import { Button } from "@/components/ui/button";
 import type { PaperDetail, PaperSummary } from "@/lib/api/types";
@@ -38,6 +39,7 @@ export function DownloadManager({
   const [isDownloading, setIsDownloading] = useState(false);
   const [downloadError, setDownloadError] = useState<string | null>(null);
   const [popupOpen, setPopupOpen] = useState(false);
+  const [viewing, setViewing] = useState(false);
 
   // Revoke object URL on unmount
   useEffect(() => {
@@ -82,17 +84,20 @@ export function DownloadManager({
         rememberDownload({ slug: paper.slug, title: paper.title, href: paperHref(paper) });
         // Fetch the file here so a copy stays on this device (opened later from My downloads with no request). If the storage
         // host does not allow that, the browser downloads the link as before.
+        let shown = false;
         const kept = await fetchPdfBlob(url);
         if (kept) {
           saveBlob(kept, `${paper.slug}.pdf`);
-          void savePdf(paper.slug, kept);
+          // the copy kept on the device is shown straight away; if it could not be kept, the small "Downloaded" popup is used
+          if (await savePdf(paper.slug, kept)) shown = true;
         } else {
           window.location.assign(url);
         }
         setDownloaded(true);
         setProgress(100);
         setStatusMessage("Your download has started!");
-        setPopupOpen(true);
+        if (shown) setViewing(true);
+        else setPopupOpen(true);
         toast.success(
           freeLeft === null
             ? "Download started"
@@ -119,7 +124,7 @@ export function DownloadManager({
       document.body.appendChild(a);
       a.click();
       a.remove();
-      void savePdf(paper.slug, blob);
+      const kept = await savePdf(paper.slug, blob);
 
       // Remember it in this browser (not on the server) so the visitor can find it again under "My downloads".
       rememberDownload({ slug: paper.slug, title: paper.title, href: paperHref(paper) });
@@ -127,7 +132,8 @@ export function DownloadManager({
       setDownloaded(true);
       setProgress(100);
       setStatusMessage("Verified copy saved to your device!");
-      setPopupOpen(true);
+      if (kept) setViewing(true);
+      else setPopupOpen(true);
       const left = res.headers.get("x-free-downloads-left");
       toast.success(
         left === null
@@ -186,6 +192,11 @@ export function DownloadManager({
   return (
     <div className="space-y-8 sm:space-y-12">
       <LastDownloadPopup open={popupOpen} onClose={() => setPopupOpen(false)} />
+      <SavedPdfViewer
+        slug={viewing ? paper.slug : null}
+        title={paper.title}
+        onClose={() => setViewing(false)}
+      />
       {/* HEADER / STATUS CARD */}
       <section className="border border-border bg-card p-4 sm:border-2 sm:p-10 sm:shadow-hard">
         <div className="space-y-6">

@@ -3,6 +3,7 @@
 import Link from "@/components/shared/link";
 import { useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { BookOpen, FileText } from "lucide-react";
 import { track } from "@/lib/track";
 import { Button } from "@/components/ui/button";
 import { useSearch } from "@/hooks/use-catalog";
@@ -26,6 +27,8 @@ function toQuery(p: SearchQuery) {
   if (p.course) u.set("course", p.course);
   if (p.year) u.set("year", p.year);
   if (p.kind) u.set("kind", p.kind);
+  if (p.scope) u.set("scope", p.scope);
+  if (p.sort) u.set("sort", p.sort);
   if (p.page && p.page > 1) u.set("page", String(p.page));
   const s = u.toString();
   return s ? `/search?${s}` : "/search";
@@ -38,23 +41,30 @@ function toQuery(p: SearchQuery) {
 export function SearchView() {
   const sp = useSearchParams();
   const router = useRouter();
+  const q = (sp.get("q") ?? "").trim().slice(0, 120);
+  const selectedScope = sp.get("scope");
+  const notes = selectedScope === "notes" ||
+    (selectedScope !== "papers" && /\b(?:notes?|chapter)\b|नोट्स|अध्याय/i.test(q));
+  const latest = !notes && !q && sp.get("sort") === "latest";
   const params: SearchQuery = {
-    q: (sp.get("q") ?? "").trim().slice(0, 120),
-    course: sp.get("course") ?? "",
-    year: sp.get("year") ?? "",
-    kind: sp.get("kind") ?? "",
+    q,
+    course: notes ? "" : sp.get("course") ?? "",
+    year: notes ? "" : sp.get("year") ?? "",
+    kind: notes ? "" : sp.get("kind") ?? "",
+    scope: notes ? "notes" : selectedScope === "papers" ? "papers" : undefined,
+    sort: latest ? "latest" : undefined,
     page: parsePositiveInt(sp.get("page") ?? undefined),
     size: SIZE,
   };
-  const active = Boolean(params.q || params.course || params.year || params.kind);
-  const { data, isPending, isFetching, isError, error, refetch } = useSearch(params, active);
+  const active = Boolean(q || notes || latest || params.course || params.year || params.kind);
+  const { data, isPending, isFetching, isPlaceholderData, isError, error, refetch } = useSearch(params, active);
 
   const total = data?.total;
   useEffect(() => {
-    if (params.q && total !== undefined && params.page === 1)
+    if (params.q && total !== undefined && params.page === 1 && !isPlaceholderData)
       track("search", { query: params.q, meta: { results: total } });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [params.q, total]);
+  }, [params.q, total, isPlaceholderData]);
 
   const update = (patch: Partial<SearchQuery>) =>
     router.replace(toQuery({ ...params, page: 1, ...patch }), { scroll: false });
@@ -65,11 +75,29 @@ export function SearchView() {
         <p className="hidden eyebrow bg-accent px-2 py-0.5 text-accent-foreground sm:inline-block">
           Search archive
         </p>
-        <h1 className="text-3xl sm:text-5xl lg:text-6xl break-words leading-none">Search papers</h1>
+        <h1 className="text-3xl sm:text-5xl lg:text-6xl break-words leading-none">
+          {latest ? "Latest papers" : notes ? "Search notes" : "Search papers"}
+        </h1>
       </div>
-      <SearchBar key={params.q} defaultValue={params.q} />
+      <SearchBar key={params.q} defaultValue={params.q} scope={notes ? "notes" : params.scope} />
+      <nav aria-label="Search results type" className="grid grid-cols-2 gap-2 sm:inline-grid sm:grid-cols-[repeat(2,10rem)]">
+        {(["papers", "notes"] as const).map((scope) => {
+          const Icon = scope === "notes" ? BookOpen : FileText;
+          return (
+            <Link
+              key={scope}
+              href={toQuery({ q, scope, sort: scope === "papers" ? params.sort : undefined })}
+              aria-current={notes === (scope === "notes") ? "page" : undefined}
+              className="inline-flex min-h-12 items-center justify-center gap-2 border-2 border-border bg-card px-3 text-sm font-bold shadow-hard-sm aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground aria-[current=page]:shadow-hard"
+            >
+              <Icon className="size-4" aria-hidden="true" />
+              {scope === "notes" ? "Notes" : "Papers"}
+            </Link>
+          );
+        })}
+      </nav>
 
-      {data && (data.facets.courses.length > 0 || data.facets.years.length > 0) && (
+      {!notes && !isPlaceholderData && data && (data.facets.courses.length > 0 || data.facets.years.length > 0) && (
         <details
           className="border border-border bg-card p-3 sm:border-2 sm:p-5 w-full min-w-0"
           open={Boolean(params.course || params.year || params.kind)}
@@ -107,20 +135,29 @@ export function SearchView() {
 
       {!active ? (
         <SearchSuggestionsHub onSelectQuery={(query) => update({ q: query })} />
-      ) : isPending ? (
+      ) : isPending || isPlaceholderData ? (
         <div aria-busy="true" className="space-y-5">
-          <SearchProgress query={params.q} />
+          <SearchProgress key={toQuery(params)} query={params.q} />
           <PaperListSkeleton />
         </div>
       ) : isError && !data ? (
         <ErrorBox message={error.message} onRetry={() => void refetch()} />
-      ) : data && data.items.length === 0 ? (
+      ) : data && data.total === 0 ? (
         <div className="space-y-10">
           <EmptyState
             title={params.q ? `No results for "${params.q}"` : "No results"}
             description="Check the spelling, remove a filter, or browse by course instead."
-            action={{ href: routes.universities, label: "Browse courses" }}
+            action={notes ? { href: routes.notes, label: "Browse notes" } : { href: routes.universities, label: "Browse courses" }}
           />
+          {data.suggestions.length > 0 && (
+            <div className="flex flex-wrap gap-2">
+              {data.suggestions.map((suggestion) => (
+                <Link key={suggestion} href={toQuery({ ...params, q: suggestion, page: 1 })} className="min-h-11 border border-border bg-card p-2 text-sm font-bold">
+                  {suggestion}
+                </Link>
+              ))}
+            </div>
+          )}
           <SearchSuggestionsHub onSelectQuery={(query) => update({ q: query })} />
         </div>
       ) : data ? (
@@ -154,7 +191,18 @@ export function SearchView() {
               if (m) track("result_click", { paper_slug: m[1], query: params.q });
             }}
           >
-            <PaperList papers={data.items} />
+            {notes ? (
+              <ul className="space-y-2">
+                {data.notes?.map((note) => (
+                  <li key={note.slug}>
+                    <Link href={routes.note(note.slug)} className="block border border-border bg-card p-3 hover:bg-muted">
+                      <span className="block break-words font-bold">{note.title}</span>
+                      <span className="text-sm text-muted-foreground">Class {note.grade} · {note.subject}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : <PaperList papers={data.items} />}
           </div>
           <Pagination
             page={data.page}
