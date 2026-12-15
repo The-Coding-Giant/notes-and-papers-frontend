@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "@/components/shared/link";
 import { ArrowLeft, Bot, FileCheck, Loader2, RefreshCw, Share2 } from "lucide-react";
 import { toast } from "sonner";
-import { PdfPreview } from "@/components/shared/pdf-preview";
+import { LastDownloadPopup } from "@/components/shared/last-download-popup";
 import { PaperList } from "@/components/shared/paper-list";
 import { Button } from "@/components/ui/button";
 import type { PaperDetail, PaperSummary } from "@/lib/api/types";
@@ -24,6 +24,7 @@ export function DownloadManager({
   const [downloadedBlobUrl, setDownloadedBlobUrl] = useState<string | null>(null);
   const [isDownloading, setIsDownloading] = useState(false);
   const [downloadError, setDownloadError] = useState<string | null>(null);
+  const [popupOpen, setPopupOpen] = useState(false);
 
   // Revoke object URL on unmount
   useEffect(() => {
@@ -67,6 +68,7 @@ export function DownloadManager({
         setDownloaded(true);
         setProgress(100);
         setStatusMessage("Your download has started!");
+        setPopupOpen(true);
         toast.success(
           freeLeft === null
             ? "Download started"
@@ -100,6 +102,7 @@ export function DownloadManager({
       setDownloaded(true);
       setProgress(100);
       setStatusMessage("Verified copy saved to your device!");
+      setPopupOpen(true);
       const left = res.headers.get("x-free-downloads-left");
       toast.success(
         left === null
@@ -157,6 +160,7 @@ export function DownloadManager({
 
   return (
     <div className="space-y-8 sm:space-y-12">
+      <LastDownloadPopup open={popupOpen} onClose={() => setPopupOpen(false)} />
       {/* HEADER / STATUS CARD */}
       <section className="border border-border bg-card p-4 sm:border-2 sm:p-10 sm:shadow-hard">
         <div className="space-y-6">
@@ -287,37 +291,6 @@ export function DownloadManager({
           )}
         </div>
       </section>
-
-      {/* LIVE PREVIEW SECTION */}
-      {paper.file_available && (
-        <section aria-labelledby="live-preview-heading" className="space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-border pb-3">
-            <div className="space-y-1">
-              <p className="hidden eyebrow bg-accent px-2 py-0.5 text-accent-foreground font-bold tracking-wider shadow-hard-sm sm:inline-block">
-                Document Viewer
-              </p>
-              <h2
-                id="live-preview-heading"
-                className="text-3xl sm:text-4xl font-display uppercase tracking-wider"
-              >
-                Preview
-              </h2>
-            </div>
-            <p className="hidden text-sm text-muted-foreground font-medium sm:block">
-              Read or solve questions directly in your browser without leaving this page.
-            </p>
-          </div>
-
-          <PdfPreview
-            slug={paper.slug}
-            title={paper.title}
-            blobUrl={downloadedBlobUrl}
-            defaultOpen={false}
-            autoOpenBlob={false}
-            pages={paper.pages}
-          />
-        </section>
-      )}
 
       {/* SUGGESTIONS & RELATED EXPLORATION */}
       <section className="space-y-5 border-t-2 border-border pt-10">
