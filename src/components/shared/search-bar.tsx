@@ -36,6 +36,7 @@ function saveStoredRecents(recents: string[]) {
 }
 
 interface SearchBarProps {
+  scope?: "notes" | "papers";
   defaultValue?: string;
   size?: "md" | "lg";
   autoFocus?: boolean;
@@ -54,6 +55,7 @@ interface SearchBarProps {
  * - 200ms debounce with animated shimmer skeleton while typing/fetching
  */
 export function SearchBar({
+  scope,
   defaultValue = "",
   size = "md",
   autoFocus,
@@ -75,16 +77,16 @@ export function SearchBar({
 
   const { data, isFetching } = useQuery({
     queryKey: ["suggest", debounced],
-    enabled: open && debounced.length >= 2,
+    enabled: scope !== "notes" && open && debounced.length >= 2,
     staleTime: 300_000,
     queryFn: async ({ signal }) =>
       (await fetchSearch({ q: debounced, size: 1, suggest_only: 1 }, signal)).suggestions,
   });
 
   const suggestions = open && debounced.length >= 2 ? (data ?? []).slice(0, 6) : [];
-  const showShimmer = open && trimmed.length >= 2 && (isDebouncing || isFetching);
+  const showShimmer = scope !== "notes" && open && trimmed.length >= 2 && (isDebouncing || isFetching);
   const showRecents = open && trimmed.length === 0 && recents.length > 0;
-  const showEmptyNotice = open && !showShimmer && debounced.length >= 2 && suggestions.length === 0;
+  const showEmptyNotice = scope !== "notes" && open && !showShimmer && debounced.length >= 2 && suggestions.length === 0;
   const hasDropdownContent =
     showShimmer || suggestions.length > 0 || showEmptyNotice || showRecents;
 
@@ -145,7 +147,8 @@ export function SearchBar({
     if (!term) return;
     addRecent(term);
     setOpen(false);
-    router.push(routes.search(term));
+    const href = routes.search(term);
+    router.push(scope ? `${href}&scope=${scope}` : href);
   }
 
   return (
@@ -160,7 +163,7 @@ export function SearchBar({
       }}
     >
       <label htmlFor={`${listId}-input`} className="sr-only">
-        Search question papers
+        {scope === "notes" ? "Search chapter notes" : "Search question papers"}
       </label>
       <div className={cn("flex gap-2 sm:gap-3", stacked && "flex-col sm:flex-row")}>
         {/* Input Wrapper: Dropdown is relative to THIS box, never displaced by button on mobile */}
@@ -189,7 +192,7 @@ export function SearchBar({
               aria-controls={listId}
               aria-autocomplete="list"
               aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
-              placeholder="Subject, course or exam"
+              placeholder={scope === "notes" ? "Class, subject or chapter" : "Subject, course or exam"}
               value={value}
               onFocus={() => {
                 setOpen(true);

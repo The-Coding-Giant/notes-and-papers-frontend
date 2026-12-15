@@ -205,7 +205,7 @@ export default async function NotePage(props: PageProps<"/notes/[slug]">) {
           </p>
           <Link
             href="#download"
-            className="inline-block text-sm font-bold underline underline-offset-4"
+            className="inline-flex min-h-[44px] items-center text-sm font-bold underline underline-offset-4"
           >
             Jump to PDF
           </Link>

@@ -160,6 +160,7 @@ export interface FacetBucket {
 }
 
 export interface SearchResponse extends Paginated<PaperSummary> {
+  notes?: { slug: string; title: string; grade: number; subject: string }[];
   facets: { courses: FacetBucket[]; years: FacetBucket[]; kinds: FacetBucket[] };
   suggestions: string[];
 }

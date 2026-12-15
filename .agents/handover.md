@@ -1,3 +1,9 @@
+# Handover (2026-12-15, mobile usability)
+
+- Search has Papers and Notes views. The Notes view searches the bundled school chapters, and the Latest Papers shortcut loads the latest catalogue results.
+- Paper pages show the guest allowance through a same-origin, private endpoint and offer the inline PDF preview. Mobile support is accessible from the menu and the Contact page.
+- The mobile header and recent searches accommodate enlarged text. Slow searches show an activity indicator and browse links.
+
 # Handover (2026-12-11, mobile search)
 
 - The mobile bottom navigation has a Search tab that opens `/search`. Search has its own active state.

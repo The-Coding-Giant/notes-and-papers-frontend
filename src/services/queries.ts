@@ -38,45 +38,26 @@ async function getJson<T>(url: string, signal?: AbortSignal): Promise<T> {
     throw new DOMException("The user aborted a request.", "AbortError");
   }
 
-  const existing = inFlightRequests.get(url);
-  if (existing) {
-    if (signal) {
-      return new Promise<T>((resolve, reject) => {
-        const onAbort = () => reject(new DOMException("The user aborted a request.", "AbortError"));
-        signal.addEventListener("abort", onAbort, { once: true });
-        (existing as Promise<T>).then(
-          (val) => {
-            signal.removeEventListener("abort", onAbort);
-            resolve(val);
-          },
-          (err) => {
-            signal.removeEventListener("abort", onAbort);
-            reject(err);
-          },
-        );
-      });
-    }
-    return existing as Promise<T>;
-  }
-
-  const promise = (async () => {
-    try {
-      const res = await fetch(url, { headers: { Accept: "application/json" }, signal });
-      if (!res.ok) {
-        let message = "Something went wrong. Please try again.";
-        try {
-          message = ((await res.json()) as { error?: { message?: string } }).error?.message ?? message;
-        } catch {
-          /* non-JSON body */
-        }
-        throw new HttpError(res.status, message);
+  const request = async () => {
+    const res = await fetch(url, { headers: { Accept: "application/json" }, signal });
+    if (!res.ok) {
+      let message = "Something went wrong. Please try again.";
+      try {
+        message = ((await res.json()) as { error?: { message?: string } }).error?.message ?? message;
+      } catch {
+        /* non-JSON body */
       }
-      return (await res.json()) as T;
-    } finally {
-      inFlightRequests.delete(url);
+      throw new HttpError(res.status, message);
     }
-  })();
+    return (await res.json()) as T;
+  };
 
+  // A cancelled query and its replacement must have independent requests.
+  if (signal) return request();
+  const existing = inFlightRequests.get(url);
+  if (existing) return existing as Promise<T>;
+
+  const promise = request().finally(() => inFlightRequests.delete(url));
   inFlightRequests.set(url, promise);
   return promise;
 }
@@ -101,8 +82,30 @@ export interface SearchQuery {
   page?: number;
   size?: number;
   suggest_only?: number;
+  scope?: "notes" | "papers";
+  sort?: "latest";
 }
 
 /** GET /api/search */
-export const fetchSearch = (params: SearchQuery, signal?: AbortSignal) =>
-  getJson<SearchResponse>(`/api/search${qs({ ...params })}`, signal);
+export async function fetchSearch(params: SearchQuery, signal?: AbortSignal) {
+  const controller = new AbortController();
+  const cancel = () => controller.abort();
+  if (signal?.aborted) cancel();
+  signal?.addEventListener("abort", cancel, { once: true });
+  let timedOut = false;
+  const timer = setTimeout(() => {
+    timedOut = true;
+    cancel();
+  }, params.suggest_only ? 5000 : 20_000);
+  try {
+    return await getJson<SearchResponse>(`/api/search${qs({ ...params })}`, controller.signal);
+  } catch (error) {
+    if (timedOut && !signal?.aborted) {
+      throw new Error("Search is taking longer than expected. Try again or browse by course.");
+    }
+    throw error;
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener("abort", cancel);
+  }
+}

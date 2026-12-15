@@ -36,27 +36,28 @@ export async function SiteHeader() {
     { href: "/search", label: "Search Papers" },
     ...(flags.uploads ? [{ href: "/upload", label: "Upload" }] : []),
     { href: "/account", label: "My Account" },
+    { href: "/contact", label: "Help and support" },
   ];
   return (
     <header className="sticky top-0 z-50 border-b-2 border-border bg-background/95 backdrop-blur-md shadow-sm">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-2.5" aria-label={`${SITE_NAME} home`}>
+      <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-2 px-[12px] py-1 sm:gap-4 sm:px-6">
+        <Link href="/" className="flex min-w-0 items-center gap-2" aria-label={`${SITE_NAME} home`}>
           <Image
             src="/favicon/android-chrome-192x192.png"
             alt="Notes & Papers Logo"
             width={36}
             height={36}
             priority
-            className="size-8 shrink-0 border-2 border-border shadow-hard-sm sm:size-9"
+            className="size-[32px] shrink-0 border-2 border-border shadow-hard-sm sm:size-9"
           />
-          <span className="font-display text-base uppercase leading-[1.2] tracking-wide sm:text-xl">
+          <span className="min-w-0 break-words font-display text-sm uppercase leading-[1.15] tracking-wide sm:text-xl">
             Notes <span className="text-accent">&amp;</span> Papers
           </span>
         </Link>
 
         <NavLinks items={NAV} />
 
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <div className="hidden sm:block">
             <ThemeToggle />
           </div>
@@ -71,7 +72,7 @@ export async function SiteHeader() {
                 aria-label="Open menu"
                 className={cn(
                   buttonVariants({ variant: "outline", size: "icon" }),
-                  "cursor-pointer list-none",
+                  "size-[44px] cursor-pointer list-none",
                 )}
               >
                 <Menu className="size-5" aria-hidden="true" />
@@ -80,7 +81,7 @@ export async function SiteHeader() {
           >
             <nav
               aria-label="Mobile"
-              className="absolute right-0 top-14 max-h-[calc(100dvh-5.5rem)] w-64 max-w-[calc(100vw-1.5rem)] space-y-1 overflow-y-auto border-2 border-border bg-card p-2 shadow-hard"
+              className="absolute right-0 top-full mt-2 max-h-[65dvh] w-64 max-w-[calc(100vw-24px)] space-y-1 overflow-y-auto border-2 border-border bg-card p-2 shadow-hard"
             >
               <div className="border-b-2 border-border/60 pb-1 mb-1">
                 {RAJASTHAN_MOBILE.map((n) => (

@@ -32,7 +32,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
                 ) : (
                   <Link
                     href={it.path}
-                    className="flex items-center gap-1.5 whitespace-nowrap px-2 py-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                    className="flex min-h-[44px] min-w-[36px] items-center justify-center gap-1.5 whitespace-nowrap px-2 py-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:min-h-0 sm:min-w-0"
                   >
                     {i === 0 && <Home className="size-3.5" aria-hidden="true" />}
                     {i === 0 ? <span className="sr-only">{it.name}</span> : it.name}

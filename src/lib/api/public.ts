@@ -81,7 +81,7 @@ export interface ListParams {
 export const listPapers = (params: ListParams) =>
   apiFetch<Paginated<PaperSummary>>("/papers", {
     query: { ...params },
-    tags: ["papers-list"],
+    tags: params.sort === "latest" ? ["papers-list", tags.home] : ["papers-list"],
     revalidate: 86400,
   });
 
@@ -115,11 +115,12 @@ export interface SearchParams {
 }
 
 /** Dynamic for full search (logged by the API); suggestion-only autocomplete is cached for 5 minutes. */
-export const searchPapers = (params: SearchParams) => {
+export const searchPapers = (params: SearchParams, signal?: AbortSignal) => {
   const { suggestOnly, ...rest } = params;
   return apiFetch<SearchResponse>("/search", {
     query: { ...rest, ...(suggestOnly ? { suggest_only: 1 } : {}) },
     revalidate: suggestOnly ? 300 : false,
+    signal,
   });
 };
 

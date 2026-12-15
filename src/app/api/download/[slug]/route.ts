@@ -1,26 +1,10 @@
-import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { getAccessToken } from "@/lib/auth/session";
+import { DEFAULT_FREE_DOWNLOADS, FREE_COOKIE, freeDownloads, guestDownloadsUsed } from "@/lib/download-policy";
 import { API_URL } from "@/lib/env";
 
 /** How many papers a visitor may download before the site asks them to log in: the admin's setting (Settings -> Downloads before
  * login), read from the API and remembered for 30 s. If the API cannot be reached the last value (or 2) is used. */
-const DEFAULT_FREE_DOWNLOADS = 2;
-const FREE_COOKIE = "np_free";
-let policy = { at: 0, count: DEFAULT_FREE_DOWNLOADS };
-
-async function freeDownloads(): Promise<number> {
-  if (Date.now() - policy.at < 30_000) return policy.count;
-  try {
-    const r = await fetch(`${API_URL}/download-policy`, { cache: "no-store", signal: AbortSignal.timeout(4000) });
-    const j = r.ok ? ((await r.json()) as { free_count?: unknown }) : null;
-    if (j && typeof j.free_count === "number") policy = { at: Date.now(), count: j.free_count };
-    else policy = { ...policy, at: Date.now() };
-  } catch {
-    policy = { ...policy, at: Date.now() };
-  }
-  return policy.count;
-}
 
 /**
  * GET /api/download/<slug>
@@ -39,9 +23,8 @@ export async function GET(req: Request, ctx: { params: Promise<{ slug: string }>
   let used = 0;
   let freeTotal = 0;
   if (!token) {
-    freeTotal = await freeDownloads();
-    const store = await cookies();
-    used = Number.parseInt(store.get(FREE_COOKIE)?.value ?? "0", 10) || 0;
+    freeTotal = (await freeDownloads()) ?? DEFAULT_FREE_DOWNLOADS;
+    used = await guestDownloadsUsed();
     if (used >= freeTotal) return toLogin(req, slug);
   }
 

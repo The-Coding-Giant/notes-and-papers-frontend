@@ -59,6 +59,7 @@ export function useSearch(params: SearchQuery, enabled: boolean) {
     queryKey: ["search", params],
     queryFn: ({ signal }) => fetchSearch(params, signal),
     enabled,
+    retry: false,
     placeholderData: keepPreviousData, // keep showing the old results while the next page loads
     staleTime: 30_000,
   });

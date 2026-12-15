@@ -32,21 +32,21 @@ export function MobileTabBar() {
     >
       <ul className="grid grid-cols-5">
         {tabs.map(({ href, label, Icon, active }) => (
-          <li key={href}>
+          <li key={href} className="min-w-0">
             <Link
               href={href}
               aria-current={active ? "page" : undefined}
-              className="flex flex-col items-center gap-0.5 px-1 pb-1.5 pt-2 text-[11px] font-bold"
+              className="flex min-h-[48px] flex-col items-center gap-0.5 px-1 pb-1.5 pt-2 text-center text-[0.6875rem] font-bold"
             >
               <span
                 className={cn(
-                  "grid h-7 w-12 place-items-center border-2 border-transparent transition-colors",
+                  "grid h-7 w-full max-w-12 place-items-center border-2 border-transparent transition-colors",
                   active && "border-border bg-primary shadow-hard-xs",
                 )}
               >
                 <Icon className="size-[18px]" aria-hidden="true" />
               </span>
-              <span className={cn(active ? "text-foreground" : "text-muted-foreground")}>{label}</span>
+              <span className={cn("max-w-full [overflow-wrap:anywhere]", active ? "text-foreground" : "text-muted-foreground")}>{label}</span>
             </Link>
           </li>
         ))}

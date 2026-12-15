@@ -22,7 +22,7 @@ export function UserMenu() {
   const router = useRouter();
   const qc = useQueryClient();
 
-  if (isPending) return <span className="h-9 w-20 animate-pulse bg-muted" aria-hidden="true" />;
+  if (isPending) return <span className="h-9 w-[64px] animate-pulse bg-muted sm:w-20" aria-hidden="true" />;
 
   if (!me) {
     return (
@@ -31,7 +31,7 @@ export function UserMenu() {
           href="/login"
           className={cn(
             buttonVariants({ variant: "outline", size: "sm" }),
-            "h-10 px-3 text-xs font-bold uppercase tracking-wider sm:h-9",
+            "min-h-[44px] px-2 text-xs font-bold uppercase tracking-wider sm:min-h-0 sm:h-9 sm:px-3",
           )}
         >
           Log in
