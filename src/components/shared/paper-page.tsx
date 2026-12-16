@@ -1,5 +1,6 @@
 import Link from "@/components/shared/link";
 import { notFound, permanentRedirect } from "next/navigation";
+import { withoutStraySuffix } from "@/lib/stray-suffix";
 import { CheckCircle2, Clock, ShieldCheck, Sparkles } from "lucide-react";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { FaqAccordion } from "@/components/shared/faq-accordion";
@@ -50,6 +51,9 @@ export async function PaperPage({
   if (!p) {
     const moved = await getPaperRedirect(slug);
     if (moved) permanentRedirect(routes.paper(moved.new_slug));
+    const base = withoutStraySuffix(slug);
+    const real = base ? await getPaper(base).catch(() => null) : null;
+    if (real) permanentRedirect(paperHref(real));
     notFound();
   }
   const here = canonical === "paper" ? routes.paper(slug) : routes.examPaper(canonical.exam, slug);

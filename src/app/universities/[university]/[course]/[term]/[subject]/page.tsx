@@ -1,5 +1,6 @@
 import Link from "@/components/shared/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { withoutStraySuffix } from "@/lib/stray-suffix";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { EmptyState } from "@/components/shared/empty-state";
 import { FaqAccordion } from "@/components/shared/faq-accordion";
@@ -59,7 +60,13 @@ function byYear(papers: PaperSummary[]) {
 export default async function SubjectPage(props: Props) {
   const { university, course, term, subject } = await props.params;
   const s = await getSubject(university, course, term, subject);
-  if (!s) notFound();
+  if (!s) {
+    const base = withoutStraySuffix(subject);
+    if (base && (await getSubject(university, course, term, base).catch(() => null))) {
+      permanentRedirect(routes.subject(university, course, term, base));
+    }
+    notFound();
+  }
   const m = subjectMeta(s);
   const path = routes.subject(university, course, term, subject);
   const intro = subjectIntro(s);

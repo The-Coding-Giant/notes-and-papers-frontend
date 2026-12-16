@@ -1,5 +1,6 @@
 import { cache } from "react";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { withoutStraySuffix } from "@/lib/stray-suffix";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { FaqAccordion } from "@/components/shared/faq-accordion";
 import { JsonLdScript } from "@/components/shared/json-ld";
@@ -53,11 +54,20 @@ export async function RbseSubjectPageComponent({
   subjectSlug: string;
 }) {
   const result = await loadSubject(classSlug, subjectSlug);
-  if (!result) notFound();
+  if (!result) {
+    const base = withoutStraySuffix(subjectSlug);
+    if (base && (await loadSubject(classSlug, base).catch(() => null))) {
+      permanentRedirect(`/rajasthanboard/${classSlug}/${base}`);
+    }
+    notFound();
+  }
   const { data, range, formats, description } = result;
 
   // If no papers match and subject doesn't exist in definitions
   if (data.totalPapers === 0 && data.subjectMeta.category === "other" && data.subjectMeta.slug !== "other") {
+    const base = withoutStraySuffix(subjectSlug);
+    const real = base ? await loadSubject(classSlug, base).catch(() => null) : null;
+    if (real && real.data.totalPapers > 0) permanentRedirect(`/rajasthanboard/${classSlug}/${base}`);
     notFound();
   }
 

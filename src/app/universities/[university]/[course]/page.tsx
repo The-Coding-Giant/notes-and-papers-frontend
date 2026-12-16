@@ -1,6 +1,7 @@
 import Link from "@/components/shared/link";
 import { CalendarDays } from "lucide-react";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { withoutStraySuffix } from "@/lib/stray-suffix";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { EmptyState } from "@/components/shared/empty-state";
 import { InteractiveCardLink } from "@/components/shared/interactive-card";
@@ -102,7 +103,13 @@ function groupTermsBySystem(terms: TermSummary[], scheme: "annual" | "semester" 
 export default async function CoursePage(props: PageProps<"/universities/[university]/[course]">) {
   const { university, course } = await props.params;
   const c = await getCourse(university, course);
-  if (!c) notFound();
+  if (!c) {
+    const base = withoutStraySuffix(course);
+    if (base && (await getCourse(university, base).catch(() => null))) {
+      permanentRedirect(routes.course(university, base));
+    }
+    notFound();
+  }
   const m = courseMeta(c);
   const path = routes.course(university, course);
   const termGroups = groupTermsBySystem(c.terms, c.scheme);

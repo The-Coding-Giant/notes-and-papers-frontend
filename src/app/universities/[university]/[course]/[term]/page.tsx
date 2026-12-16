@@ -1,6 +1,7 @@
 import Link from "@/components/shared/link";
 import { BookOpen } from "lucide-react";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { withoutStraySuffix } from "@/lib/stray-suffix";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { EmptyState } from "@/components/shared/empty-state";
 import { InteractiveCardLink } from "@/components/shared/interactive-card";
@@ -48,7 +49,13 @@ export default async function TermPage(
 ) {
   const { university, course, term } = await props.params;
   const t = await getTerm(university, course, term);
-  if (!t) notFound();
+  if (!t) {
+    const base = withoutStraySuffix(term);
+    if (base && (await getTerm(university, course, base).catch(() => null))) {
+      permanentRedirect(routes.term(university, course, base));
+    }
+    notFound();
+  }
   const m = termMeta(t);
   const path = routes.term(university, course, term);
   const faqs = [
