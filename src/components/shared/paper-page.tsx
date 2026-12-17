@@ -8,7 +8,6 @@ import { JsonLdScript } from "@/components/shared/json-ld";
 import { BookmarkButton } from "@/components/shared/bookmark-button";
 import { PaperList } from "@/components/shared/paper-list";
 import { PaperDownloadLink } from "@/components/shared/paper-download-link";
-import { PdfPreview } from "@/components/shared/pdf-preview";
 import { ReportDialog } from "@/components/shared/report-dialog";
 import { TrackOnMount } from "@/components/shared/tracker";
 import { getFallbackLatestPapers, getPaper, getPaperRedirect } from "@/lib/api/public";
@@ -239,12 +238,6 @@ export async function PaperPage({
           )}
         </div>
 
-        {ready && (
-          <div className="hidden border-t border-border p-4 sm:block">
-            <PdfPreview slug={slug} title={m.h1} plain />
-          </div>
-        )}
-
         <div className="order-3 hidden sm:order-2 sm:block">{metadataDetails}</div>
         <details className="order-3 border border-border bg-card p-3 sm:hidden">
           <summary className="cursor-pointer py-2 text-sm font-bold">Paper details</summary>
@@ -355,7 +348,7 @@ export async function PaperPage({
         <details className="max-w-5xl border-b border-border pb-4">
           <summary className="cursor-pointer py-2">
             <h2 id="excerpt-heading" className="inline text-lg sm:text-2xl">
-              Paper preview
+              From the paper
             </h2>
           </summary>
           <blockquote

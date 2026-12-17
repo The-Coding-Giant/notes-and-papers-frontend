@@ -5,7 +5,6 @@ import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { JsonLdScript } from "@/components/shared/json-ld";
 import Link from "@/components/shared/link";
 import { NoteDownloadLink } from "@/components/shared/note-download-link";
-import { PdfPreview } from "@/components/shared/pdf-preview";
 import { NotesDirectory } from "@/components/shared/notes-directory";
 import { RbseCardGrid } from "@/components/shared/rbse-simple";
 import {
@@ -22,7 +21,6 @@ import {
   schoolSubjectName,
 } from "@/content/school-notes";
 import { getNote } from "@/lib/api/public";
-import { noteDownloadUrl } from "@/lib/api/urls";
 import { routes } from "@/lib/routes";
 import { absoluteUrl, articleLd, buildMetadata, collectionPageLd, itemListLd } from "@/lib/seo";
 
@@ -129,9 +127,6 @@ function NotePdf({ slug, title }: { slug: string; title: string }) {
           </h2>
         </div>
         <NoteDownloadLink slug={slug} title={title} />
-      </div>
-      <div className="p-3.5 sm:p-5">
-        <PdfPreview slug={`note-${slug}`} title={title} src={noteDownloadUrl(slug, true)} plain />
       </div>
     </section>
   );
