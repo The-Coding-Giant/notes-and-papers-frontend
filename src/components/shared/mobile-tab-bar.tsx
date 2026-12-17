@@ -24,7 +24,7 @@ export function MobileTabBar() {
     { href: "/downloads", label: "Downloads", Icon: Download, active: path === "/downloads" },
     { href: "/account", label: "Profile", Icon: User, active: startsWith(path, PROFILE_PREFIXES) },
   ];
-
+ 
   return (
     <nav
       aria-label="Mobile tabs"
