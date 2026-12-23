@@ -225,7 +225,7 @@ export async function ExamDetailView({ slug, page = 1 }: { slug: string; page?: 
               </h2>
               <p className="text-sm text-muted-foreground max-w-3xl">
                 Choose your specific academic stage below for dedicated subject archives, stream-wise
-                question papers (Science, Commerce, Arts), and official model question blueprints.
+                question papers (Science, Commerce, Arts), and model question blueprints.
               </p>
             </div>
 

@@ -2,12 +2,12 @@ import { CONTACT_EMAIL, INSTAGRAM_URL, SITE_NAME, SITE_URL, TELEGRAM_URL } from 
 
 const TODO = "TODO_OWNER_FILL_IN";
 
-export const OWNER_NAME = "TODO_OWNER_FILL_IN";
+export const OWNER_NAME = "Notes & Papers Team";
 export const PUBLISHER_LEGAL_NAME = "TODO_OWNER_FILL_IN";
 export const PUBLISHER_ADDRESS = "TODO_OWNER_FILL_IN";
 export const OWNER_EMAIL = "TODO_OWNER_FILL_IN";
-export const SUPPORT_RESPONSE_TIME = "TODO_OWNER_FILL_IN";
-export const TAKEDOWN_RESPONSE_TIME = "TODO_OWNER_FILL_IN";
+export const SUPPORT_RESPONSE_TIME = "2 working days";
+export const TAKEDOWN_RESPONSE_TIME = "3 working days";
 
 export function publicOwnerValue(value: string) {
   const text = value.trim();

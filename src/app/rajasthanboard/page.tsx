@@ -35,7 +35,7 @@ const FAQS = [
   },
   {
     q: "Which classes are covered?",
-    a: "Class 9, 10, 11 and 12, plus the official RBSE model papers. Board final papers, half-yearly papers and unit tests are included where they exist.",
+    a: "Class 9, 10, 11 and 12, plus the RBSE model papers. Board final papers, half-yearly papers and unit tests are included where they exist.",
   },
   {
     q: "Are the PDFs free?",

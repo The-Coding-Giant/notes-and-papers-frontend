@@ -15,7 +15,7 @@ export async function generateMetadata(props: PageProps<"/papers/[slug]/download
   const m = paperMeta(p);
   return buildMetadata({
     title: `Download ${m.title}`,
-    description: `Download verified PDF for ${m.title}. Clean, high quality question paper.`,
+    description: `Download the PDF of ${m.title}. Free question paper PDF.`,
     path: routes.download(slug),
     noindex: true,
   });

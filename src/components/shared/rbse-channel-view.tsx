@@ -612,7 +612,7 @@ export function RbseChannelView({
                     {c.shortTitle}
                   </h4>
                   <p className="text-xs text-muted-foreground mt-1">
-                    {c.paperCount} verified papers &amp; solutions
+                    {c.paperCount} papers &amp; solutions
                   </p>
                 </div>
                 <span className="inline-flex items-center gap-1 text-xs font-bold text-foreground mt-3 group-hover:translate-x-1 transition-transform">

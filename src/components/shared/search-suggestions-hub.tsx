@@ -213,7 +213,7 @@ export function SearchSuggestionsHub({ onSelectQuery }: { onSelectQuery: (q: str
             Suggested Searches &amp; Browse Shortcuts
           </h2>
           <p className="text-sm text-muted-foreground">
-            Click any popular term below to search immediately, or jump straight to verified
+            Click any popular term below to search immediately, or jump straight to
             university and exam vaults.
           </p>
         </div>

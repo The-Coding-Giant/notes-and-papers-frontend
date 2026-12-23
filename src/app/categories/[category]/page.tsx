@@ -25,7 +25,7 @@ export async function generateMetadata(props: PageProps<"/categories/[category]"
 
   return buildMetadata({
     title: `${domain.label} Question Papers & PYQs PDF Download`,
-    description: `Download authentic previous year question papers for ${domain.label}: ${domain.description}. Free PDF downloads with solutions.`,
+    description: `Download previous year question papers for ${domain.label}: ${domain.description}. Free PDF downloads with solutions.`,
     path: `/categories/${domain.id}`,
     keywords: [
       `${domain.label.toLowerCase()} question papers`,

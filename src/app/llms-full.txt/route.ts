@@ -32,7 +32,7 @@ export async function GET() {
     "## Rajasthan Board (RBSE)",
     `- Organisation: Board of Secondary Education, Rajasthan (BSER Ajmer). Front page: ${SITE_URL}${routes.rbse}`,
     "- Classes: 9, 10 (Secondary), 11 and 12 (Senior Secondary: Arts, Science, Commerce, Agriculture).",
-    "- Paper types: annual board papers, half-yearly papers, pre-board papers and official model papers.",
+    "- Paper types: annual board papers, half-yearly papers, pre-board papers and model papers.",
     `- By class and subject: ${SITE_URL}/rajasthanboard/{class-9|class-10|class-11|class-12|model-papers}/{subject}`,
     "",
     "## All exams and school boards",

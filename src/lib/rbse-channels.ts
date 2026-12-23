@@ -18,7 +18,7 @@ export const RBSE_CHANNELS: Record<string, RbseChannelMeta> = {
     title: "RBSE Class 10th Secondary Papers",
     shortTitle: "Class 10th Secondary",
     badge: "10th Board",
-    desc: "Board of Secondary Education Rajasthan (BSER) Class 10 Secondary previous year papers, official model papers, blueprints, and half-yearly examinations.",
+    desc: "Board of Secondary Education Rajasthan (BSER) Class 10 Secondary previous year papers, model papers, blueprints, and half-yearly examinations.",
     sectionNames: [
       "Class 10 - Final Papers",
       "Class 10 - Model Papers (Sample Papers)",
@@ -26,7 +26,7 @@ export const RBSE_CHANNELS: Record<string, RbseChannelMeta> = {
       "Class 10 - Unit-Test & Quarterly",
     ],
     seoTitle: "RBSE Class 10 Previous Year Question Papers PDF | Rajasthan Board 10th PYQ & Model Papers",
-    seoDesc: "Download free RBSE Class 10 previous year question papers PDF (2010-2026), official model papers, blueprints & half-yearly papers for Secondary exam prep.",
+    seoDesc: "Download free RBSE Class 10 previous year question papers PDF (2010-2026), model papers, blueprints & half-yearly papers for Secondary exam prep.",
     keywords: [
       "rbse class 10 question papers",
       "rbse 10th previous year papers pdf",
@@ -42,7 +42,7 @@ export const RBSE_CHANNELS: Record<string, RbseChannelMeta> = {
     title: "RBSE Class 12th Senior Secondary Papers",
     shortTitle: "Class 12th Sr. Secondary",
     badge: "12th Board",
-    desc: "Rajasthan Board Class 12th Senior Secondary papers for Science (PCM/PCB), Commerce & Arts streams. Board final archives, official model papers, and half-yearly exams.",
+    desc: "Rajasthan Board Class 12th Senior Secondary papers for Science (PCM/PCB), Commerce & Arts streams. Board final archives, model papers, and half-yearly exams.",
     sectionNames: [
       "Class 12 - Final Papers",
       "Class 12 - Model Papers (Sample Papers)",
@@ -50,7 +50,7 @@ export const RBSE_CHANNELS: Record<string, RbseChannelMeta> = {
       "Class 12 - Unit-Test & Quarterly",
     ],
     seoTitle: "RBSE Class 12 Previous Year Question Papers PDF | Science, Commerce & Arts (2010-2026)",
-    seoDesc: "Download free RBSE Class 12 question papers PDF for Science (PCM/PCB), Commerce & Arts streams. Board final papers, blueprints & official model papers.",
+    seoDesc: "Download free RBSE Class 12 question papers PDF for Science (PCM/PCB), Commerce & Arts streams. Board final papers, blueprints & model papers.",
     keywords: [
       "rbse class 12 question papers",
       "rbse 12th science previous papers",
@@ -101,22 +101,22 @@ export const RBSE_CHANNELS: Record<string, RbseChannelMeta> = {
   },
   "model-papers": {
     slug: "model-papers",
-    title: "RBSE Official Model Papers & Blueprints Vault",
-    shortTitle: "Official Model Papers",
+    title: "RBSE Model Papers & Blueprints",
+    shortTitle: "Model Papers",
     badge: "Sample Papers & Blueprints",
-    desc: "Official Board of Secondary Education Rajasthan (BSER Ajmer) model test papers, sample papers, and blueprint question sets with solutions for Class 10 & 12.",
+    desc: "Board of Secondary Education Rajasthan (BSER Ajmer) model test papers, sample papers, and blueprint question sets with solutions for Class 10 & 12.",
     sectionNames: [
       "Class 12 - Model Papers (Sample Papers)",
       "Class 10 - Model Papers (Sample Papers)",
     ],
     seoTitle: "RBSE Model Papers & Blueprints PDF | Rajasthan Board Sample Question Papers (Class 10 & 12)",
-    seoDesc: "Download official RBSE model question papers & blueprints for Class 10 and Class 12. Verified sample papers with marking schemes.",
+    seoDesc: "Download RBSE model question papers & blueprints for Class 10 and Class 12. Sample papers with marking schemes.",
     keywords: [
       "rbse model papers",
       "rajasthan board blueprint",
       "rbse class 10 model paper pdf",
       "rbse class 12 sample papers",
-      "bser ajmer official sample papers",
+      "bser ajmer sample papers",
     ],
   },
 };
@@ -135,7 +135,7 @@ export interface SubtypeGroup {
 
 export function cleanSubtypeName(name: string): string {
   if (name.includes("Final Papers")) return "Board Final Papers";
-  if (name.includes("Model Papers")) return "Official Model Papers";
+  if (name.includes("Model Papers")) return "Model Papers";
   if (name.includes("Pre-Board") || name.includes("Half-Yearly")) return "Half-Yearly & Pre-Board";
   if (name.includes("Unit-Test") || name.includes("Quarterly")) return "Unit Tests & Quarterly";
   return name.replace(/^Class \d+\s*-\s*/, "");
@@ -166,7 +166,7 @@ export const RBSE_SUBJECT_DEFINITIONS: RbseSubjectDef[] = [
     category: "core",
     streams: ["core", "arts"],
     keywords: ["social science", "social-science", "samajik vigyan", "samajik", "s-08", "ss-08", "904"],
-    desc: "RBSE Social Science previous year question papers, official model papers, blueprints, history, civics, and geography papers.",
+    desc: "RBSE Social Science previous year question papers, model papers, blueprints, history, civics, and geography papers.",
   },
   {
     slug: "political-science",
@@ -213,7 +213,7 @@ export const RBSE_SUBJECT_DEFINITIONS: RbseSubjectDef[] = [
     category: "core",
     streams: ["core", "science", "commerce"],
     keywords: ["mathematics", "maths", "ganit", "s-09", "ss-15", "903", "1104", "1125"],
-    desc: "RBSE Mathematics previous year question papers PDF, official BSER Ajmer model papers, blueprints & solved papers.",
+    desc: "RBSE Mathematics previous year question papers PDF, BSER Ajmer model papers, blueprints & solved papers.",
   },
   {
     slug: "physics",
@@ -222,7 +222,7 @@ export const RBSE_SUBJECT_DEFINITIONS: RbseSubjectDef[] = [
     category: "science",
     streams: ["science"],
     keywords: ["physics", "bhautik vigyan", "bhautik", "ss-40"],
-    desc: "RBSE Class 12 Physics previous papers PDF, blueprint, numerical patterns, and official board question papers.",
+    desc: "RBSE Class 12 Physics previous papers PDF, blueprint, numerical patterns, and board question papers.",
   },
   {
     slug: "chemistry",
@@ -231,7 +231,7 @@ export const RBSE_SUBJECT_DEFINITIONS: RbseSubjectDef[] = [
     category: "science",
     streams: ["science"],
     keywords: ["chemistry", "rasayan vigyan", "rasayan", "ss-41"],
-    desc: "RBSE Class 12 Chemistry board question papers, official sample papers, reactions and blueprint questions.",
+    desc: "RBSE Class 12 Chemistry board question papers, sample papers, reactions and blueprint questions.",
   },
   {
     slug: "biology",
@@ -249,7 +249,7 @@ export const RBSE_SUBJECT_DEFINITIONS: RbseSubjectDef[] = [
     category: "core",
     streams: ["core", "science"],
     keywords: ["science", "vigyan", "s-07", "ss-07", "905"],
-    desc: "RBSE Class 10 & 9 General Science question papers, official blueprints, and model test papers.",
+    desc: "RBSE Class 10 & 9 General Science question papers, blueprints, and model test papers.",
   },
   // 3. Commerce Stream
   {
@@ -268,7 +268,7 @@ export const RBSE_SUBJECT_DEFINITIONS: RbseSubjectDef[] = [
     category: "commerce",
     streams: ["commerce"],
     keywords: ["business studies", "vyavasay adhyayan", "vyavasay", "ss-31"],
-    desc: "RBSE Class 12 Business Studies question papers, case studies, and official sample blueprints.",
+    desc: "RBSE Class 12 Business Studies question papers, case studies, and sample blueprints.",
   },
   {
     slug: "economics",
@@ -380,7 +380,7 @@ export const RBSE_SUBJECT_DEFINITIONS: RbseSubjectDef[] = [
     category: "language",
     streams: ["core", "language", "arts"],
     keywords: ["english", "angreji", "s-02", "ss-02", "ss-20", "902", "1002"],
-    desc: "RBSE English Compulsory & English Literature previous papers, grammar sets, and official sample papers.",
+    desc: "RBSE English Compulsory & English Literature previous papers, grammar sets, and sample papers.",
   },
   {
     slug: "sanskrit",
@@ -398,7 +398,7 @@ export const RBSE_SUBJECT_DEFINITIONS: RbseSubjectDef[] = [
     category: "language",
     streams: ["language", "arts"],
     keywords: ["urdu", "s-72", "ss-22"],
-    desc: "RBSE Urdu previous year board question papers and official sample papers.",
+    desc: "RBSE Urdu previous year board question papers and sample papers.",
   },
   {
     slug: "punjabi",
@@ -407,7 +407,7 @@ export const RBSE_SUBJECT_DEFINITIONS: RbseSubjectDef[] = [
     category: "language",
     streams: ["language", "arts"],
     keywords: ["punjabi", "s-75", "ss-25"],
-    desc: "RBSE Punjabi board question papers and official model papers.",
+    desc: "RBSE Punjabi board question papers and model papers.",
   },
   {
     slug: "gujarati",
@@ -490,7 +490,7 @@ export function getRbseSubjectBySlug(slug: string): RbseSubjectDef {
     category: "other",
     streams: ["core"],
     keywords: [],
-    desc: `RBSE ${titleCased} previous year question papers, official model papers, blueprints & exam guides.`,
+    desc: `RBSE ${titleCased} previous year question papers, model papers, blueprints & exam guides.`,
   };
 }
 

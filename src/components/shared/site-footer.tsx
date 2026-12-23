@@ -167,6 +167,10 @@ export async function SiteFooter() {
         <p className="mx-auto max-w-7xl text-center text-xs font-medium text-muted-foreground sm:text-left">
           © {new Date().getFullYear()} {SITE_NAME}. All rights reserved.
         </p>
+        <p className="mx-auto mt-1 max-w-7xl text-center text-xs text-muted-foreground sm:text-left">
+          {SITE_NAME} is an independent student resource. It is not affiliated with or endorsed by any education board,
+          university or exam body. Question papers belong to their respective owners.
+        </p>
       </div>
     </footer>
   );

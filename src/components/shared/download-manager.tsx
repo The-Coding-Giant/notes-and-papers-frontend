@@ -19,7 +19,7 @@ export function DownloadManager({
   suggestedPapers?: PaperSummary[];
 }) {
   const [progress, setProgress] = useState(15);
-  const [statusMessage, setStatusMessage] = useState("Connecting to academic vault...");
+  const [statusMessage, setStatusMessage] = useState("Connecting...");
   const [downloaded, setDownloaded] = useState(false);
   const [downloadedBlobUrl, setDownloadedBlobUrl] = useState<string | null>(null);
   const [isDownloading, setIsDownloading] = useState(false);
@@ -104,7 +104,7 @@ export function DownloadManager({
 
       setDownloaded(true);
       setProgress(100);
-      setStatusMessage("Verified copy saved to your device!");
+      setStatusMessage("Saved to your device!");
       setPopupOpen(true);
       const left = res.headers.get("x-free-downloads-left");
       toast.success(
@@ -173,7 +173,7 @@ export function DownloadManager({
               {downloaded ? "Download started" : "Preparing PDF"}
             </span>
             <span className="hidden text-xs font-bold uppercase tracking-wider text-muted-foreground sm:inline">
-              Official Vault Repository
+              Free PDF
             </span>
           </div>
 

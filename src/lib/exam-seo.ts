@@ -33,7 +33,7 @@ const PROFILES: Record<string, Profile> = {
     ],
     intro: [
       "The Board of Secondary Education, Rajasthan (RBSE / BSER Ajmer) conducts annual examinations for Class 9, Class 10 (Secondary), Class 11, and Class 12 (Senior Secondary across Arts, Science, and Commerce).",
-      "Practicing authentic RBSE previous year question papers, half-yearly test papers, and model papers helps Rajasthan students master the exam blueprint, time management, and repeated question patterns for top scores.",
+      "Practicing RBSE previous year question papers, half-yearly test papers, and model papers helps Rajasthan students master the exam blueprint, time management, and repeated question patterns for top scores.",
     ],
   },
   "uni-cbseboardonline": {

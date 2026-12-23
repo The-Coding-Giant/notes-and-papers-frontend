@@ -371,7 +371,7 @@ export async function PaperPage({
           <div className="flex flex-wrap items-center gap-2">
             <span className="hidden sm:inline-flex items-center gap-1.5 border-2 border-border bg-primary px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-primary-foreground shadow-hard-sm">
               <ShieldCheck className="size-3.5" aria-hidden="true" />
-              Verified Vault Copy
+              Question paper PDF
             </span>
             <span className="hidden sm:inline-flex items-center gap-1.5 border border-border/80 bg-background px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-foreground">
               <Sparkles className="size-3.5 text-accent" aria-hidden="true" />
@@ -401,7 +401,7 @@ export async function PaperPage({
               </div>
               <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
                 {ready
-                  ? "Complete official question paper. Cleaned, formatted and optimized for fast mobile reading or high-quality printing."
+                  ? "The complete question paper as a PDF, ready to read on your phone or print."
                   : "This listing contains paper details. A downloadable PDF is currently unavailable."}
               </p>
             </div>

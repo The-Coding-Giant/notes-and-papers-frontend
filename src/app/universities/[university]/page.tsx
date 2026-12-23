@@ -44,7 +44,7 @@ export async function generateMetadata(props: PageProps<"/universities/[universi
 
   return buildMetadata({
     title: `${titleDisplay} - All Courses`,
-    description: `Download authentic ${name} (${isRU ? "UNIRAJ / UOR Jaipur" : isRTU ? "RTU Kota" : name}) previous year question papers for all courses${
+    description: `Download ${name} (${isRU ? "UNIRAJ / UOR Jaipur" : isRTU ? "RTU Kota" : name}) previous year question papers for all courses${
       u
         ? `: ${u.courses
             .slice(0, 6)

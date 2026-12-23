@@ -143,7 +143,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   "Notes & Papers Academic Vault",
                 ],
                 description:
-                  "Free previous year question papers for Rajasthan University (UNIRAJ), RTU, school boards & competitive exams. Download authentic PYQ PDFs free.",
+                  "Free previous year question papers for Rajasthan University (UNIRAJ), RTU, school boards & competitive exams. Download PYQ PDFs free.",
                 publisher: publisherLd(),
                 potentialAction: {
                   "@type": "SearchAction",
