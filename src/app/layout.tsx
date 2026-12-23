@@ -103,6 +103,7 @@ export const viewport: Viewport = {
 
 import { RouteProgressBar } from "@/components/shared/route-progress-bar";
 import { Suspense } from "react";
+import Script from "next/script";
 
 /** Ezoic ads are on unless NEXT_PUBLIC_EZOIC=off (a quick way to switch them off without changing code). */
 const EZOIC_ON = process.env.NEXT_PUBLIC_EZOIC !== "off";
@@ -119,8 +120,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Ezoic (ads), JavaScript integration. These must be the first things in <head>; the consent scripts come first. */}
         {EZOIC_ON && (
           <>
-            <script data-cfasync="false" src="https://cmp.gatekeeperconsent.com/min.js" />
-            <script data-cfasync="false" src="https://the.gatekeeperconsent.com/cmp.min.js" />
+            <Script id="ezoic-cmp" src="https://cmp.gatekeeperconsent.com/min.js" strategy="beforeInteractive" data-cfasync="false" />
+            <Script id="ezoic-cmp-2" src="https://the.gatekeeperconsent.com/cmp.min.js" strategy="beforeInteractive" data-cfasync="false" />
             <script async src="//www.ezojs.com/ezoic/sa.min.js" />
             <script
               dangerouslySetInnerHTML={{
