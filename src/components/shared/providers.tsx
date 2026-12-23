@@ -7,6 +7,7 @@ import { Toaster } from "sonner";
 import { getQueryClient } from "@/lib/query-client";
 import { PageViewTracker } from "./tracker";
 import { Clarity } from "./clarity";
+import { GoogleTagManager } from "@/components/shared/google-tag-manager";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(getQueryClient);
@@ -16,6 +17,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
         {children}
         <PageViewTracker />
         <Clarity />
+        <GoogleTagManager />
         <Toaster
           closeButton
           position="top-center"
