@@ -65,6 +65,9 @@ export interface PaperDetail extends PaperSummary {
   pdf_size_bytes: number | null;
   /** Our own stored copy exists: the PDF can be previewed and downloaded. */
   file_available: boolean;
+  /** Where the paper was first published (site name and home page). */
+  source_site?: string | null;
+  source_url?: string | null;
   content_excerpt: string | null;
   rights_status: RightsStatus;
   pages: number | null;
