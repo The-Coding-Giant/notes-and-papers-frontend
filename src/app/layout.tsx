@@ -103,10 +103,6 @@ export const viewport: Viewport = {
 
 import { RouteProgressBar } from "@/components/shared/route-progress-bar";
 import { Suspense } from "react";
-import Script from "next/script";
-
-/** Ezoic ads are on unless NEXT_PUBLIC_EZOIC=off (a quick way to switch them off without changing code). */
-const EZOIC_ON = process.env.NEXT_PUBLIC_EZOIC !== "off";
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -117,20 +113,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${display.variable} ${body.variable} ${mono.variable} h-full antialiased`}
     >
       <head>
-        {/* Ezoic (ads), JavaScript integration. These must be the first things in <head>; the consent scripts come first. */}
-        {EZOIC_ON && (
-          <>
-            <Script id="ezoic-cmp" src="https://cmp.gatekeeperconsent.com/min.js" strategy="beforeInteractive" data-cfasync="false" />
-            <Script id="ezoic-cmp-2" src="https://the.gatekeeperconsent.com/cmp.min.js" strategy="beforeInteractive" data-cfasync="false" />
-            <script async src="//www.ezojs.com/ezoic/sa.min.js" />
-            <script
-              dangerouslySetInnerHTML={{
-                __html: "window.ezstandalone=window.ezstandalone||{};ezstandalone.cmd=ezstandalone.cmd||[];",
-              }}
-            />
-            <script src="//ezoicanalytics.com/analytics.js" />
-          </>
-        )}
         <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
         <link rel="icon" type="image/x-icon" sizes="48x48" href="/favicon.ico" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
