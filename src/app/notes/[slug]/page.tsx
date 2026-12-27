@@ -112,7 +112,7 @@ function ClassNotes({ schoolClass }: { schoolClass: (typeof schoolClasses)[numbe
   );
 }
 
-function NotePdf({ slug, title }: { slug: string; title: string }) {
+function NotePdf({ slug, title, href }: { slug: string; title: string; href?: string }) {
   return (
     <section
       id="download"
@@ -126,7 +126,7 @@ function NotePdf({ slug, title }: { slug: string; title: string }) {
             Chapter PDF
           </h2>
         </div>
-        <NoteDownloadLink slug={slug} title={title} />
+        <NoteDownloadLink slug={slug} title={title} href={href} />
       </div>
     </section>
   );
@@ -143,6 +143,8 @@ export default async function NotePage(props: PageProps<"/notes/[slug]">) {
     const path = routes.note(chapter.slug);
     const description = schoolChapterDescription(chapter);
     const fullTitle = `Class ${chapter.grade} ${subject}: ${chapter.title}`;
+    const hindi = chapter.language === "hi-IN";
+    const practiceLabel = hindi ? "अभ्यास के प्रश्न" : "Check your understanding";
     const subjectPath = routes.schoolSubject(chapter.grade, chapter.subject);
     const article = articleLd({
       ...chapter,
@@ -198,17 +200,22 @@ export default async function NotePage(props: PageProps<"/notes/[slug]">) {
             </Link>
             {chapter.book && ` · ${chapter.book}`}
           </p>
-          <Link
-            href="#download"
-            className="inline-flex min-h-[44px] items-center text-sm font-bold underline underline-offset-4"
-          >
-            Jump to PDF
-          </Link>
+          <p lang={chapter.language} className="max-w-3xl text-base leading-relaxed sm:text-xl">
+            {chapter.description}
+          </p>
+          <div className="flex flex-wrap gap-x-5 text-sm font-bold">
+            <Link href="#practice" className="inline-flex min-h-11 items-center underline underline-offset-4">
+              {hindi ? "अभ्यास करें" : "Try the questions"}
+            </Link>
+            <Link href="#download" className="inline-flex min-h-11 items-center underline underline-offset-4">
+              {hindi ? "पीडीएफ डाउनलोड करें" : "Jump to PDF"}
+            </Link>
+          </div>
         </header>
 
         {chapter.sections.length > 2 && (
           <details className="max-w-5xl border-2 border-border bg-card p-4 shadow-hard-sm">
-            <summary className="cursor-pointer font-bold">On this page</summary>
+            <summary className="cursor-pointer font-bold">{hindi ? "इस पाठ में" : "On this page"}</summary>
             <ol className="mt-3 grid list-inside list-decimal gap-2 text-sm sm:grid-cols-2">
               {chapter.sections.map(({ id, heading }) => (
                 <li key={id}>
@@ -225,8 +232,8 @@ export default async function NotePage(props: PageProps<"/notes/[slug]">) {
           </details>
         )}
 
-        <div lang={chapter.language} className="max-w-5xl space-y-8 leading-relaxed sm:text-lg">
-          {chapter.sections.map(({ id, heading, html }) => (
+        <div lang={chapter.language} className="max-w-3xl space-y-8 leading-relaxed [overflow-wrap:anywhere] sm:text-lg">
+          {chapter.sections.map(({ id, heading, body }) => (
             <section
               key={id}
               aria-labelledby={id}
@@ -235,15 +242,33 @@ export default async function NotePage(props: PageProps<"/notes/[slug]">) {
               <h2 id={id} tabIndex={-1} className="scroll-mt-24 break-words text-xl sm:text-3xl">
                 {heading}
               </h2>
-              {/* The import keeps only allowed structural markup. */}
-              <div
-                className="min-w-0 space-y-3 [overflow-wrap:break-word] [&_blockquote]:border-l-2 [&_blockquote]:pl-4 [&_h3]:mt-4 [&_h3]:font-bold [&_h4]:font-semibold [&_li]:ml-5 [&_ol>li]:list-decimal [&_ul>li]:list-disc [&_table]:block [&_table]:max-w-full [&_table]:overflow-x-auto [&_table]:text-sm sm:[&_table]:text-base [&_td]:min-w-[6.5rem] [&_td]:border [&_td]:p-2 [&_td]:align-top [&_td]:[overflow-wrap:normal] [&_th]:min-w-[6.5rem] [&_th]:border [&_th]:bg-muted [&_th]:p-2 [&_th]:text-left"
-                dangerouslySetInnerHTML={{ __html: html }}
-              />
+              {body.split(/\n+/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
             </section>
           ))}
+          <section aria-labelledby="practice" className="space-y-4">
+            <h2 id="practice" className="scroll-mt-24 text-xl sm:text-3xl">{practiceLabel}</h2>
+            {chapter.practice.map(({ q, a }, index) => (
+              <div key={q} className="border-2 border-border bg-card p-4 shadow-hard-sm">
+                <p className="font-semibold">{index + 1}. {q}</p>
+                <details className="mt-2">
+                  <summary className="cursor-pointer py-3 text-sm font-bold text-link">
+                    {hindi ? "उत्तर और व्याख्या" : "Answer and explanation"}
+                  </summary>
+                  <p className="whitespace-pre-line border-t border-border/40 pt-3">{a}</p>
+                </details>
+              </div>
+            ))}
+          </section>
         </div>
-        <NotePdf slug={slug} title={fullTitle} />
+        <NotePdf slug={slug} title={fullTitle} href={routes.schoolPdf(slug, chapter.dateModified)} />
+        <footer className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
+          <p>Notes &amp; Papers · AI-assisted revision notes · Updated {chapter.dateModified}</p>
+          <p>
+            The earlier edition referenced{" "}
+            <a href={chapter.previousSourceUrl} rel="noopener noreferrer" className="text-link underline">Nextoper</a>.
+            {" "}<Link href={routes.contact} className="text-link underline">Suggest a correction</Link>
+          </p>
+        </footer>
       </article>
     );
   }

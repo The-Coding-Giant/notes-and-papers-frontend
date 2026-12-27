@@ -5,7 +5,7 @@ const TODO = "TODO_OWNER_FILL_IN";
 export const OWNER_NAME = "Notes & Papers Team";
 export const PUBLISHER_LEGAL_NAME = "Notes & Papers";
 export const PUBLISHER_ADDRESS = "Jaipur, Rajasthan";
-export const OWNER_EMAIL = "thecodinggiant@gmail.com";
+export const OWNER_EMAIL = "contact@notesandpapers.in";
 export const SUPPORT_RESPONSE_TIME = "2 working days";
 export const TAKEDOWN_RESPONSE_TIME = "3 working days";
 

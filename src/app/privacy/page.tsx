@@ -11,7 +11,7 @@ export const metadata = buildMetadata({
 });
 
 export default function PrivacyPage() {
-  const email = CONTACT_EMAIL || "thecodinggiant@gmail.com";
+  const email = CONTACT_EMAIL || "contact@notesandpapers.in";
   return (
     <ProsePage title="Privacy Policy" path="/privacy" intro="Last updated: December 2026.">
       <p>

@@ -1,3 +1,4 @@
+import { HubIntro } from "@/components/shared/hub-intro";
 import Link from "@/components/shared/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { withoutStraySuffix } from "@/lib/stray-suffix";
@@ -141,6 +142,8 @@ export default async function SubjectPage(props: Props) {
           </section>
         ))
       )}
+
+      <HubIntro path={path} />
 
       <section aria-labelledby="faq-heading" className="space-y-3">
         <h2 id="faq-heading" className="text-3xl sm:text-4xl">

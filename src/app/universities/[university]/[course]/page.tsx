@@ -1,3 +1,4 @@
+import { HubIntro } from "@/components/shared/hub-intro";
 import Link from "@/components/shared/link";
 import { CalendarDays } from "lucide-react";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -254,6 +255,8 @@ export default async function CoursePage(props: PageProps<"/universities/[univer
           </section>
         </div>
       )}
+
+      <HubIntro path={path} />
 
       <section aria-labelledby="course-faq" className="max-w-4xl space-y-4">
         <h2 id="course-faq" className="text-2xl sm:text-3xl">

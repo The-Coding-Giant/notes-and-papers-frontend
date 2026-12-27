@@ -499,3 +499,16 @@ export interface AdminChatUnreadCount {
   unread_conversations: number;
   unread_messages: number;
 }
+
+export interface UpdateItem {
+  title: string;
+  source: string;
+  url: string;
+  published: string;
+}
+
+export interface UpdateTopic {
+  key: string;
+  label: string;
+  items: UpdateItem[];
+}

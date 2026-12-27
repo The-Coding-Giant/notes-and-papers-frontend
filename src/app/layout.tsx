@@ -140,7 +140,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 alternateName: [
                   "Notes and Papers",
                   "NotesAndPapers",
-                  "Notes & Papers Academic Vault",
                 ],
                 description:
                   "Free previous year question papers for Rajasthan University (UNIRAJ), RTU, school boards & competitive exams. Download PYQ PDFs free.",

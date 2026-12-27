@@ -7,7 +7,7 @@ import { noteDownloadUrl } from "@/lib/api/urls";
 import { rememberDownload } from "@/lib/local-downloads";
 import { routes } from "@/lib/routes";
 
-export function NoteDownloadLink({ slug, title }: { slug: string; title: string }) {
+export function NoteDownloadLink({ slug, title, href }: { slug: string; title: string; href?: string }) {
   const [popupOpen, setPopupOpen] = useState(false);
   function remember() {
     rememberDownload({ slug: `note:${slug}`, title, href: routes.note(slug) });
@@ -17,7 +17,8 @@ export function NoteDownloadLink({ slug, title }: { slug: string; title: string 
   return (
     <>
       <a
-        href={noteDownloadUrl(slug)}
+        href={href ?? noteDownloadUrl(slug)}
+        download={href ? `${slug}.pdf` : undefined}
         onClick={remember}
         className="inline-flex min-h-12 items-center justify-center gap-2 border-2 border-border bg-primary px-6 text-sm font-bold uppercase tracking-wider text-primary-foreground shadow-hard-sm hover:shadow-hard"
       >

@@ -33,7 +33,9 @@ interface ChapterContent {
   language: string;
   datePublished: string;
   dateModified: string;
-  sections: { id: string; heading: string; html: string }[];
+  sections: { id: string; heading: string; body: string }[];
+  practice: { q: string; a: string }[];
+  previousSourceUrl: string;
 }
 
 export interface SchoolNote extends ChapterContent {
@@ -104,20 +106,9 @@ export function schoolClassDescription(schoolClass: (typeof schoolClasses)[numbe
 }
 
 export function schoolChapterTopics(chapter: SchoolNote) {
-  const topics = chapter.sections
-    .flatMap(({ html }) => [...html.matchAll(/<h3>([^<]+)<\/h3>/g)].map(([, title]) => title))
-    .map((title) => title.replaceAll("&amp;", "&"))
-    .filter((title) => !/^\W*(?:question|answer|example|q\d+|chapter)\b/i.test(title))
-    .filter((title) => title.length <= 40);
-  return [...new Set(topics)].slice(0, 5);
+  return chapter.sections.map(({ heading }) => heading);
 }
 
 export function schoolChapterDescription(chapter: SchoolNote) {
-  const topics = schoolChapterTopics(chapter).slice(0, 2);
-  if (topics.length === 0) return chapter.description;
-  const context =
-    chapter.language === "hi-IN"
-      ? `कक्षा ${chapter.grade} के लिए ${chapter.title} के नोट्स। `
-      : `Class ${chapter.grade} ${schoolSubjectName(chapter.subject)} notes for ${chapter.title}. `;
-  return clip(context + topics.join(", ") + ".", 155);
+  return clip(chapter.description, 155);
 }

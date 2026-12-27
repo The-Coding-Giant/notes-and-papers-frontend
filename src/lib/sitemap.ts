@@ -23,6 +23,7 @@ export const STATIC_PATHS = [
   "/rajasthanboard/model-papers",
   routes.categories,
   routes.exams,
+  routes.updates,
   routes.notes,
   ...schoolClasses.flatMap(({ grade, subjects }) => [
     routes.schoolNotes(grade),

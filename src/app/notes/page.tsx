@@ -4,7 +4,7 @@ import { JsonLdScript } from "@/components/shared/json-ld";
 import { NoteCards } from "@/components/shared/note-cards";
 import { RbseCardGrid } from "@/components/shared/rbse-simple";
 import { Pagination } from "@/components/shared/pagination";
-import { schoolClasses } from "@/content/school-notes";
+import { getSchoolNote, schoolChapterDescription, schoolClasses } from "@/content/school-notes";
 import { listNotes } from "@/lib/api/public";
 import type { Paginated, NoteSummary } from "@/lib/api/types";
 import { parsePositiveInt, routes } from "@/lib/routes";
@@ -115,7 +115,10 @@ export default async function NotesPage(props: PageProps<"/notes">) {
           <h2 id="notes-results" className="font-display text-xl uppercase tracking-wide sm:text-2xl">
             {q ? "Search results" : "Recent notes"}
           </h2>
-          <NoteCards notes={data.items} />
+          <NoteCards notes={data.items.map((note) => {
+            const lesson = getSchoolNote(note.slug);
+            return lesson ? { ...note, description: schoolChapterDescription(lesson) } : note;
+          })} />
           <Pagination
             page={data.page}
             size={data.size}

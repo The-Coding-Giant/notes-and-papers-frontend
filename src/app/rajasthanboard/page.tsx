@@ -1,4 +1,5 @@
 import Link from "@/components/shared/link";
+import { HubIntro } from "@/components/shared/hub-intro";
 import { rbseCodeGuide } from "@/content/guides/rbse-guide-paths";
 import { rbseIntro } from "@/lib/catalog-intros";
 import { cleanSubtypeName } from "@/lib/rbse-channels";
@@ -82,6 +83,8 @@ export default async function RajasthanBoardPage() {
           tag: "Rajasthan Board",
         }))}
       />
+
+      <HubIntro path="/exams/uni-rajasthanboard" />
 
       <section aria-labelledby="rb-faq" className="max-w-4xl space-y-3 border-t-2 border-border pt-8">
         <h2 id="rb-faq" className="text-xl sm:text-2xl font-display uppercase tracking-wide">

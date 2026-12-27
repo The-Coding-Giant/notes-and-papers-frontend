@@ -1,3 +1,4 @@
+import { HubIntro } from "@/components/shared/hub-intro";
 import Link from "@/components/shared/link";
 import { BookOpen } from "lucide-react";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -147,6 +148,8 @@ export default async function TermPage(
           </section>
         </div>
       )}
+
+      <HubIntro path={path} />
 
       <section aria-labelledby="term-faq" className="max-w-4xl space-y-4">
         <h2 id="term-faq" className="text-2xl sm:text-3xl">

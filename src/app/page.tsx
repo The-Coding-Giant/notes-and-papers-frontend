@@ -260,6 +260,19 @@ export default async function HomePage() {
       </section>
 
       <LatestPapersSection initial={latest} />
+      <section aria-labelledby="updates-heading" className="border-2 border-border bg-card p-4 shadow-hard-sm sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-1">
+            <h2 id="updates-heading" className="text-xl leading-none sm:text-3xl">Exam updates</h2>
+            <p className="text-sm text-muted-foreground">
+              Timetables, results and notices for RBSE, UNIRAJ, RTU and competitive exams, plus the papers we added last.
+            </p>
+          </div>
+          <Link href={routes.updates} className={cn(buttonVariants({ variant: "outline", size: "sm" }), "gap-2")}>
+            See updates <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
       {notes.length > 0 && (
         <section aria-labelledby="recent-notes-heading" className="space-y-4 sm:space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3">

@@ -1,11 +1,12 @@
 import Link from "@/components/shared/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { withoutStraySuffix } from "@/lib/stray-suffix";
-import { CheckCircle2, Clock, ShieldCheck, Sparkles } from "lucide-react";
+import { Clock } from "lucide-react";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { FaqAccordion } from "@/components/shared/faq-accordion";
 import { JsonLdScript } from "@/components/shared/json-ld";
 import { BookmarkButton } from "@/components/shared/bookmark-button";
+import { PaperPractice } from "@/components/shared/paper-practice";
 import { PaperList } from "@/components/shared/paper-list";
 import { PaperDownloadLink } from "@/components/shared/paper-download-link";
 import { ReportDialog } from "@/components/shared/report-dialog";
@@ -28,10 +29,7 @@ export async function paperMetadata(slug: string) {
     path: paperHref(p),
     type: "article",
     keywords: p.meta_keywords,
-    // Thin pages (no extracted text and no file metadata) stay out of the index.
-    // Link-only pages carry metadata, not file text, by design, so they stay indexable.
-    // A page still being prepared keeps its metadata and stays indexable; only an empty shell is kept out.
-    noindex: !p.content_excerpt && !p.file_available && !p.title,
+    noindex: !p.file_available && !p.article?.about.trim() && !cleanPreviewExcerpt(p.content_excerpt),
   });
 }
 
@@ -63,7 +61,6 @@ export async function PaperPage({
   const halfYearly = board && /half[- ]?yearly/i.test(board.type) ? board : null;
   const boardGuide = halfYearly ? rbseClassGuide(halfYearly.cls) : undefined;
   const subjectGuide = halfYearly ? rbseSubjectGuide(halfYearly.cls, halfYearly.subject) : undefined;
-  const visibleCode = halfYearly ? halfYearly.code : p.paper_code;
   const ready = p.file_available;
 
   const isCourse = Boolean(p.course_slug && p.term_slug);
@@ -82,55 +79,30 @@ export async function PaperPage({
       fallbackPapers = [];
     }
   }
-  // One plain sentence that states what this page is. It is shown above the fold and reused in the FAQ data, because search
-  // snippets and AI answers quote exactly this kind of direct statement. Only facts we actually hold are used.
-  const where = isCourse
-    ? ` for ${p.course_name} ${m.label}${uniName ? ` of ${uniName}` : ""}`
-    : p.exam_name && !p.title.includes(p.exam_name)
-      ? ` from ${p.exam_name}`
-      : "";
   const quickAnswer = [
-    `${m.h1} is a ${kindLabel(p.kind).toLowerCase()}${where}${p.year ? `, ${p.year}` : ""}${p.session ? ` (${p.session})` : ""}.`,
-    visibleCode && !halfYearly ? `Paper code: ${visibleCode}.` : "",
-    p.language ? `Language: ${p.language}.` : "",
-    p.pages ? `The PDF has ${p.pages} pages.` : "",
-    ready ? "The PDF is free to download." : "A downloadable PDF is currently unavailable.",
-  ]
-    .filter(Boolean)
-    .join(" ");
+    board
+      ? [
+          board.session ? 'Academic session ' + board.session + '.' : '',
+          board.examDate ? 'Exam date ' + board.examDate + '.' : '',
+          board.code ? 'Match paper code ' + board.code + ' with your timetable.' : '',
+        ].filter(Boolean).join(' ')
+      : [p.subject_name || p.title, isCourse ? paperContext(p) : p.exam_name, uniName, p.session || p.year]
+          .filter(Boolean).join(' | ') + '.',
+    !board && p.paper_code ? 'Check your syllabus for code ' + p.paper_code + '.' : '',
+    ready ? 'A free account may be required to download the PDF.' : 'The PDF is unavailable.',
+  ].filter(Boolean).join(' ');
   const updatedOn = new Date(p.updated_at);
   const faqs = [
+    ...(p.article?.faqs ?? []),
     {
-      q: `What is the ${m.h1}?`,
+      q: 'How do I identify this paper?',
       a: quickAnswer,
     },
-    {
-      q: `Where can I download the ${m.h1}?`,
-      a: ready
-        ? `Use the download button on this page to get the ${topic} ${p.year ?? ""} PDF.`.replace(/\s+/g, " ")
-        : "A downloadable PDF is currently unavailable on this page.",
-    },
-    {
-      q: `Which exam is this paper from?`,
-      a: isCourse
-        ? `It is a ${kindLabel(p.kind).toLowerCase()} for ${p.course_name} ${m.label} of ${uniName}${p.session ? `, ${p.session} session` : ""}.`
-        : `It is a ${kindLabel(p.kind).toLowerCase()} listed under ${p.exam_name ?? "its exam"}${p.year ? `, ${p.year}` : ""}.`,
-    },
-    ...(visibleCode
-      ? [{ q: `What is the paper code of the ${m.h1}?`, a: `The paper code is ${visibleCode}.` }]
-      : []),
-    ...(p.pages
-      ? [{ q: `How many pages is the ${m.h1} PDF?`, a: `The PDF has ${p.pages} pages.` }]
-      : []),
-    ...(p.language
-      ? [{ q: `Which language is this paper in?`, a: `This paper is in ${p.language}.` }]
-      : []),
-    {
-      q: `Is this paper free?`,
-      a: ready ? "Reading this page and downloading the PDF are free. An account may be required to download." : "Reading this listing is free.",
-    },
+    ...(ready ? [{
+      q: 'Can I download the PDF on my phone?',
+      a: 'Choose Download PDF. If asked to sign in, use a free account. Look in your browser downloads for the saved file.',
+    }] : []),
   ];
-  if (p.article?.faqs?.length) faqs.unshift(...p.article.faqs);
   // For RBSE Board papers, detect nested Class & Subject for rich breadcrumbs
   let rbseClassSlug: string | null = null;
   let rbseClassTitle: string | null = null;
@@ -246,60 +218,16 @@ export async function PaperPage({
 
       </header>
 
-      <section aria-label="Quick answer" className="max-w-5xl space-y-1.5">
-        <p className="text-base font-medium leading-relaxed sm:text-xl">{quickAnswer}</p>
-        <p className="font-mono text-xs text-muted-foreground">
-          Last updated{" "}
+      <section aria-labelledby="about-heading" className="max-w-3xl space-y-3">
+        <h2 id="about-heading" className="text-xl sm:text-3xl">About this paper</h2>
+        <p className="leading-relaxed [overflow-wrap:anywhere]">{quickAnswer}</p>
+        <p className="text-sm text-muted-foreground">
+          Updated{" "}
           <time dateTime={updatedOn.toISOString().slice(0, 10)}>
             {updatedOn.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
           </time>
         </p>
       </section>
-
-      <details open className="max-w-5xl border-b border-border pb-4">
-        <summary className="cursor-pointer py-2">
-          <h2 id="about-heading" className="inline text-lg sm:text-2xl">
-            About this paper
-          </h2>
-        </summary>
-        {board ? (
-          <div className="mt-3 space-y-3 text-sm sm:text-lg leading-relaxed text-muted-foreground">
-            <p>
-              This is the RBSE Rajasthan Board Class {board.cls} {board.subject} {board.type.toLowerCase()} question paper
-              {board.session ? ` for the ${board.session} session` : ""}
-              {board.code ? `, paper code ${board.code}` : ""}
-              {board.examDate ? `. The paper is dated ${board.examDate}` : ""}.
-              {p.pages ? ` The PDF has ${p.pages} pages` : ""}
-              {p.pages && p.pdf_size_bytes ? ` (about ${Math.max(1, Math.round(p.pdf_size_bytes / 1024))} KB)` : ""}
-              {p.pages ? "." : ""}
-            </p>
-            <p>
-              Read the printed instructions for the questions, choices and timing of this paper. Compare its topics
-              with your own revision list before attempting a full paper.{" "}
-              <Link href={subjectHref(p)} className="text-link underline">
-                More {p.exam_name ?? "exam"} papers
-              </Link>
-              .
-            </p>
-          </div>
-        ) : (
-        <p className="mt-3 text-sm sm:text-lg leading-relaxed text-muted-foreground">
-          This is the {p.year ? `${p.year} ` : ""}
-          {topic} {kindLabel(p.kind).toLowerCase()}
-          {isCourse
-            ? ` for ${p.course_name} ${m.label}${uniName ? ` of ${uniName}` : ""}`
-            : p.exam_name
-              ? ` (${p.exam_name})`
-              : ""}
-          . Practise with it to understand the exam pattern, the marking scheme and the questions
-          that are asked again and again.{" "}
-          <Link href={subjectHref(p)} className="text-link underline">
-            {isCourse ? `See all ${topic} papers` : `More ${p.exam_name ?? "exam"} papers`}
-          </Link>
-          .
-        </p>
-        )}
-      </details>
 
       {p.article && (
         <section aria-labelledby="overview-heading" className="max-w-5xl space-y-6">
@@ -344,9 +272,11 @@ export async function PaperPage({
         </section>
       )}
 
+      <PaperPractice paper={p} />
+
       {p.source_site && p.source_url && (
         <p className="max-w-5xl text-sm text-muted-foreground">
-          Originally published by{" "}
+          Archive source{" "}
           <a href={p.source_url} target="_blank" rel="noopener noreferrer nofollow" className="underline">
             {p.source_site.replace(/^www\./, "")}
           </a>
@@ -370,38 +300,17 @@ export async function PaperPage({
         </details>
       )}
 
-      {/* The download sits after the article and just above the other years: the page reads like an article first. */}
       <section
         id="download"
         aria-label="Download paper"
         className="scroll-mt-24 overflow-hidden border border-border bg-card shadow-hard-sm sm:border-2 sm:shadow-hard-lg"
       >
-        {/* TOP CONTRAST HEADER RIBBON */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-border bg-muted/60 px-4 py-3 sm:px-6">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="hidden sm:inline-flex items-center gap-1.5 border-2 border-border bg-primary px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-primary-foreground shadow-hard-sm">
-              <ShieldCheck className="size-3.5" aria-hidden="true" />
-              Question paper PDF
-            </span>
-            <span className="hidden sm:inline-flex items-center gap-1.5 border border-border/80 bg-background px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-foreground">
-              <Sparkles className="size-3.5 text-accent" aria-hidden="true" />
-              Free PDF
-            </span>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <BookmarkButton slug={slug} size="sm" />
-            <ReportDialog slug={slug} variant="outline" size="sm" />
-          </div>
-        </div>
-
-        {/* MAIN ACTION BODY */}
-        <div className="grid gap-4 p-4 sm:gap-6 sm:p-7 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-8">
-          <div className="hidden space-y-4 sm:block">
-            <div className="space-y-1.5">
+        <div className="grid gap-4 p-4 sm:p-6 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div>
+            <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2.5">
                 <h2 className="font-display text-2xl uppercase leading-none tracking-wider sm:text-3xl text-foreground">
-                  {ready ? "Instant PDF Download" : "PDF Unavailable"}
+                  {ready ? "Download this PDF" : "PDF Unavailable"}
                 </h2>
                 {p.pages && (
                   <span className="border-2 border-border bg-accent px-2 py-0.5 text-xs font-bold uppercase text-accent-foreground shadow-hard-sm">
@@ -411,26 +320,11 @@ export async function PaperPage({
               </div>
               <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
                 {ready
-                  ? "The complete question paper as a PDF, ready to read on your phone or print."
+                  ? "Save a copy for offline practice. You may need to sign in with a free account."
                   : "This listing contains paper details. A downloadable PDF is currently unavailable."}
               </p>
             </div>
 
-            {/* TRUST HIGHLIGHTS ROW */}
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs font-bold uppercase tracking-wide text-foreground">
-              <span className="inline-flex items-center gap-1.5 text-muted-foreground">
-                <CheckCircle2 className="size-4 text-primary" aria-hidden="true" />
-                Fast Direct CDN
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-muted-foreground">
-                <CheckCircle2 className="size-4 text-primary" aria-hidden="true" />
-                Print-Ready Vector
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-muted-foreground">
-                <CheckCircle2 className="size-4 text-primary" aria-hidden="true" />
-                100% Free
-              </span>
-            </div>
           </div>
 
           {/* ACTION BUTTON GROUP */}
@@ -440,7 +334,7 @@ export async function PaperPage({
             ) : (
               <div className="inline-flex h-13 sm:h-14 w-full items-center justify-center gap-2.5 border-2 border-border bg-muted px-7 text-xs sm:text-sm font-bold uppercase tracking-wide text-muted-foreground">
                 <Clock className="size-4.5 shrink-0" aria-hidden="true" />
-                <span>PDF Coming Soon</span>
+                <span>PDF unavailable</span>
               </div>
             )}
 
@@ -462,7 +356,7 @@ export async function PaperPage({
       {p.other_years.length > 0 && (
         <section aria-labelledby="years-heading" className="space-y-6">
           <h2 id="years-heading" className="text-3xl sm:text-4xl">
-            Other years of {topic}
+            {isCourse ? `More papers for ${topic}` : "More from this exam"}
           </h2>
           <PaperList papers={p.other_years} />
         </section>

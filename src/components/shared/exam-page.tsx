@@ -1,3 +1,4 @@
+import { HubIntro } from "@/components/shared/hub-intro";
 import Link from "@/components/shared/link";
 import { notFound, permanentRedirect, redirect } from "next/navigation";
 import { ArrowRight, FileText, Layers, ScrollText } from "lucide-react";
@@ -420,6 +421,8 @@ export async function ExamDetailView({ slug, page = 1 }: { slug: string; page?: 
           />
         </>
       )}
+
+      {page === 1 && <HubIntro path={path} />}
 
       {page === 1 && exam.sections.length > 0 && (
         <section

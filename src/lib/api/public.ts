@@ -14,6 +14,7 @@ import type {
   TermDetail,
   UniversityDetail,
   UniversityListItem,
+  UpdateTopic,
 } from "./types";
 
 export const tags = {
@@ -181,3 +182,7 @@ export interface SiteStats {
 }
 
 export const getStats = () => apiFetch<SiteStats>("/stats", { tags: [tags.home], revalidate: 604800 });
+
+/** Recent exam headlines (timetables, results, notices) grouped by topic. Cached for 30 minutes; empty if the API cannot be reached. */
+export const getUpdates = () =>
+  apiFetch<{ topics: UpdateTopic[] }>("/updates", { revalidate: 1800 }).catch(() => ({ topics: [] as UpdateTopic[] }));

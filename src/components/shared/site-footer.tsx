@@ -37,6 +37,7 @@ export async function SiteFooter() {
       title: "Guides",
       links: [
         { href: routes.guides, label: "All study guides" },
+        { href: routes.updates, label: "Exam updates & new papers" },
         { href: rbseCodeGuide, label: "Find an RBSE paper by code" },
         ...["9", "10", "11", "12"].flatMap((grade) => {
           const href = rbseClassGuide(grade);
@@ -151,10 +152,10 @@ export async function SiteFooter() {
                 If you find any copyrighted material hosted on our server that belongs to you,
                 please mail us immediately at{" "}
                 <a
-                  href={`mailto:${CONTACT_EMAIL || "thecodinggiant@gmail.com"}`}
+                  href={`mailto:${CONTACT_EMAIL || "contact@notesandpapers.in"}`}
                   className="font-bold text-link underline hover:text-foreground"
                 >
-                  {CONTACT_EMAIL || "thecodinggiant@gmail.com"}
+                  {CONTACT_EMAIL || "contact@notesandpapers.in"}
                 </a>
                 . We review removal requests and follow up when we need more information.
               </p>
