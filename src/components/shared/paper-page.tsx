@@ -29,7 +29,7 @@ export async function paperMetadata(slug: string) {
     path: paperHref(p),
     type: "article",
     keywords: p.meta_keywords,
-    noindex: !p.file_available && !p.article?.about.trim() && !cleanPreviewExcerpt(p.content_excerpt),
+    noindex: p.indexable === false || (!p.file_available && !p.article?.about.trim() && !cleanPreviewExcerpt(p.content_excerpt)),
   });
 }
 

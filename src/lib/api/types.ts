@@ -68,6 +68,8 @@ export interface PaperDetail extends PaperSummary {
   /** Where the paper was first published (site name and home page). */
   source_site?: string | null;
   source_url?: string | null;
+  /** False for pages that are only a title and a download button: they get noindex and stay out of the sitemap. */
+  indexable?: boolean;
   content_excerpt: string | null;
   rights_status: RightsStatus;
   pages: number | null;
