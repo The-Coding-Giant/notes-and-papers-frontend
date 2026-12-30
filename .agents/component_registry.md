@@ -59,3 +59,11 @@ YearTabs, AdSlot.
 - `src/components/shared/clarity.tsx` — Microsoft Clarity loader (lazy, skipped on private routes).
 - `src/lib/track.ts` — batched analytics queue + visit source detection (`meta.src`).
 - `src/app/api/download/[slug]/route.ts` — free-download counter (`np_free`) and `?mode=url` link-only mode.
+
+
+## Added 2026-12-30
+- `src/components/shared/mobile-menu-drawer.tsx` - full-screen side drawer (portal, slide in/out, Escape and route-change close, scroll lock).
+- `src/components/shared/download-toast.tsx` - `showDownloadToast(push, detail?)`, 5 s, opens `/downloads`.
+- `src/components/shared/show-more-list.tsx` - `ShowMoreList({items, initial=3, className})`; hidden items stay in the DOM for SEO.
+- `support-chat.tsx` - mascot (mobile too) or shaking download button on paper pages (IntersectionObserver on `#download`).
+- `last-download-popup.tsx` - removed.

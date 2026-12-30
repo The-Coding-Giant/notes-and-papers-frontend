@@ -113,7 +113,13 @@ export function courseMeta(c: CourseDetail) {
   const terms = c.terms.length;
   return {
     title: searchTitle(`${uni} ${c.name}`, "Previous Year Question Papers", "Question Papers PDF"),
-    description: `Browse ${c.name} question papers from ${c.university_name}${range ? ` (${range})` : ""}. Find ${c.paper_count} papers across ${terms} ${terms === 1 ? "term" : "terms"}, organised by subject.`,
+    description: clip(
+      `${c.name} previous year question papers PDF from ${c.university_name}${range ? ` (${range})` : ""}: ` +
+        `${c.paper_count} papers across ${terms} ${terms === 1 ? "term" : "terms"}` +
+        (c.terms.length ? ` - ${c.terms.slice(0, 8).map((x) => termLabel(x.kind, x.number)).join(", ")}.` : ".") +
+        " Free download.",
+      160,
+    ),
     h1: `${c.name} Previous Year Papers - ${visibleUniversity}`,
   };
 }
@@ -124,7 +130,14 @@ export function termMeta(t: TermDetail) {
   const uni = universityTag(t.university.name);
   return {
     title: searchTitle(`${shortCourse(t.course.name)} ${label}`, `Question Papers | ${uni}`, `PYQs | ${uni}`),
-    description: `${t.course.name} ${label} question papers from ${t.university.name}${range ? ` (${range})` : ""}. Browse ${t.paper_count} papers grouped by subject.`,
+    description: clip(
+      `${t.course.name} ${label} previous year question papers PDF` +
+        (t.subjects.length
+          ? ` - ${t.subjects.slice(0, 4).map((s) => s.name + (s.paper_code ? ` (${s.paper_code})` : "")).join(", ")}${t.subjects.length > 4 ? " and more" : ""}.`
+          : ".") +
+        ` ${t.paper_count} papers${range ? `, ${range}` : ""}. Free download.`,
+      160,
+    ),
     h1: `${t.course.name} ${label} Question Papers`,
     label,
   };
@@ -264,12 +277,17 @@ export function paperMeta(p: PaperDetail) {
       [context, year, "Paper", university].filter(Boolean).join(" "))
     : searchTitle(p.title, [year && !p.title.includes(year) ? year : "", format].filter(Boolean).join(" "));
 
+  const q = p.article?.questions?.[0]?.q?.replace(/\s+/g, " ").trim();
+  const firstQuestion = q && q.length >= 20 ? clip(q, 70).replace(/"/g, "'") : "";
+
   return {
     title: conciseTitle ? providedTitle : paperTitle,
     description: clip([
       `${p.file_available ? "View" : "Find"} ${summaryTitle}${where && !summaryTitle.includes(where) ? ` for ${where}` : ""}${identity.length ? ` (${identity.join(", ")})` : ""}.`,
-      p.file_available ? "Preview the PDF and see download options." : "Check the listing for available paper details.",
-    ].join(" "), 155),
+      firstQuestion
+        ? `Includes questions like "${firstQuestion}"`
+        : p.file_available ? "Preview the PDF and see download options." : "Check the listing for available paper details.",
+    ].join(" "), 160),
     h1: p.course_name ? `${topic} ${year} Question Paper`.replace(/\s+/g, " ").trim() : p.title,
     label: p.course_name ? label : p.exam_name ?? "",
   };

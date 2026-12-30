@@ -1,3 +1,13 @@
+# Handover (2026-12-30, mobile UI, SEO text, home updates)
+
+- Header menu is a full-screen side drawer (`mobile-menu-drawer.tsx`, portaled, slides in and out). Header brand text enlarged.
+- After a download a 5 s toast with an arrow opens `/downloads` (`download-toast.tsx`); the old "My downloads / Open paper" modal (`last-download-popup.tsx`) is deleted.
+- `support-chat.tsx`: the Notey mascot shows on mobile (above the tab bar). On paper pages it is replaced by a small shaking download button in the same yellow circle; it scrolls to `#download` and hides while that section is in view. The duplicate top Download PDF button on paper pages was removed.
+- Paper cards: year badge top right, thinner on mobile. Browse tiles: text beside the icon. Search notes: grouped by class then subject. `/updates` lists show 3 items then View more (`show-more-list.tsx`). Home "Exam updates" shows the 3 newest headlines and a View more button.
+- Paper page has a "Questions from this paper" section from `article.questions`; noindex when `indexable === false`.
+- Metadata is built from real data: `termMeta` and `courseMeta` descriptions list subject names, paper codes and term labels; generic `paperMeta` descriptions include the first real question when the overview has one.
+- LLM access verified: robots.txt allows GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot, Google-Extended, Applebot-Extended, CCBot; `/llms.txt` and `/llms-full.txt` return 200. OpenAI search crawler is the most active bot (about 1,000 to 1,900 requests a day, stable).
+
 # Handover (2026-12-15, mobile usability)
 
 - Search has Papers and Notes views. The Notes view searches the bundled school chapters, and the Latest Papers shortcut loads the latest catalogue results.

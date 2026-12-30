@@ -36,3 +36,7 @@
 - **Huge exam pages (Open):** `/exams/upsc` ~6 MB, `/exams/ugc-net` ~5.4 MB, `/exams/ssc` ~2.3 MB, `/exams/gate` ~2.1 MB of HTML.
 - **Clarity dashboard empty (Open):** the tag loads (`clarity.ms/tag/zjzvhsq1w9`, 200) but recordings were not visible; check blockers/extensions and wait for first processing.
 - **Free downloads reset by clearing cookies (Accepted).**
+
+- **Contact email on live site (Open, 2026-12-30):** Render env `NEXT_PUBLIC_CONTACT_EMAIL` overrides the code default, so a personal address shows in the footer and schema. Change it to the site contact address and redeploy.
+- **Cloudflare email obfuscation (Open, 2026-12-30):** `/cdn-cgi/l/email-protection` links return 404; needs the zone setting turned off (token lacks Zone Settings edit).
+- **Overview coverage (In progress, 2026-12-30):** about 984 overviews; `paper-articles --refresh` is adding `questions` to them, then new indexed pages. Re-check Search Console 3 to 4 days after deploy.

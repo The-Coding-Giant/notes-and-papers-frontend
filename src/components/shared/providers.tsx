@@ -8,7 +8,6 @@ import { getQueryClient } from "@/lib/query-client";
 import { PageViewTracker } from "./tracker";
 import { Clarity } from "./clarity";
 import { GoogleTagManager } from "@/components/shared/google-tag-manager";
-import { Infolinks } from "@/components/shared/infolinks";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(getQueryClient);
@@ -19,7 +18,6 @@ export function Providers({ children }: { children: React.ReactNode }) {
         <PageViewTracker />
         <Clarity />
         <GoogleTagManager />
-        <Infolinks />
         <Toaster
           closeButton
           position="top-center"
