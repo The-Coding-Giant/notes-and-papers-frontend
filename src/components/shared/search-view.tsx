@@ -192,16 +192,38 @@ export function SearchView() {
             }}
           >
             {notes ? (
-              <ul className="space-y-2">
-                {data.notes?.map((note) => (
-                  <li key={note.slug}>
-                    <Link href={routes.note(note.slug)} className="block border border-border bg-card p-3 hover:bg-muted">
-                      <span className="block break-words font-bold">{note.title}</span>
-                      <span className="text-sm text-muted-foreground">Class {note.grade} · {note.subject}</span>
+              <div className="space-y-5">
+                <nav aria-label="Notes by class" className="flex flex-wrap gap-2">
+                  {[9, 10, 11, 12].map((g) => (
+                    <Link
+                      key={g}
+                      href={routes.schoolNotes(g)}
+                      className="min-h-10 border-2 border-border bg-card px-3 py-2 text-sm font-bold shadow-hard-sm active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
+                    >
+                      Class {g}
                     </Link>
-                  </li>
+                  ))}
+                </nav>
+                {groupNotes(data.notes ?? []).map((group) => (
+                  <section key={group.key} aria-label={group.label} className="space-y-2">
+                    <h2 className="flex items-center gap-2 text-base sm:text-lg">
+                      <span className="border-2 border-border bg-primary px-2 py-0.5 text-xs font-black uppercase tracking-wider text-primary-foreground">
+                        Class {group.grade}
+                      </span>
+                      <span>{group.subject}</span>
+                    </h2>
+                    <ul className="space-y-2">
+                      {group.items.map((note) => (
+                        <li key={note.slug}>
+                          <Link href={routes.note(note.slug)} className="block border border-border bg-card p-3 hover:bg-muted">
+                            <span className="block break-words font-bold">{note.title}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
                 ))}
-              </ul>
+              </div>
             ) : <PaperList papers={data.items} />}
           </div>
           <Pagination
@@ -214,6 +236,20 @@ export function SearchView() {
       ) : null}
     </div>
   );
+}
+
+type NoteHit = { slug: string; title: string; grade: number; subject: string };
+
+/** Notes on this page, grouped by class and then subject, in the order the search returned them. */
+function groupNotes(items: NoteHit[]) {
+  const groups = new Map<string, { key: string; label: string; grade: number; subject: string; items: NoteHit[] }>();
+  for (const n of items) {
+    const key = `${n.grade}|${n.subject}`;
+    const g = groups.get(key) ?? { key, label: `Class ${n.grade} ${n.subject}`, grade: n.grade, subject: n.subject, items: [] };
+    g.items.push(n);
+    groups.set(key, g);
+  }
+  return [...groups.values()].sort((a, b) => a.grade - b.grade || a.subject.localeCompare(b.subject));
 }
 
 function FilterSelect({

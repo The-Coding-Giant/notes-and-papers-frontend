@@ -54,6 +54,8 @@ export interface PaperArticle {
   topics: string[];
   tips: string[];
   faqs?: { q: string; a: string }[];
+  /** Questions printed in the paper; `a` is set only when the PDF itself shows the answer. */
+  questions?: { q: string; marks?: string; a?: string }[];
 }
 
 export interface PaperDetail extends PaperSummary {

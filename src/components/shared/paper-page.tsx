@@ -203,11 +203,6 @@ export async function PaperPage({
               Paper code: {halfYearly.code} (Class {halfYearly.cls}{halfYearly.subject ? ` ${halfYearly.subject}` : ""})
             </p>
           )}
-          {ready && (
-            <div className="max-w-sm">
-              <PaperDownloadLink slug={slug} />
-            </div>
-          )}
         </div>
 
         <div className="order-3 hidden sm:order-2 sm:block">{metadataDetails}</div>
@@ -255,6 +250,24 @@ export async function PaperPage({
                   </li>
                 ))}
               </ul>
+            </div>
+          )}
+          {(p.article.questions?.length ?? 0) > 0 && (
+            <div className="space-y-2">
+              <h3 className="text-xl font-semibold">Questions from this paper</h3>
+              <ol className="space-y-2">
+                {p.article.questions!.map((x) => (
+                  <li key={x.q} className="ml-5 list-decimal text-muted-foreground">
+                    <span className="text-foreground">{x.q}</span>
+                    {x.marks ? <span className="text-sm"> ({x.marks} {x.marks === "1" ? "mark" : "marks"})</span> : null}
+                    {x.a ? (
+                      <span className="mt-1 block border-l-4 border-primary pl-3 text-sm">
+                        <strong className="text-foreground">Answer given in the paper:</strong> {x.a}
+                      </span>
+                    ) : null}
+                  </li>
+                ))}
+              </ol>
             </div>
           )}
           {p.article.tips.length > 0 && (

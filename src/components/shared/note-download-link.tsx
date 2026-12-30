@@ -1,17 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Download } from "lucide-react";
-import { LastDownloadPopup } from "@/components/shared/last-download-popup";
+import { showDownloadToast } from "@/components/shared/download-toast";
 import { noteDownloadUrl } from "@/lib/api/urls";
 import { rememberDownload } from "@/lib/local-downloads";
 import { routes } from "@/lib/routes";
 
 export function NoteDownloadLink({ slug, title, href }: { slug: string; title: string; href?: string }) {
-  const [popupOpen, setPopupOpen] = useState(false);
+  const router = useRouter();
   function remember() {
     rememberDownload({ slug: `note:${slug}`, title, href: routes.note(slug) });
-    setPopupOpen(true);
+    showDownloadToast(router.push);
   }
 
   return (
@@ -24,7 +24,6 @@ export function NoteDownloadLink({ slug, title, href }: { slug: string; title: s
       >
         <Download className="size-5 shrink-0" aria-hidden="true" /> Download PDF
       </a>
-      <LastDownloadPopup open={popupOpen} onClose={() => setPopupOpen(false)} />
     </>
   );
 }

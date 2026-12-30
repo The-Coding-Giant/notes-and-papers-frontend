@@ -1,12 +1,9 @@
 import Image from "next/image";
 import Link from "@/components/shared/link";
-import { Menu } from "lucide-react";
 import { SITE_NAME } from "@/lib/env";
 import { routes } from "@/lib/routes";
-import { cn } from "@/lib/utils";
-import { buttonVariants } from "@/components/ui/button";
-import { DetailsMenu } from "@/components/ui/details-menu";
 import { getNavFlags } from "@/lib/api/nav-flags";
+import { MobileMenuDrawer } from "./mobile-menu-drawer";
 import { NavLinks } from "./nav-links";
 import { ThemeToggle } from "./theme-toggle";
 import { UserMenu } from "./user-menu";
@@ -48,9 +45,9 @@ export async function SiteHeader() {
             width={36}
             height={36}
             priority
-            className="size-[32px] shrink-0 border-2 border-border shadow-hard-sm sm:size-9"
+            className="size-[36px] shrink-0 border-2 border-border shadow-hard-sm sm:size-9"
           />
-          <span className="min-w-0 break-words font-display text-sm uppercase leading-[1.15] tracking-wide sm:text-xl">
+          <span className="min-w-0 break-words font-display text-lg uppercase leading-[1.1] tracking-wide sm:text-xl">
             Notes <span className="text-accent">&amp;</span> Papers
           </span>
         </Link>
@@ -64,55 +61,9 @@ export async function SiteHeader() {
           {/* a thin line separates the theme switch from the account buttons */}
           <span aria-hidden="true" className="mx-0.5 hidden h-6 w-0.5 bg-border/60 sm:block" />
           <UserMenu />
-          {/* <details> keeps the mobile menu working with JavaScript disabled */}
-          <DetailsMenu
-            className="relative xl:hidden"
-            summary={
-              <summary
-                aria-label="Open menu"
-                className={cn(
-                  buttonVariants({ variant: "outline", size: "icon" }),
-                  "size-[44px] cursor-pointer list-none",
-                )}
-              >
-                <Menu className="size-5" aria-hidden="true" />
-              </summary>
-            }
-          >
-            <nav
-              aria-label="Mobile"
-              className="absolute right-0 top-full mt-2 max-h-[65dvh] w-64 max-w-[calc(100vw-24px)] space-y-1 overflow-y-auto border-2 border-border bg-card p-2 shadow-hard"
-            >
-              <div className="border-b-2 border-border/60 pb-1 mb-1">
-                {RAJASTHAN_MOBILE.map((n) => (
-                  <Link
-                    key={n.href}
-                    href={n.href}
-                    className="flex min-h-11 items-center px-3 py-2 text-sm font-bold bg-primary/20 hover:bg-primary my-1 transition-colors"
-                  >
-                    {n.label}
-                  </Link>
-                ))}
-              </div>
-              <div>
-                {OTHER_MOBILE.map((n) => (
-                  <Link
-                    key={n.href}
-                    href={n.href}
-                    className="flex min-h-11 items-center px-3 py-2 text-sm font-medium hover:bg-muted transition-colors"
-                  >
-                    {n.label}
-                  </Link>
-                ))}
-              </div>
-              <div className="border-t-2 border-border/60 pt-2.5 mt-2 px-3 flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                  Theme
-                </span>
-                <ThemeToggle />
-              </div>
-            </nav>
-          </DetailsMenu>
+          <MobileMenuDrawer featured={RAJASTHAN_MOBILE} links={OTHER_MOBILE}>
+            <ThemeToggle />
+          </MobileMenuDrawer>
         </div>
       </div>
     </header>

@@ -144,14 +144,14 @@ export function SearchSuggestionsHub({ onSelectQuery }: { onSelectQuery: (q: str
               <Link
                 key={href}
                 href={href}
-                className="flex min-h-[5.25rem] flex-col justify-between border-2 border-border bg-card p-3 shadow-hard-sm active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
+                className="flex min-h-[3.75rem] items-center gap-2.5 border-2 border-border bg-card p-2.5 shadow-hard-sm active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
               >
-                <span className="grid size-8 place-items-center border-2 border-border bg-primary">
+                <span className="grid size-9 shrink-0 place-items-center border-2 border-border bg-primary">
                   <Icon className="size-4" aria-hidden="true" />
                 </span>
-                <span>
+                <span className="min-w-0">
                   <span className="block text-base font-extrabold leading-tight">{label}</span>
-                  <span className="block text-xs text-muted-foreground">{hint}</span>
+                  <span className="block text-[11px] leading-tight text-muted-foreground">{hint}</span>
                 </span>
               </Link>
             ))}

@@ -11,8 +11,7 @@ import {
   RotateCw,
   Send,
   Sparkles,
-  X,
-} from "lucide-react";
+  X, Download } from "lucide-react";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import { NoteyAvatar } from "@/components/account/notey-avatar";
@@ -347,6 +346,34 @@ function SupportChatWidget({ user, isPending }: { user: Me | null; isPending: bo
     }
   };
 
+  // On a paper page the mascot is replaced by a small shaking download button that scrolls to the download section.
+  const parts = pathname.split("/").filter(Boolean);
+  const isPaperPage = (parts[0] === "papers" && parts.length === 2) || (parts[0] === "exams" && parts.length === 3);
+  const [downloadInView, setDownloadInView] = useState(false);
+  useEffect(() => {
+    if (!isPaperPage) {
+      setDownloadInView(false);
+      return;
+    }
+    let io: IntersectionObserver | undefined;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    // the download box is part of the page, but look for it again a few times in case it renders a moment later
+    const attach = (tries: number) => {
+      const el = document.getElementById("download");
+      if (!el) {
+        if (tries < 20) timer = setTimeout(() => attach(tries + 1), 300);
+        return;
+      }
+      io = new IntersectionObserver(([entry]) => setDownloadInView(entry.isIntersecting), { threshold: 0 });
+      io.observe(el);
+    };
+    attach(0);
+    return () => {
+      io?.disconnect();
+      if (timer) clearTimeout(timer);
+    };
+  }, [isPaperPage, pathname]);
+
   if (!isMounted || pathname.startsWith("/admin")) return null;
   const isContactPage = pathname === "/contact";
   const returnUrl = new URL(window.location.href);
@@ -356,10 +383,23 @@ function SupportChatWidget({ user, isPending }: { user: Me | null; isPending: bo
   return (
     <>
       {/* Floating Mascot Trigger */}
-      {!isContactPage && (
+      {!isContactPage && isPaperPage && !downloadInView && (
+        <aside aria-label="Jump to the download button" className="fixed bottom-[5.25rem] right-3 z-40 select-none sm:bottom-6 sm:right-6">
+          <button
+            type="button"
+            onClick={() => document.getElementById("download")?.scrollIntoView({ behavior: "smooth", block: "center" })}
+            className="grid size-11 cursor-pointer place-items-center rounded-full border-2 border-border bg-primary text-primary-foreground shadow-hard-sm transition-transform active:scale-95"
+            title="Go to the download button"
+            aria-label="Go to the download button"
+          >
+            <Download className="dl-shake size-5" aria-hidden="true" />
+          </button>
+        </aside>
+      )}
+      {!isContactPage && !isPaperPage && (
         <aside
           aria-label="Notey study companion and support chat"
-          className="fixed bottom-6 right-6 z-40 hidden select-none sm:block"
+          className="fixed bottom-[5.25rem] right-3 z-40 select-none sm:bottom-6 sm:right-6"
         >
           <button
             type="button"

@@ -3,8 +3,9 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "@/components/shared/link";
 import { ArrowLeft, Bot, FileCheck, Loader2, RefreshCw, Share2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { LastDownloadPopup } from "@/components/shared/last-download-popup";
+import { showDownloadToast } from "@/components/shared/download-toast";
 import { PaperList } from "@/components/shared/paper-list";
 import { Button } from "@/components/ui/button";
 import type { PaperDetail, PaperSummary } from "@/lib/api/types";
@@ -24,7 +25,7 @@ export function DownloadManager({
   const [downloadedBlobUrl, setDownloadedBlobUrl] = useState<string | null>(null);
   const [isDownloading, setIsDownloading] = useState(false);
   const [downloadError, setDownloadError] = useState<string | null>(null);
-  const [popupOpen, setPopupOpen] = useState(false);
+  const router = useRouter();
 
   // Revoke object URL on unmount
   useEffect(() => {
@@ -71,13 +72,13 @@ export function DownloadManager({
         setDownloaded(true);
         setProgress(100);
         setStatusMessage("Your download has started!");
-        setPopupOpen(true);
-        toast.success(
+        showDownloadToast(
+          router.push,
           freeLeft === null
-            ? "Download started"
+            ? undefined
             : freeLeft === 0
-              ? "Download started. That was your last free download. Log in to keep downloading."
-              : `Download started. ${freeLeft} free download left. Log in for unlimited downloads.`,
+              ? "That was your last free download. Log in to keep downloading."
+              : `${freeLeft} free download left. Log in for unlimited downloads.`,
         );
         return;
       }
@@ -105,14 +106,14 @@ export function DownloadManager({
       setDownloaded(true);
       setProgress(100);
       setStatusMessage("Saved to your device!");
-      setPopupOpen(true);
       const left = res.headers.get("x-free-downloads-left");
-      toast.success(
+      showDownloadToast(
+        router.push,
         left === null
-          ? "Download started"
+          ? undefined
           : left === "0"
-            ? "Download started. That was your last free download. Log in to keep downloading."
-            : `Download started. ${left} free download left. Log in for unlimited downloads.`,
+            ? "That was your last free download. Log in to keep downloading."
+            : `${left} free download left. Log in for unlimited downloads.`,
       );
     } catch (err) {
       const message = err instanceof Error ? err.message : "Download failed. Please try again.";
@@ -121,7 +122,7 @@ export function DownloadManager({
     } finally {
       setIsDownloading(false);
     }
-  }, [paper]);
+  }, [paper, router]);
 
   // Animated preparation loader
   useEffect(() => {
@@ -163,7 +164,6 @@ export function DownloadManager({
 
   return (
     <div className="space-y-8 sm:space-y-12">
-      <LastDownloadPopup open={popupOpen} onClose={() => setPopupOpen(false)} />
       {/* HEADER / STATUS CARD */}
       <section className="border border-border bg-card p-4 sm:border-2 sm:p-10 sm:shadow-hard">
         <div className="space-y-6">

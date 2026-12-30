@@ -1,6 +1,7 @@
 import Link from "@/components/shared/link";
 import {
   ArrowRight,
+  ArrowUpRight,
   BookOpen,
   Building2,
   Download,
@@ -16,7 +17,7 @@ import {
 import { HomeHero, homeDescription } from "@/components/shared/home-hero";
 import { NoteCards } from "@/components/shared/note-cards";
 import { buttonVariants } from "@/components/ui/button";
-import { getExams, getLatestPapers, getUniversities, listNotes } from "@/lib/api/public";
+import { getExams, getLatestPapers, getUniversities, getUpdates, listNotes } from "@/lib/api/public";
 import { getNavFlags } from "@/lib/api/nav-flags";
 import { routes } from "@/lib/routes";
 import { buildMetadata } from "@/lib/seo";
@@ -87,22 +88,31 @@ export const metadata = buildMetadata({
  * An unreachable API must not take the page down, so each fetch degrades to null.
  */
 async function load() {
-  const [uni, latest, exams, notes] = await Promise.allSettled([
+  const [uni, latest, exams, notes, updates] = await Promise.allSettled([
     getUniversities(),
     getLatestPapers(8),
     getExams(),
     listNotes({ size: 4 }),
+    getUpdates(),
   ]);
+  const news =
+    updates.status === "fulfilled"
+      ? updates.value.topics
+          .flatMap((t) => t.items)
+          .sort((a, b) => +new Date(b.published) - +new Date(a.published))
+          .slice(0, 3)
+      : [];
   return {
     university: uni.status === "fulfilled" ? uni.value : null,
     latest: latest.status === "fulfilled" ? latest.value : null,
     exams: exams.status === "fulfilled" ? exams.value : null,
     notes: notes.status === "fulfilled" ? notes.value.items : [],
+    news,
   };
 }
 
 export default async function HomePage() {
-  const { university, latest, exams, notes } = await load();
+  const { university, latest, exams, notes, news } = await load();
   const flags = await getNavFlags();
 
   // Dynamic paper counts from DB / API
@@ -268,10 +278,28 @@ export default async function HomePage() {
               Timetables, results and notices for RBSE, UNIRAJ, RTU and competitive exams, plus the papers we added last.
             </p>
           </div>
-          <Link href={routes.updates} className={cn(buttonVariants({ variant: "outline", size: "sm" }), "gap-2")}>
-            See updates <ArrowRight className="size-4" aria-hidden="true" />
-          </Link>
         </div>
+        {news.length > 0 && (
+          <ul className="mt-3 space-y-2 border-t-2 border-border pt-3">
+            {news.map((n) => (
+              <li key={n.url}>
+                <a
+                  href={n.url}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  className="inline-flex items-start gap-1.5 text-sm font-semibold"
+                >
+                  {n.title}
+                  <ArrowUpRight aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+                </a>
+                {n.source && <p className="text-xs text-muted-foreground">{n.source}</p>}
+              </li>
+            ))}
+          </ul>
+        )}
+        <Link href={routes.updates} className={cn(buttonVariants({ variant: "outline", size: "sm" }), "mt-3 w-full gap-2 sm:w-auto")}>
+          View more <ArrowRight className="size-4" aria-hidden="true" />
+        </Link>
       </section>
       {notes.length > 0 && (
         <section aria-labelledby="recent-notes-heading" className="space-y-4 sm:space-y-6">

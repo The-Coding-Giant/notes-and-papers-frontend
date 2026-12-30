@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "@/components/shared/link";
 import { JsonLdScript } from "@/components/shared/json-ld";
+import { ShowMoreList } from "@/components/shared/show-more-list";
 import { ProsePage } from "@/components/shared/prose-page";
 import { getLatestPapers, getUpdates } from "@/lib/api/public";
 import { paperHref, routes } from "@/lib/routes";
@@ -40,23 +41,27 @@ export default async function UpdatesPage() {
         <p className="text-muted-foreground">
           The most recent previous year papers on the site. Use them to see how a question paper is built before an exam.
         </p>
-        <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 [&_li]:m-0 [&_li]:list-none [&_li]:p-0">
-          {papers.map((p) => (
-            <li key={p.slug}>
-              <Link href={paperHref(p)} className="flex h-full items-center border-2 border-border bg-card p-3 text-sm no-underline shadow-hard-sm hover:bg-primary/20">
-                {p.title}
-              </Link>
-            </li>
+        <ShowMoreList
+          className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 [&_li]:m-0 [&_li]:list-none [&_li]:p-0"
+          items={papers.map((p) => (
+            <Link
+              key={p.slug}
+              href={paperHref(p)}
+              className="flex h-full items-center border-2 border-border bg-card p-3 text-sm no-underline shadow-hard-sm hover:bg-primary/20"
+            >
+              {p.title}
+            </Link>
           ))}
-        </ul>
+        />
       </section>
 
       {shown.map((topic) => (
         <section key={topic.key} aria-labelledby={`t-${topic.key}`} className="space-y-3">
           <h2 id={`t-${topic.key}`}>{topic.label}: latest news</h2>
-          <ul className="m-0 list-none space-y-2 p-0 [&_li]:ml-0 [&_li]:list-none">
-            {topic.items.map((item) => (
-              <li key={item.url} className="border-b border-border pb-2">
+          <ShowMoreList
+            className="m-0 list-none space-y-2 p-0 [&_li]:ml-0 [&_li]:list-none [&_li>div]:border-b [&_li>div]:border-border [&_li>div]:pb-2"
+            items={topic.items.map((item) => (
+              <div key={item.url}>
                 <a
                   href={item.url}
                   target="_blank"
@@ -71,9 +76,9 @@ export default async function UpdatesPage() {
                   {item.source ? " · " : ""}
                   {dateFormat.format(new Date(item.published))}
                 </p>
-              </li>
+              </div>
             ))}
-          </ul>
+          />
         </section>
       ))}
 

@@ -270,6 +270,18 @@
 /* ...except for a button or tag that has its own dark/light background inside a yellow area (for example "Request a paper"
    on the yellow call-to-action): it keeps its own text colour, and so does everything inside it. */
 
+/* The small shaking download button on paper pages. */
+@keyframes dl-shake {
+  0%, 55%, 100% { transform: translate(0, 0) rotate(0); }
+  60% { transform: translate(-2px, 0) rotate(-12deg); }
+  66% { transform: translate(2px, 0) rotate(12deg); }
+  72% { transform: translate(-2px, 0) rotate(-10deg); }
+  78% { transform: translate(2px, 0) rotate(10deg); }
+  84% { transform: translate(-1px, 0) rotate(-6deg); }
+  90% { transform: translate(1px, 0) rotate(6deg); }
+}
+.dl-shake { animation: dl-shake 2.2s ease-in-out infinite; }
+
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0.01ms !important;
