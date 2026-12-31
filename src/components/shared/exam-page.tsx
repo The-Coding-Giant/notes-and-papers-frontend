@@ -385,7 +385,7 @@ export async function ExamDetailView({ slug, page = 1 }: { slug: string; page?: 
                                   </span>
                                   <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
                                     {papers.length > 1 && (
-                                      <span className="border border-border/60 bg-muted px-1.5 py-0.2 text-[11px] font-bold uppercase">
+                                      <span className="border border-border/60 bg-muted px-1.5 py-0.2 text-xs font-bold uppercase">
                                         Paper #{pIndex + 1}
                                       </span>
                                     )}

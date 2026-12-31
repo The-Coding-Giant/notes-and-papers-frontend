@@ -24,6 +24,7 @@ export function PaperDownloadLink({ slug }: { slug: string }) {
       <Link
         href={needsLogin ? `/login?next=${encodeURIComponent(download)}` : download}
         prefetch={false}
+        rel="nofollow"
         className="inline-flex min-h-12 w-full items-center justify-center gap-2 border-2 border-border bg-primary px-3 py-2 text-center text-sm font-bold uppercase text-primary-foreground shadow-hard hover:bg-primary/95 active:translate-x-0.5 active:translate-y-0.5"
       >
         <Download className="size-5 shrink-0" aria-hidden="true" />

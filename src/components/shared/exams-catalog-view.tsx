@@ -197,7 +197,7 @@ export function ExamsCatalogView({
                               >
                                 <DomainIcon className="size-4 shrink-0 sm:size-5" aria-hidden="true" />
                               </span>
-                              <span className="hidden sm:inline eyebrow border border-border/40 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                              <span className="hidden sm:inline eyebrow border border-border/40 px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-muted-foreground">
                                 {e.kind === "board" ? "School Board" : domain.label}
                               </span>
                             </div>
@@ -276,7 +276,7 @@ export function ExamsCatalogView({
                           >
                             <DomainIcon className="size-4 shrink-0 sm:size-5" aria-hidden="true" />
                           </span>
-                          <span className="hidden sm:inline eyebrow border border-border/40 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                          <span className="hidden sm:inline eyebrow border border-border/40 px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-muted-foreground">
                             {e.kind === "board" ? "School Board" : e.domainLabel}
                           </span>
                         </div>

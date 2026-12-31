@@ -256,7 +256,7 @@ export function RbseChannelView({
                       setActiveStream("all");
                       setSubjectSearch("");
                     }}
-                    className="inline-flex items-center gap-1 text-[11px] font-bold text-destructive hover:underline ml-2"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-destructive hover:underline ml-2"
                   >
                     <X className="size-3" /> Clear filters
                   </button>
@@ -411,7 +411,7 @@ export function RbseChannelView({
                       setActiveYear("all");
                       setPaperSearch("");
                     }}
-                    className="inline-flex items-center gap-1 text-[11px] font-bold text-destructive hover:underline ml-2"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-destructive hover:underline ml-2"
                   >
                     <X className="size-3" /> Clear all
                   </button>
@@ -434,7 +434,7 @@ export function RbseChannelView({
             {/* Exam Sub-type Filter Tabs */}
             {subtypeGroups.length > 1 && (
               <div className="space-y-1.5">
-                <span className="text-[11px] font-bold uppercase text-muted-foreground">
+                <span className="text-xs font-bold uppercase text-muted-foreground">
                   Examination Type:
                 </span>
                 <div className="flex flex-wrap gap-1.5">
@@ -470,7 +470,7 @@ export function RbseChannelView({
             {/* Year Filter Bar */}
             {availableYears.length > 1 && (
               <div className="space-y-1.5">
-                <span className="text-[11px] font-bold uppercase text-muted-foreground">
+                <span className="text-xs font-bold uppercase text-muted-foreground">
                   Filter by Year:
                 </span>
                 <div className="flex flex-wrap gap-1 text-xs">

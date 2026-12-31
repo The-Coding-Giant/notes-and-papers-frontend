@@ -246,7 +246,7 @@ export default async function CoursePage(props: PageProps<"/universities/[univer
                     <span className="font-display text-lg uppercase tracking-wider text-foreground">
                       {item.name}
                     </span>
-                    <span className="text-[11px] text-muted-foreground truncate font-medium">
+                    <span className="text-xs text-muted-foreground truncate font-medium">
                       {item.label}
                     </span>
                   </Link>

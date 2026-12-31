@@ -42,12 +42,12 @@ export function RbseCardGrid({
                   {(it.badge || it.tag) && (
                     <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
                       {it.badge && (
-                        <span className="border border-border bg-primary px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide">
+                        <span className="border border-border bg-primary px-2 py-0.5 text-xs font-bold uppercase tracking-wide">
                           {it.badge}
                         </span>
                       )}
                       {it.tag && (
-                        <span className="border border-border bg-card px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
+                        <span className="border border-border bg-card px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-muted-foreground">
                           {it.tag}
                         </span>
                       )}
@@ -134,11 +134,11 @@ export function RbseYearList({ groups }: { groups: SubtypeGroup[] }) {
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
-                          <span className="border border-border bg-primary px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide">
+                          <span className="border border-border bg-primary px-2 py-0.5 text-xs font-bold uppercase tracking-wide">
                             {type}
                           </span>
                           {paper.year && (
-                            <span className="border border-border bg-card px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
+                            <span className="border border-border bg-card px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-muted-foreground">
                               {paper.year}
                             </span>
                           )}

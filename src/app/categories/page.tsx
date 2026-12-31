@@ -119,7 +119,7 @@ export default async function CategoriesPage() {
                       <li key={e.slug}>
                         <Link
                           href={`/exams/${e.slug}`}
-                          className="eyebrow inline-block border border-border bg-background px-2 py-0.5 text-[11px] text-foreground hover:bg-primary hover:text-primary-foreground transition-colors"
+                          className="eyebrow inline-block border border-border bg-background px-2 py-0.5 text-xs text-foreground hover:bg-primary hover:text-primary-foreground transition-colors"
                         >
                           {cleanExamTitle(e.name, e.slug)}
                         </Link>

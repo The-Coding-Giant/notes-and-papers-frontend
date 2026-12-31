@@ -75,7 +75,7 @@ export function NavLinks({ items }: { items: NavItem[] }) {
               className="flex flex-col items-center justify-center p-2 text-center border-2 border-border/40 hover:border-border hover:bg-primary/20 transition-all shadow-hard-sm"
             >
               <School className="size-4 text-muted-foreground mb-1" />
-              <span className="text-[11px] font-extrabold uppercase tracking-wide">All Boards</span>
+              <span className="text-xs font-extrabold uppercase tracking-wide">All Boards</span>
               <span className="text-[10px] text-muted-foreground">CBSE, UP, ICSE</span>
             </Link>
             <Link
@@ -83,7 +83,7 @@ export function NavLinks({ items }: { items: NavItem[] }) {
               className="flex flex-col items-center justify-center p-2 text-center border-2 border-border/40 hover:border-border hover:bg-primary/20 transition-all shadow-hard-sm"
             >
               <GraduationCap className="size-4 text-muted-foreground mb-1" />
-              <span className="text-[11px] font-extrabold uppercase tracking-wide">Universities</span>
+              <span className="text-xs font-extrabold uppercase tracking-wide">Universities</span>
               <span className="text-[10px] text-muted-foreground">Full Catalog</span>
             </Link>
             <Link
@@ -91,7 +91,7 @@ export function NavLinks({ items }: { items: NavItem[] }) {
               className="flex flex-col items-center justify-center p-2 text-center border-2 border-border/40 hover:border-border hover:bg-primary/20 transition-all shadow-hard-sm"
             >
               <ScrollText className="size-4 text-muted-foreground mb-1" />
-              <span className="text-[11px] font-extrabold uppercase tracking-wide">Competitive</span>
+              <span className="text-xs font-extrabold uppercase tracking-wide">Competitive</span>
               <span className="text-[10px] text-muted-foreground">UPSC, GATE, SSC</span>
             </Link>
           </div>

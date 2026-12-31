@@ -264,9 +264,7 @@ export default async function NotePage(props: PageProps<"/notes/[slug]">) {
         <footer className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
           <p>Notes &amp; Papers · AI-assisted revision notes · Updated {chapter.dateModified}</p>
           <p>
-            The earlier edition referenced{" "}
-            <a href={chapter.previousSourceUrl} rel="noopener noreferrer" className="text-link underline">Nextoper</a>.
-            {" "}<Link href={routes.contact} className="text-link underline">Suggest a correction</Link>
+            <Link href={routes.contact} className="text-link underline">Suggest a correction</Link>
           </p>
         </footer>
       </article>

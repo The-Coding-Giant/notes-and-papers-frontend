@@ -391,7 +391,7 @@ export function ExamsSection({ initial }: { initial: ExamSummary[] | null }) {
                     >
                       <DomainIcon className="size-5" aria-hidden="true" />
                     </span>
-                    <span className="hidden eyebrow border border-border/40 px-1.5 py-0.5 text-[11px] text-muted-foreground sm:inline">
+                    <span className="hidden eyebrow border border-border/40 px-1.5 py-0.5 text-xs text-muted-foreground sm:inline">
                       {e.kind === "board" ? "School Board" : domain.label}
                     </span>
                   </span>

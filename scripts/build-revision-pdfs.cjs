@@ -38,8 +38,7 @@ function content(chapter, grade) {
   <h2>${h("Check your understanding","अभ्यास के प्रश्न")}</h2>
   ${chapter.practice.map((x,i)=>`<article><h3>${i+1}. ${t(x.q)}</h3><p>${t(x.a)}</p></article>`).join("")}
   <footer><a href="https://notesandpapers.in/notes/${chapter.slug}">Notes &amp; Papers</a>
-    · ${h("AI-assisted revision notes","एआई की मदद से तैयार नोट्स")} · ${t(chapter.dateModified)}<br>
-    ${h("Earlier edition reference","पुराने संस्करण का संदर्भ")} · <a href="${t(chapter.previousSourceUrl)}">Nextoper</a>
+    · ${h("AI-assisted revision notes","एआई की मदद से तैयार नोट्स")} · ${t(chapter.dateModified)}
   </footer></body></html>`;
 }
 

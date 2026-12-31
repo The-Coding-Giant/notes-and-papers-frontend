@@ -54,11 +54,15 @@ export const getSubject = (u: string, course: string, term: string, subject: str
     revalidate: 2592000,
   });
 
-export const getPaper = (slug: string) =>
-  apiFetchOrNull<PaperDetail>(`/papers/${slug}`, {
+/** The site never names or links the websites a paper was found on, so those two fields are dropped here (they would
+ * otherwise travel to the browser inside the page data even when nothing shows them). */
+export const getPaper = async (slug: string) => {
+  const paper = await apiFetchOrNull<PaperDetail>(`/papers/${slug}`, {
     tags: [tags.paper(slug)],
     revalidate: 2592000,
   });
+  return paper ? { ...paper, source_site: null, source_url: null } : paper;
+};
 
 /** Renamed slugs: `{ new_slug }` or null. The page then 301s to the new URL. */
 export const getPaperRedirect = (slug: string) =>

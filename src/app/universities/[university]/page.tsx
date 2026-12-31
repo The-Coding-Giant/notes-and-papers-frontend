@@ -125,7 +125,7 @@ export default async function UniversityPage(props: PageProps<"/universities/[un
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
-                      <span className="inline-flex items-center gap-1 border border-border bg-primary px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide">
+                      <span className="inline-flex items-center gap-1 border border-border bg-primary px-2 py-0.5 text-xs font-bold uppercase tracking-wide">
                         {c.scheme === "semester" ? (
                           <>
                             <CalendarDays className="size-3" aria-hidden="true" />
@@ -141,7 +141,7 @@ export default async function UniversityPage(props: PageProps<"/universities/[un
                         )}
                       </span>
                       {c.level && (
-                        <span className="border border-border bg-card px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
+                        <span className="border border-border bg-card px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-muted-foreground">
                           {c.level === "UG" ? "Undergraduate" : c.level === "PG" ? "Postgraduate" : c.level}
                         </span>
                       )}

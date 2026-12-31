@@ -48,12 +48,12 @@ export function InteractiveCardLink({
               </span>
             ) : null}
             {loading ? (
-              <span className="inline-flex items-center gap-1.5 border border-border bg-primary px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-primary-foreground shadow-hard-sm animate-pulse ml-auto">
+              <span className="inline-flex items-center gap-1.5 border border-border bg-primary px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-primary-foreground shadow-hard-sm animate-pulse ml-auto">
                 <Loader2 className="size-3 animate-spin" />
                 Opening...
               </span>
             ) : badge ? (
-              <span className="border border-border bg-background px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-auto">
+              <span className="border border-border bg-background px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-muted-foreground ml-auto">
                 {badge}
               </span>
             ) : null}

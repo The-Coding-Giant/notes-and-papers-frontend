@@ -167,7 +167,7 @@ export function DownloadManager({
       {/* HEADER / STATUS CARD */}
       <section className="border border-border bg-card p-4 sm:border-2 sm:p-10 sm:shadow-hard">
         <div className="space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-border pb-4">
+          <div className="flex flex-wrap items-center justify-center gap-3 border-b-2 border-border pb-4 sm:justify-between">
             <span className="eyebrow flex items-center gap-2 border-2 border-border bg-primary px-3 py-1 font-bold shadow-hard-sm">
               <FileCheck className="size-4" aria-hidden="true" />
               {downloaded ? "Download started" : "Preparing PDF"}
@@ -177,7 +177,7 @@ export function DownloadManager({
             </span>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-3 text-center sm:text-left">
             <h1 className="text-2xl font-display uppercase tracking-wider sm:text-5xl lg:text-6xl break-words leading-tight">
               {paper.title}
             </h1>
@@ -250,8 +250,8 @@ export function DownloadManager({
           )}
           {/* COOL CELEBRATORY MESSAGE WHEN DOWNLOADED */}
           {downloaded && (
-            <div className="space-y-4 border-2 border-border bg-primary p-6 text-primary-foreground shadow-hard sm:p-8">
-              <div className="flex items-start gap-4">
+            <div className="space-y-4 border-2 border-border bg-primary p-6 text-center text-primary-foreground shadow-hard sm:p-8">
+              <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-start sm:gap-4 sm:text-left">
                 <div className="grid size-12 shrink-0 place-items-center border-2 border-border bg-card text-foreground shadow-hard-sm">
                   <Bot className="size-7 text-primary" aria-hidden="true" />
                 </div>
@@ -265,18 +265,18 @@ export function DownloadManager({
                 </div>
               </div>
 
-              <div className="flex flex-col gap-3 pt-3 sm:flex-row sm:flex-wrap">
+              <div className="flex flex-col gap-3 pt-3 sm:flex-row sm:flex-wrap sm:justify-center">
                 <Button
                   onClick={() => void triggerFileDownload()}
                   disabled={isDownloading}
-                  className="border-2 border-border bg-card text-foreground font-bold uppercase tracking-wider shadow-hard-sm hover:shadow-hard active:translate-x-0.5 active:translate-y-0.5"
+                  className="justify-center border-2 border-border bg-card text-foreground font-bold uppercase tracking-wider shadow-hard-sm hover:shadow-hard active:translate-x-0.5 active:translate-y-0.5"
                 >
                   <RefreshCw className={`mr-2 size-4 ${isDownloading ? "animate-spin" : ""}`} />
                   Download again
                 </Button>
                 <Link
                   href={routes.paper(paper.slug)}
-                  className="inline-flex h-11 items-center gap-2 border-2 border-border bg-background px-5 text-sm font-bold uppercase tracking-wider text-foreground shadow-hard-sm hover:bg-card active:translate-x-0.5 active:translate-y-0.5"
+                  className="inline-flex h-11 items-center justify-center gap-2 border-2 border-border bg-background px-5 text-sm font-bold uppercase tracking-wider text-foreground shadow-hard-sm hover:bg-card active:translate-x-0.5 active:translate-y-0.5"
                 >
                   <ArrowLeft className="size-4" />
                   Back to paper
@@ -284,7 +284,7 @@ export function DownloadManager({
                 <Button
                   variant="outline"
                   onClick={copyShareLink}
-                  className="border-2 border-border bg-card text-foreground font-bold uppercase tracking-wider shadow-hard-sm hover:shadow-hard"
+                  className="justify-center border-2 border-border bg-card text-foreground font-bold uppercase tracking-wider shadow-hard-sm hover:shadow-hard"
                 >
                   <Share2 className="mr-2 size-4" />
                   Share paper
@@ -297,7 +297,7 @@ export function DownloadManager({
 
       {/* SUGGESTIONS & RELATED EXPLORATION */}
       <section className="space-y-5 border-t-2 border-border pt-10">
-        <div className="space-y-1">
+        <div className="space-y-1 text-center sm:text-left">
           <span className="hidden eyebrow bg-primary px-2.5 py-1 text-primary-foreground font-bold tracking-wider shadow-hard-sm sm:inline-block">
             Keep Practicing
           </span>
@@ -315,7 +315,7 @@ export function DownloadManager({
           </div>
         )}
 
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap justify-center gap-3 sm:justify-start">
           {paper.subject_name && (
             <Link
               href={`/search?q=${encodeURIComponent(paper.subject_name)}`}

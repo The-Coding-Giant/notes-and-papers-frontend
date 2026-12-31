@@ -115,18 +115,15 @@ export function SocialCommunityPopup() {
       onMouseLeave={() => setPaused(false)}
       onTouchStart={() => setPaused(true)}
       onTouchEnd={() => setPaused(false)}
-      style={{
-        bottom: "max(1rem, env(safe-area-inset-bottom, 1rem))",
-      }}
       className={cn(
-        "fixed inset-x-3 sm:inset-x-auto sm:right-6 z-[999] sm:w-[380px] max-w-md mx-auto sm:mx-0",
+        "fixed inset-x-3 bottom-[5.25rem] sm:inset-x-auto sm:bottom-6 sm:right-6 z-[999] sm:w-[380px] max-w-md mx-auto sm:mx-0",
         "border-2 border-border bg-card p-4 sm:p-5 shadow-hard-lg transition-all duration-350 ease-out",
         visible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0 pointer-events-none",
       )}
     >
       {/* HEADER & CLOSE BUTTON */}
       <div className="flex items-center justify-between gap-2 mb-2.5">
-        <span className="eyebrow flex items-center gap-1.5 border border-border bg-primary px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-primary-foreground shadow-hard-sm">
+        <span className="eyebrow flex items-center gap-1.5 border border-border bg-primary px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-primary-foreground shadow-hard-sm">
           <span className="size-2 rounded-full bg-accent animate-ping" />
           Community Alerts
         </span>

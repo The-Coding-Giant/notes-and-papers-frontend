@@ -287,15 +287,9 @@ export async function PaperPage({
 
       <PaperPractice paper={p} />
 
-      {p.source_site && p.source_url && (
-        <p className="max-w-5xl text-sm text-muted-foreground">
-          Archive source{" "}
-          <a href={p.source_url} target="_blank" rel="noopener noreferrer nofollow" className="underline">
-            {p.source_site.replace(/^www\./, "")}
-          </a>
-          . The paper belongs to its respective owner. Owners can ask us to remove it from the Contact page.
-        </p>
-      )}
+      <p className="max-w-5xl text-sm text-muted-foreground">
+        The paper belongs to its respective owner. Owners can ask us to remove it from the Contact page.
+      </p>
 
       {cleanedExcerpt && (
         <details className="max-w-5xl border-b border-border pb-4">

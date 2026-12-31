@@ -35,7 +35,6 @@ interface ChapterContent {
   dateModified: string;
   sections: { id: string; heading: string; body: string }[];
   practice: { q: string; a: string }[];
-  previousSourceUrl: string;
 }
 
 export interface SchoolNote extends ChapterContent {
@@ -88,7 +87,10 @@ export function schoolChapterTitle(chapter: SchoolNote) {
   const focus = topic.length + context.length + 3 > 60 && topic.includes(": ")
     ? topic.slice(topic.indexOf(": ") + 2)
     : topic;
-  return searchTitle(focus, context, `Class ${chapter.grade} Notes`);
+  // Searchers look for the summary and the questions, so lead with those when the title has room.
+  const rich = `Class ${chapter.grade} ${schoolSubjectName(chapter.subject)} Summary, Questions & Answers`;
+  const mid = `Class ${chapter.grade} ${schoolSubjectName(chapter.subject)} Summary & Questions`;
+  return searchTitle(focus, rich, mid, context, `Class ${chapter.grade} Notes`);
 }
 
 export const notesCrumbs = [{ name: "Notes", path: routes.notes }];
@@ -110,5 +112,10 @@ export function schoolChapterTopics(chapter: SchoolNote) {
 }
 
 export function schoolChapterDescription(chapter: SchoolNote) {
-  return clip(chapter.description, 155);
+  // One unique, keyword-rich sentence per chapter: what it is, what is inside, and that it is free.
+  const subject = schoolSubjectName(chapter.subject);
+  return clip(
+    `${chapter.title} Class ${chapter.grade} ${subject} notes: chapter summary, important questions and answers. Free PDF download.`,
+    155,
+  );
 }

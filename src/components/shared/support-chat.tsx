@@ -456,7 +456,7 @@ function SupportChatWidget({ user, isPending }: { user: Me | null; isPending: bo
                 >
                   Support Chat
                 </h2>
-                <p className="hidden text-[11px] text-muted-foreground font-medium mt-0.5 sm:block">
+                <p className="hidden text-xs text-muted-foreground font-medium mt-0.5 sm:block">
                   Direct 1-on-1 help with our team
                 </p>
               </div>
@@ -474,7 +474,7 @@ function SupportChatWidget({ user, isPending }: { user: Me | null; isPending: bo
                     setModalAnim("happy");
                   }
                 }}
-                className={`hidden sm:inline-flex items-center gap-1 border-2 border-border px-2 py-1 text-[11px] font-black uppercase tracking-wider shadow-hard-sm transition-all hover:bg-muted active:translate-x-0.5 active:translate-y-0.5 cursor-pointer ${
+                className={`hidden sm:inline-flex items-center gap-1 border-2 border-border px-2 py-1 text-xs font-black uppercase tracking-wider shadow-hard-sm transition-all hover:bg-muted active:translate-x-0.5 active:translate-y-0.5 cursor-pointer ${
                   mode === "guide"
                     ? "bg-primary text-primary-foreground"
                     : "bg-card text-foreground"
@@ -522,7 +522,7 @@ function SupportChatWidget({ user, isPending }: { user: Me | null; isPending: bo
                     <Sparkles className="size-2.5" aria-hidden="true" />
                     Tour
                   </span>
-                  <span className="eyebrow text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
+                  <span className="eyebrow text-xs font-bold uppercase tracking-wide text-muted-foreground">
                     Step {currentStep + 1} of {tourSteps.length} · {currentTour.badge}
                   </span>
                 </div>
@@ -547,7 +547,7 @@ function SupportChatWidget({ user, isPending }: { user: Me | null; isPending: bo
                   </div>
                 </div>
 
-                <div className="flex items-start gap-2 border-l-2 border-primary bg-muted/40 px-2.5 py-2 text-[11px] text-muted-foreground">
+                <div className="flex items-start gap-2 border-l-2 border-primary bg-muted/40 px-2.5 py-2 text-xs text-muted-foreground">
                   <HelpCircle
                     className="size-3.5 shrink-0 mt-0.5 text-primary"
                     aria-hidden="true"
@@ -562,7 +562,7 @@ function SupportChatWidget({ user, isPending }: { user: Me | null; isPending: bo
                     <Link
                       href={currentTour.action.href}
                       onClick={() => setIsOpen(false)}
-                      className="inline-flex items-center gap-1 border border-border bg-card px-2 py-1 text-[11px] font-bold uppercase tracking-wider shadow-hard-sm transition-all hover:bg-muted active:translate-x-0.5 active:translate-y-0.5"
+                      className="inline-flex items-center gap-1 border border-border bg-card px-2 py-1 text-xs font-bold uppercase tracking-wider shadow-hard-sm transition-all hover:bg-muted active:translate-x-0.5 active:translate-y-0.5"
                     >
                       <span>{currentTour.action.label}</span>
                     </Link>
@@ -573,7 +573,7 @@ function SupportChatWidget({ user, isPending }: { user: Me | null; isPending: bo
                       <button
                         type="button"
                         onClick={handleTourPrev}
-                        className="inline-flex items-center gap-1 border-2 border-border bg-card px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider shadow-hard-sm transition-all hover:bg-muted active:translate-x-0.5 active:translate-y-0.5 cursor-pointer"
+                        className="inline-flex items-center gap-1 border-2 border-border bg-card px-2.5 py-1 text-xs font-bold uppercase tracking-wider shadow-hard-sm transition-all hover:bg-muted active:translate-x-0.5 active:translate-y-0.5 cursor-pointer"
                       >
                         <ArrowLeft className="size-3" aria-hidden="true" />
                         <span>Back</span>
@@ -583,7 +583,7 @@ function SupportChatWidget({ user, isPending }: { user: Me | null; isPending: bo
                     <button
                       type="button"
                       onClick={handleTourNext}
-                      className="inline-flex items-center gap-1 border-2 border-border bg-primary px-3 py-1 text-[11px] font-bold uppercase tracking-wider shadow-hard-sm text-primary-foreground transition-all hover:shadow-hard active:translate-x-0.5 active:translate-y-0.5 cursor-pointer"
+                      className="inline-flex items-center gap-1 border-2 border-border bg-primary px-3 py-1 text-xs font-bold uppercase tracking-wider shadow-hard-sm text-primary-foreground transition-all hover:shadow-hard active:translate-x-0.5 active:translate-y-0.5 cursor-pointer"
                     >
                       <span>{currentStep === tourSteps.length - 1 ? "Done" : "Next"}</span>
                       {currentStep === tourSteps.length - 1 ? (
@@ -598,7 +598,7 @@ function SupportChatWidget({ user, isPending }: { user: Me | null; isPending: bo
                 <button
                   type="button"
                   onClick={() => setMode("chat")}
-                  className="w-full text-center text-[11px] font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground py-1 cursor-pointer"
+                  className="w-full text-center text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground py-1 cursor-pointer"
                 >
                   ← Back to Chat
                 </button>
@@ -683,7 +683,7 @@ function SupportChatWidget({ user, isPending }: { user: Me | null; isPending: bo
                     key={chip.id}
                     type="button"
                     onClick={() => handleChipClick(chip)}
-                    className="inline-flex items-center gap-1 border border-border bg-card hover:bg-primary/20 px-2 py-1 text-[11px] font-bold tracking-tight shadow-hard-sm active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-1 border border-border bg-card hover:bg-primary/20 px-2 py-1 text-xs font-bold tracking-tight shadow-hard-sm active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-colors"
                   >
                     <span>{chip.icon}</span>
                     <span>{chip.label}</span>

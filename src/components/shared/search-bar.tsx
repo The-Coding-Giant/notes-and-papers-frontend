@@ -231,7 +231,7 @@ export function SearchBar({
                   setOpen(true);
                   setActive(-1);
                 }}
-                className="p-1 text-muted-foreground hover:text-foreground"
+                className="-m-2 p-3 text-muted-foreground hover:text-foreground"
                 aria-label="Clear search input"
               >
                 <X className="size-4" aria-hidden="true" />

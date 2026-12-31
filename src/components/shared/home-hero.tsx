@@ -101,19 +101,19 @@ export function HomeHero() {
             <span className={`grid size-11 place-items-center border-2 border-border shadow-hard-xs ${tone}`}>
               <Icon className="size-5" aria-hidden="true" />
             </span>
-            <span className="text-[11px] font-bold uppercase tracking-wide">{label}</span>
+            <span className="text-xs font-bold uppercase tracking-wide">{label}</span>
           </Link>
         ))}
       </nav>
 
       <div className="space-y-2 sm:hidden">
-        <p className="text-[11px] font-black uppercase tracking-wider text-muted-foreground">Popular</p>
+        <p className="text-xs font-black uppercase tracking-wider text-muted-foreground">Popular</p>
         <div className="flex flex-wrap gap-2">
           {POPULAR.filter((q) => POPULAR_PHONE.includes(q.label)).map((q) => (
             <Link
               key={q.label}
               href={q.href}
-              className="inline-flex min-h-9 items-center border-2 border-border bg-card px-3 text-xs font-bold shadow-hard-xs active:translate-x-0.5 active:translate-y-0.5"
+              className="inline-flex min-h-11 items-center border-2 border-border bg-card px-3 text-xs font-bold shadow-hard-xs active:translate-x-0.5 active:translate-y-0.5"
             >
               {q.label}
             </Link>

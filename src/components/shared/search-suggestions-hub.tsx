@@ -151,7 +151,7 @@ export function SearchSuggestionsHub({ onSelectQuery }: { onSelectQuery: (q: str
                 </span>
                 <span className="min-w-0">
                   <span className="block text-base font-extrabold leading-tight">{label}</span>
-                  <span className="block text-[11px] leading-tight text-muted-foreground">{hint}</span>
+                  <span className="block text-xs leading-tight text-muted-foreground">{hint}</span>
                 </span>
               </Link>
             ))}
@@ -277,7 +277,7 @@ export function SearchSuggestionsHub({ onSelectQuery }: { onSelectQuery: (q: str
                   <span className="font-display text-xl uppercase tracking-wider text-foreground">
                     {course.name}
                   </span>
-                  <p className="text-[11px] text-muted-foreground truncate font-medium">
+                  <p className="text-xs text-muted-foreground truncate font-medium">
                     {course.label}
                   </p>
                 </div>
@@ -305,7 +305,7 @@ export function SearchSuggestionsHub({ onSelectQuery }: { onSelectQuery: (q: str
                 <span className="font-display text-base uppercase tracking-wider text-foreground">
                   {exam.name}
                 </span>
-                <p className="text-[11px] text-muted-foreground truncate font-medium">
+                <p className="text-xs text-muted-foreground truncate font-medium">
                   {exam.label}
                 </p>
               </Link>

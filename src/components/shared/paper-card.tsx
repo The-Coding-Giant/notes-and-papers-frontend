@@ -28,7 +28,7 @@ export function PaperCard({ paper, index, totalInGroup }: PaperCardProps) {
         {(showNumbering || paper.kind !== "question_paper" || paper.language || paper.paper_code) && (
           <span className="flex min-w-0 max-w-full flex-wrap items-center gap-1.5">
             {showNumbering && (
-              <span className="hidden border border-border/60 bg-muted px-1.5 py-0.2 text-[11px] font-bold uppercase sm:inline">
+              <span className="hidden border border-border/60 bg-muted px-1.5 py-0.2 text-xs font-bold uppercase sm:inline">
                 Paper #{index + 1}
               </span>
             )}
