@@ -1,7 +1,7 @@
 import Link from "@/components/shared/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { withoutStraySuffix } from "@/lib/stray-suffix";
-import { Clock } from "lucide-react";
+import { Clock, Download } from "lucide-react";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { FaqAccordion } from "@/components/shared/faq-accordion";
 import { JsonLdScript } from "@/components/shared/json-ld";
@@ -212,9 +212,14 @@ export async function PaperPage({
           {metadataDetails}
         </details>
 
+        <a
+          href="#download"
+          className="dl-wiggle order-4 inline-flex min-h-12 w-full items-center justify-center gap-2 border-2 border-border bg-primary px-4 py-2 text-sm font-bold uppercase text-primary-foreground shadow-hard sm:w-auto"
+        >
+          <Download className="size-5 shrink-0" aria-hidden="true" />
+          Jump to download
+        </a>
       </header>
-
-      <AdSlot kind="banner" />
 
       <section aria-labelledby="about-heading" className="max-w-3xl space-y-3">
         <h2 id="about-heading" className="text-xl sm:text-3xl">About this paper</h2>
@@ -311,8 +316,6 @@ export async function PaperPage({
           </blockquote>
         </details>
       )}
-
-      <AdSlot kind="banner" />
 
       <section
         id="download"
