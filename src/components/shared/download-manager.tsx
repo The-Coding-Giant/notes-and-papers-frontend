@@ -165,6 +165,8 @@ export function DownloadManager({
 
   return (
     <div className="space-y-8 sm:space-y-12">
+      <AdSlot kind="banner" />
+
       {/* HEADER / STATUS CARD */}
       <section className="border border-border bg-card p-4 sm:border-2 sm:p-10 sm:shadow-hard">
         <div className="space-y-6">

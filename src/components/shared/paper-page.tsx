@@ -288,6 +288,8 @@ export async function PaperPage({
         </section>
       )}
 
+      <AdSlot kind="banner" />
+
       <PaperPractice paper={p} />
 
       <p className="max-w-5xl text-sm text-muted-foreground">
