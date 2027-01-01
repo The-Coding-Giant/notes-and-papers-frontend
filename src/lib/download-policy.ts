@@ -25,8 +25,22 @@ export async function freeDownloads(): Promise<number | null> {
   return null;
 }
 
-export async function guestDownloadsUsed() {
+export const FREE_WINDOW_SECONDS = 24 * 60 * 60;
+
+/** The guest's free downloads inside the current 24-hour window. The cookie is "<count>.<window start in seconds>";
+ * once a day has passed since the first download of the window, the count starts again. */
+export async function guestWindow(): Promise<{ used: number; start: number | null }> {
   const store = await cookies();
-  const count = Number.parseInt(store.get(FREE_COOKIE)?.value ?? "", 10);
-  return Number.isSafeInteger(count) && count > 0 ? count : 0;
+  const [countPart, startPart] = (store.get(FREE_COOKIE)?.value ?? "").split(".");
+  const count = Number.parseInt(countPart ?? "", 10);
+  const start = Number.parseInt(startPart ?? "", 10);
+  if (!Number.isSafeInteger(count) || count <= 0) return { used: 0, start: null };
+  // An older cookie without a start time begins its window now.
+  if (!Number.isSafeInteger(start)) return { used: count, start: null };
+  if (Date.now() / 1000 - start >= FREE_WINDOW_SECONDS) return { used: 0, start: null };
+  return { used: count, start };
+}
+
+export async function guestDownloadsUsed() {
+  return (await guestWindow()).used;
 }

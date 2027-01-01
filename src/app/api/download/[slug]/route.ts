@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getAccessToken } from "@/lib/auth/session";
-import { DEFAULT_FREE_DOWNLOADS, FREE_COOKIE, freeDownloads, guestDownloadsUsed } from "@/lib/download-policy";
+import { DEFAULT_FREE_DOWNLOADS, FREE_COOKIE, FREE_WINDOW_SECONDS, freeDownloads, guestWindow } from "@/lib/download-policy";
 import { API_URL } from "@/lib/env";
 
 /** How many papers a visitor may download before the site asks them to log in: the admin's setting (Settings -> Downloads before
@@ -21,10 +21,13 @@ export async function GET(req: Request, ctx: { params: Promise<{ slug: string }>
   const token = await getAccessToken();
 
   let used = 0;
+  let windowStart = Math.floor(Date.now() / 1000);
   let freeTotal = 0;
   if (!token) {
     freeTotal = (await freeDownloads()) ?? DEFAULT_FREE_DOWNLOADS;
-    used = await guestDownloadsUsed();
+    const win = await guestWindow();
+    used = win.used;
+    if (win.start !== null) windowStart = win.start;
     if (used >= freeTotal) return toLogin(req, slug);
   }
 
@@ -40,7 +43,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ slug: string }>
   }).catch(() => null);
 
   // A signed-out visitor's count only goes up when a file is really sent.
-  const free = token ? null : { used: used + 1, total: freeTotal };
+  const free = token ? null : { used: used + 1, total: freeTotal, start: windowStart };
 
   if (upstream?.status === 200 && upstream.body) return pdf(upstream.body, slug, free);
 
@@ -79,18 +82,19 @@ function unavailable() {
   });
 }
 
-function countCookie(used: number) {
-  return `${FREE_COOKIE}=${used}; Path=/; Max-Age=${60 * 60 * 24 * 365}; HttpOnly; SameSite=Lax; Secure`;
+function countCookie(used: number, start: number) {
+  const left = Math.max(60, start + FREE_WINDOW_SECONDS - Math.floor(Date.now() / 1000));
+  return `${FREE_COOKIE}=${used}.${start}; Path=/; Max-Age=${left}; HttpOnly; SameSite=Lax; Secure`;
 }
 
-function linkOnly(url: string, free: { used: number; total: number } | null) {
+function linkOnly(url: string, free: { used: number; total: number; start: number } | null) {
   const headers = new Headers({ "Content-Type": "application/json", "Cache-Control": "no-store" });
-  if (free) headers.append("Set-Cookie", countCookie(free.used));
+  if (free) headers.append("Set-Cookie", countCookie(free.used, free.start));
   const freeLeft = free ? Math.max(0, free.total - free.used) : null;
   return new Response(JSON.stringify({ url, freeLeft }), { headers });
 }
 
-function pdf(body: ReadableStream<Uint8Array>, slug: string, free: { used: number; total: number } | null) {
+function pdf(body: ReadableStream<Uint8Array>, slug: string, free: { used: number; total: number; start: number } | null) {
   const headers = new Headers({
     "Content-Type": "application/pdf",
     "Content-Disposition": `attachment; filename="${slug}.pdf"`,
@@ -98,7 +102,7 @@ function pdf(body: ReadableStream<Uint8Array>, slug: string, free: { used: numbe
   });
   if (free) {
     headers.set("X-Free-Downloads-Left", String(Math.max(0, free.total - free.used)));
-    headers.append("Set-Cookie", countCookie(free.used));
+    headers.append("Set-Cookie", countCookie(free.used, free.start));
   }
   return new Response(body, { headers });
 }
