@@ -1,5 +1,6 @@
 "use client";
 
+import { AdSlot } from "@/components/shared/ad-slot";
 import { useCallback, useEffect, useState } from "react";
 import Link from "@/components/shared/link";
 import { ArrowLeft, Bot, FileCheck, Loader2, RefreshCw, Share2 } from "lucide-react";
@@ -295,6 +296,8 @@ export function DownloadManager({
         </div>
       </section>
 
+      <AdSlot kind="banner" />
+
       {/* SUGGESTIONS & RELATED EXPLORATION */}
       <section className="space-y-5 border-t-2 border-border pt-10">
         <div className="space-y-1 text-center sm:text-left">
@@ -314,6 +317,8 @@ export function DownloadManager({
             <PaperList papers={suggestedPapers} mobilePreview />
           </div>
         )}
+
+        <AdSlot kind="native" />
 
         <div className="flex flex-wrap justify-center gap-3 sm:justify-start">
           {paper.subject_name && (

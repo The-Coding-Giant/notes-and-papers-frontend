@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AdSlot } from "@/components/shared/ad-slot";
 import { notFound } from "next/navigation";
 import { FileText } from "lucide-react";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
@@ -261,6 +262,9 @@ export default async function NotePage(props: PageProps<"/notes/[slug]">) {
           </section>
         </div>
         <NotePdf slug={slug} title={fullTitle} href={routes.schoolPdf(slug, chapter.dateModified)} />
+        <AdSlot kind="banner" />
+        <AdSlot kind="native" />
+
         <footer className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
           <p>Notes &amp; Papers · AI-assisted revision notes · Updated {chapter.dateModified}</p>
           <p>

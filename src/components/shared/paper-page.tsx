@@ -15,6 +15,7 @@ import { getFallbackLatestPapers, getPaper, getPaperRedirect } from "@/lib/api/p
 import type { PaperSummary } from "@/lib/api/types";
 import { kindLabel, paperContext, paperHref, routes, subjectHref } from "@/lib/routes";
 import { cleanPreviewExcerpt } from "@/lib/sanitize-preview";
+import { AdSlot } from "@/components/shared/ad-slot";
 import { rbseClassGuide, rbseCodeGuide, rbseSubjectGuide } from "@/content/guides/rbse-guide-paths";
 import { boardPaperInfo, buildMetadata, faqLd, learningResourceLd, paperMeta } from "@/lib/seo";
 import { getRbseSubjectBySlug, matchRbseSubject } from "@/lib/rbse-channels";
@@ -360,6 +361,8 @@ export async function PaperPage({
         </aside>
       )}
 
+      <AdSlot kind="banner" />
+
       {p.other_years.length > 0 && (
         <section aria-labelledby="years-heading" className="space-y-6">
           <h2 id="years-heading" className="text-3xl sm:text-4xl">
@@ -377,6 +380,8 @@ export async function PaperPage({
           <PaperList papers={p.related} />
         </section>
       )}
+
+      <AdSlot kind="native" />
 
       {!hasRelated && fallbackPapers.length > 0 && (
         <section aria-labelledby="recent-heading" className="space-y-6">
