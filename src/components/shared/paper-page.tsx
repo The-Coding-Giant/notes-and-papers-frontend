@@ -214,6 +214,8 @@ export async function PaperPage({
 
       </header>
 
+      <AdSlot kind="banner" />
+
       <section aria-labelledby="about-heading" className="max-w-3xl space-y-3">
         <h2 id="about-heading" className="text-xl sm:text-3xl">About this paper</h2>
         <p className="leading-relaxed [overflow-wrap:anywhere]">{quickAnswer}</p>
@@ -307,6 +309,8 @@ export async function PaperPage({
           </blockquote>
         </details>
       )}
+
+      <AdSlot kind="banner" />
 
       <section
         id="download"

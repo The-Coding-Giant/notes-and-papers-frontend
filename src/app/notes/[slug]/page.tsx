@@ -214,6 +214,8 @@ export default async function NotePage(props: PageProps<"/notes/[slug]">) {
           </div>
         </header>
 
+        <AdSlot kind="banner" />
+
         {chapter.sections.length > 2 && (
           <details className="max-w-5xl border-2 border-border bg-card p-4 shadow-hard-sm">
             <summary className="cursor-pointer font-bold">{hindi ? "इस पाठ में" : "On this page"}</summary>
