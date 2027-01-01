@@ -165,8 +165,6 @@ export function DownloadManager({
 
   return (
     <div className="space-y-8 sm:space-y-12">
-      <AdSlot kind="banner" />
-
       {/* HEADER / STATUS CARD */}
       <section className="border border-border bg-card p-4 sm:border-2 sm:p-10 sm:shadow-hard">
         <div className="space-y-6">
@@ -189,6 +187,8 @@ export function DownloadManager({
               {paper.university_name ? ` · ${paper.university_name}` : ""}
             </p>
           </div>
+
+          <AdSlot kind="banner" />
 
           {/* Paper Metadata Badges */}
           <div className="hidden gap-3 sm:grid sm:grid-cols-4 pt-2">
@@ -297,8 +297,6 @@ export function DownloadManager({
           )}
         </div>
       </section>
-
-      <AdSlot kind="banner" />
 
       {/* SUGGESTIONS & RELATED EXPLORATION */}
       <section className="space-y-5 border-t-2 border-border pt-10">
